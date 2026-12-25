@@ -1,0 +1,17 @@
+# Local SQLite database (kept out of git to stay well under GitHub limits)
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Logs & temporary files
+*.log
+.DS_Store
