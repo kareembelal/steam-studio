@@ -320,14 +320,18 @@ def check_tag_exclusions(
     tag_ids: Optional[Iterable[int]] = None,
     tag_names: Optional[Iterable[str]] = None,
     name: Optional[str] = None,
+    top_n_tags: int = 8,
 ) -> Optional[str]:
-    """Return an exclusion reason if game matches clicker/idler/NSFW/slop criteria, else None."""
+    """Return an exclusion reason if game matches clicker/idler/NSFW/slop criteria, else None.
+
+    Only inspects the top_n_tags highest-voted tags to avoid false positives from minor joke tags.
+    """
     if tag_ids:
-        hit_ids = set(tag_ids) & EXCLUDED_TAG_IDS
+        hit_ids = set(list(tag_ids)[:top_n_tags]) & EXCLUDED_TAG_IDS
         if hit_ids:
             return f"excluded_tag_id:{sorted(hit_ids)}"
     if tag_names:
-        lower_names = {t.strip().lower() for t in tag_names if t}
+        lower_names = {t.strip().lower() for t in list(tag_names)[:top_n_tags] if t}
         hit_names = lower_names & EXCLUDED_TAG_NAMES
         if hit_names:
             return f"excluded_tag_name:{sorted(hit_names)}"
@@ -348,7 +352,7 @@ def check_publisher_exclusion(publishers: Iterable[str], developers: Iterable[st
 
 
 def classify_visual_style(tag_names: Iterable[str]) -> str:
-    low = {t.strip().lower() for t in tag_names if t}
+    low = {t.strip().lower() for t in list(tag_names)[:15] if t}
     has_iso = bool(low & VISUAL_ISO_TAGS)
     has_2d = bool(low & VISUAL_2D_TAGS)
     has_3d = bool(low & VISUAL_3D_TAGS)
@@ -453,29 +457,39 @@ def estimate_boxleiter(
 
 
 def assign_primary_niche(matched_niches: List[str], tag_names: Iterable[str]) -> str:
-    """Assign the single most specific primary niche for grouping, preferring specialist niches."""
-    low = {t.strip().lower() for t in tag_names if t}
-    # Priority from most distinct mechanics to broadest strategy umbrella
-    if "automation" in low or "Automation / Factory" in matched_niches:
-        if "automation" in low:
-            return "Automation / Factory"
-    if "roguelike deckbuilder" in low or "deckbuilding" in low:
-        return "Deckbuilder"
-    if "colony sim" in low or "city builder" in low:
-        return "Colony Sim / City Builder"
-    if "detective" in low or ("mystery" in low and ("investigation" in low or "deduction" in low)):
+    """Assign primary niche using highest-ranked tags first (ordered by SteamSpy vote weight)."""
+    ordered = [t.strip().lower() for t in tag_names if t]
+    # Walk tags in rank order (most voted first!) to find the game's core genre identity
+    tag_to_niche = {
+        "roguelike deckbuilder": "Deckbuilder",
+        "deckbuilding": "Deckbuilder",
+        "card battler": "Deckbuilder",
+        "automation": "Automation / Factory",
+        "colony sim": "Colony Sim / City Builder",
+        "city builder": "Colony Sim / City Builder",
+        "detective": "Deduction / Mystery",
+        "investigation": "Deduction / Mystery",
+        "social deduction": "Deduction / Mystery",
+        "traditional roguelike": "Tactical Roguelike/Roguelite",
+        "turn-based tactics": "Turn-Based Tactics",
+        "tactical rpg": "Turn-Based Tactics",
+    }
+    for tag in ordered[:10]:
+        if tag in tag_to_niche:
+            return tag_to_niche[tag]
+
+    low_top10 = set(ordered[:10])
+    if "mystery" in low_top10 and ("puzzle" in low_top10 or "point & click" in low_top10 or "story rich" in low_top10):
         return "Deduction / Mystery"
-    if ("tactical" in low and ("roguelike" in low or "roguelite" in low)) or "traditional roguelike" in low:
+    if "tactical" in low_top10 and ("roguelike" in low_top10 or "roguelite" in low_top10):
         return "Tactical Roguelike/Roguelite"
-    if "turn-based tactics" in low or "tactical rpg" in low:
-        return "Turn-Based Tactics"
-    if "resource management" in low or "turn-based strategy" in low:
+    if "resource management" in low_top10 or "turn-based strategy" in low_top10:
         return "Systemic Strategy"
+
     if matched_niches:
-        # Prefer non-umbrella matched niche first
         priority = [
-            "Automation / Factory",
             "Deckbuilder",
+            "Automation / Factory",
             "Colony Sim / City Builder",
             "Deduction / Mystery",
             "Tactical Roguelike/Roguelite",
@@ -486,4 +500,4 @@ def assign_primary_niche(matched_niches: List[str], tag_names: Iterable[str]) ->
             if p in matched_niches:
                 return p
         return matched_niches[0]
-    return "Other Indie Strategy"
+    return "Systemic Strategy"
