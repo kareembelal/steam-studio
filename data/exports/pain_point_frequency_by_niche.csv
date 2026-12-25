@@ -1,0 +1,8 @@
+niche,neg_reviews_analyzed,games_sampled,median_playtime_at_neg_review_hrs,refund_window_churn_pct_le_2h,veteran_churn_pct_ge_20h,early_access_neg_pct,top_pain_points
+Automation / Factory,80,4,12.18,12.5,31.2,53.8,UI / UX & Readability (71.2%); Micromanagement & Missing QoL (46.2%); Grind & Meta-Progression Padding (32.5%); Early Access / Update Pace (26.2%)
+Colony Sim / City Builder,78,4,8.0,10.3,23.1,11.5,"UI / UX & Readability (52.6%); Early Access / Update Pace (39.7%); Endgame Depth & Repetitiveness (28.2%); Bugs, Crashes & Save Issues (24.4%)"
+Deckbuilder,100,5,10.42,13.0,36.0,25.0,"UI / UX & Readability (55.0%); Balance, RNG & Difficulty Spikes (45.0%); Endgame Depth & Repetitiveness (35.0%); Grind & Meta-Progression Padding (28.0%)"
+Deduction / Mystery,100,5,7.18,20.0,19.0,0.0,UI / UX & Readability (42.0%); Micromanagement & Missing QoL (26.0%); Onboarding & Information Opacity (19.0%); Endgame Depth & Repetitiveness (19.0%)
+Systemic Strategy,60,4,3.28,33.3,8.3,66.7,"UI / UX & Readability (60.0%); Early Access / Update Pace (33.3%); Onboarding & Information Opacity (33.3%); Balance, RNG & Difficulty Spikes (28.3%)"
+Tactical Roguelike/Roguelite,74,4,9.24,13.5,20.3,27.0,"UI / UX & Readability (59.5%); Balance, RNG & Difficulty Spikes (44.6%); Early Access / Update Pace (31.1%); Micromanagement & Missing QoL (27.0%)"
+Turn-Based Tactics,80,4,8.55,23.8,25.0,0.0,"UI / UX & Readability (57.5%); Balance, RNG & Difficulty Spikes (37.5%); Endgame Depth & Repetitiveness (33.8%); Grind & Meta-Progression Padding (22.5%)"

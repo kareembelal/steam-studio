@@ -422,26 +422,33 @@ def select_top_15_hits(
     games: List[sqlite3.Row],
     app_pain_map: Dict[int, Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
-    """Select Top 15 comparable recent indie hits (prioritizing titles we extracted negative reviews for)."""
+    """Select Top 15 comparable recent indie hits (clean indie-scope 10k-250k+ hits with extracted negative reviews)."""
+    # Exclude licensed major-IP games and social-party voice-chat games from studio strategy comparables
+    EXCLUDE_COMPARABLE_APPIDS = {
+        2920570,  # Dale & Dawson Stationery Supplies (multiplayer social party game)
+    }
+    EXCLUDE_NAME_TOKENS = ("star trek", "pronoun palace")
+
     paid = [
         g for g in games
         if not g["is_free"]
+        and int(g["appid"]) not in EXCLUDE_COMPARABLE_APPIDS
+        and not any(tok in (g["name"] or "").lower() for tok in EXCLUDE_NAME_TOKENS)
         and (g["est_units_sold"] or 0) >= 10_000
-        and (g["positive_pct"] or 0) >= 78.0
+        and (g["positive_pct"] or 0) >= 79.0
     ]
 
     # Prefer games with negative review data so every comparable has real extracted complaints
     with_revs = [g for g in paid if int(g["appid"]) in app_pain_map]
     without_revs = [g for g in paid if int(g["appid"]) not in app_pain_map]
 
-    # Balance across niches so Top 15 showcases diverse indie winners (not 15 deckbuilders)
+    # Balance across niches (up to 3 per niche) so Top 15 spans all key indie strategy sub-niches
     by_niche: Dict[str, List[sqlite3.Row]] = defaultdict(list)
     for g in sorted(with_revs, key=lambda x: x["est_units_sold"] or 0, reverse=True):
         by_niche[g["primary_niche"]].append(g)
 
     chosen: List[sqlite3.Row] = []
     seen: set[int] = set()
-    # Up to 3 per niche first
     for rnd in range(3):
         for niche in sorted(by_niche.keys(), key=lambda n: len(by_niche[n]), reverse=True):
             if len(chosen) >= 15:
