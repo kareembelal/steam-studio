@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "case_id": "case_00_blackout",
+  "title_key": "RD_CASE00_TITLE",
+  "subtitle_key": "RD_CASE00_SUBTITLE",
+  "date_label": "1978-11-14",
+  "base_hour": 11,
+  "start_minute": 0,
+  "end_minute": 30,
+  "max_stamps": 3,
+  "blackout_window": {
+    "room_id": "R4",
+    "breaker_id": "B-4",
+    "start_minute": 10,
+    "end_minute": 25,
+    "auto_reclose_minutes": 15,
+    "feeds_power": true,
+    "feeds_card_reader": true,
+    "feeds_safe_live_alarm": true,
+    "mag_lock_fail_secure": true
+  },
+  "safe_audit": {
+    "present_minute": 5,
+    "present_grams": 420,
+    "empty_minute": 25,
+    "empty_grams": 0,
+    "door_reed_sealed_continuous": true
+  },
+  "rooms": [
+    {
+      "id": "R1",
+      "name_key": "RD_ROOM_R1",
+      "fixture_key": "RD_FIX_R1",
+      "grid_rect": [0, 0, 2, 2],
+      "center_norm": [0.19, 0.28],
+      "is_offsite": false
+    },
+    {
+      "id": "R2",
+      "name_key": "RD_ROOM_R2",
+      "fixture_key": "RD_FIX_R2",
+      "grid_rect": [2, 0, 3, 2],
+      "center_norm": [0.49, 0.28],
+      "is_offsite": false
+    },
+    {
+      "id": "R3",
+      "name_key": "RD_ROOM_R3",
+      "fixture_key": "RD_FIX_R3",
+      "grid_rect": [5, 0, 2, 2],
+      "center_norm": [0.80, 0.28],
+      "is_offsite": false
+    },
+    {
+      "id": "R4",
+      "name_key": "RD_ROOM_R4",
+      "fixture_key": "RD_FIX_R4",
+      "grid_rect": [5, 2, 2, 2],
+      "center_norm": [0.80, 0.68],
+      "is_offsite": false
+    },
+    {
+      "id": "R5",
+      "name_key": "RD_ROOM_R5",
+      "fixture_key": "RD_FIX_R5",
+      "grid_rect": [2, 2, 3, 2],
+      "center_norm": [0.49, 0.68],
+      "is_offsite": false
+    },
+    {
+      "id": "STREET",
+      "name_key": "RD_ROOM_STREET",
+      "fixture_key": "RD_FIX_STREET",
+      "grid_rect": [0, 2, 2, 2],
+      "center_norm": [0.19, 0.68],
+      "is_offsite": true
+    }
+  ],
+  "suspects": [
+    {
+      "id": "KRAMER",
+      "badge": "#01",
+      "name_key": "RD_SUS_KRAMER",
+      "role_key": "RD_ROLE_KRAMER",
+      "shape": "CYLINDER",
+      "color_hex": "#B8860B",
+      "sprite": "res://assets/sprites/pawn_kramer.png",
+      "initial_room": "R3",
+      "checked_out_tools": [],
+      "requested_vault_index": false
+    },
+    {
+      "id": "SATO",
+      "badge": "#02",
+      "name_key": "RD_SUS_SATO",
+      "role_key": "RD_ROLE_SATO",
+      "shape": "PRISM",
+      "color_hex": "#2B6CB0",
+      "sprite": "res://assets/sprites/pawn_sato.png",
+      "initial_room": "R2",
+      "checked_out_tools": ["#W3"],
+      "requested_vault_index": false
+    },
+    {
+      "id": "VANCE",
+      "badge": "#03",
+      "name_key": "RD_SUS_VANCE",
+      "role_key": "RD_ROLE_VANCE",
+      "shape": "OCTAGON",
+      "color_hex": "#B83232",
+      "sprite": "res://assets/sprites/pawn_vance.png",
+      "initial_room": "R2",
+      "checked_out_tools": [],
+      "requested_vault_index": true
+    },
+    {
+      "id": "BRENNER",
+      "badge": "#04",
+      "name_key": "RD_SUS_BRENNER",
+      "role_key": "RD_ROLE_BRENNER",
+      "shape": "ROOK",
+      "color_hex": "#5A6772",
+      "sprite": "res://assets/sprites/pawn_brenner.png",
+      "initial_room": "R1",
+      "checked_out_tools": [],
+      "requested_vault_index": false
+    }
+  ],
+  "verdict_domains": {
+    "thief": ["KRAMER", "SATO", "VANCE", "BRENNER"],
+    "accomplice": ["KRAMER", "SATO", "VANCE", "BRENNER"],
+    "method": [
+      "R3_VENT",
+      "VAULT_DOOR_KEYCARD",
+      "VAULT_DOOR_MAGLOCK_FAIL",
+      "PRE_BLACKOUT_THEFT"
+    ],
+    "coverup": [
+      "FORGED_BADGE04_R1",
+      "GENUINE_BADGE04_ENTRY",
+      "B4_MANUAL_RESTORE_BY_GUARD",
+      "NO_COVERUP_SENSOR_GLITCH"
+    ]
+  },
+  "evidence_items": [
+    {
+      "id": "L-KEY-1",
+      "category": "KEYCARD",
+      "predicate": "KEYCARD_TRANSIT",
+      "minute": 2,
+      "suspect_id": "KRAMER",
+      "from_room": "R3",
+      "to_room": "R2",
+      "room_id": "R3",
+      "is_forged": false,
+      "summary_key": "RD_EV_LKEY1"
+    },
+    {
+      "id": "L-KEY-2",
+      "category": "KEYCARD",
+      "predicate": "STREET_EXIT",
+      "minute": 4,
+      "suspect_id": "KRAMER",
+      "from_room": "R1",
+      "to_room": "STREET",
+      "room_id": "STREET",
+      "is_forged": false,
+      "summary_key": "RD_EV_LKEY2"
+    },
+    {
+      "id": "L-KEY-3",
+      "category": "KEYCARD",
+      "predicate": "KEYCARD_TRANSIT",
+      "minute": 6,
+      "suspect_id": "VANCE",
+      "from_room": "R2",
+      "to_room": "R3",
+      "room_id": "R3",
+      "is_forged": false,
+      "summary_key": "RD_EV_LKEY3"
+    },
+    {
+      "id": "L-KEY-4",
+      "category": "KEYCARD",
+      "predicate": "KEYCARD_TRANSIT",
+      "minute": 8,
+      "suspect_id": "BRENNER",
+      "from_room": "R1",
+      "to_room": "R2",
+      "room_id": "R2",
+      "is_forged": false,
+      "summary_key": "RD_EV_LKEY4"
+    },
+    {
+      "id": "L-KEY-5",
+      "category": "KEYCARD",
+      "predicate": "KEYCARD_TRANSIT",
+      "minute": 9,
+      "suspect_id": "SATO",
+      "from_room": "R2",
+      "to_room": "R5",
+      "room_id": "R5",
+      "is_forged": false,
+      "summary_key": "RD_EV_LKEY5"
+    },
+    {
+      "id": "L-KEY-6",
+      "category": "KEYCARD",
+      "predicate": "KEYCARD_TRANSIT",
+      "minute": 13,
+      "suspect_id": "SATO",
+      "from_room": "R5",
+      "to_room": "R1",
+      "room_id": "R1",
+      "is_forged": false,
+      "summary_key": "RD_EV_LKEY6"
+    },
+    {
+      "id": "L-KEY-8",
+      "category": "KEYCARD",
+      "predicate": "KEYCARD_TRANSIT",
+      "minute": 15,
+      "suspect_id": "BRENNER",
+      "from_room": "R2",
+      "to_room": "R4",
+      "room_id": "R4",
+      "is_forged": true,
+      "summary_key": "RD_EV_LKEY8"
+    },
+    {
+      "id": "L-KEY-7b",
+      "category": "KEYCARD",
+      "predicate": "KEYCARD_TRANSIT",
+      "minute": 19,
+      "suspect_id": "SATO",
+      "from_room": "R1",
+      "to_room": "R2",
+      "room_id": "R1",
+      "is_forged": false,
+      "summary_key": "RD_EV_LKEY7B"
+    },
+    {
+      "id": "L-KEY-7",
+      "category": "KEYCARD",
+      "predicate": "KEYCARD_TRANSIT",
+      "minute": 26,
+      "suspect_id": "VANCE",
+      "from_room": "R3",
+      "to_room": "R2",
+      "room_id": "R3",
+      "is_forged": false,
+      "summary_key": "RD_EV_LKEY7"
+    },
+    {
+      "id": "L-PWR-1",
+      "category": "POWER",
+      "predicate": "SAFE_WEIGHT_PING",
+      "minute": 5,
+      "room_id": "R4",
+      "grams": 420,
+      "status": "PRESENT",
+      "summary_key": "RD_EV_LPWR1"
+    },
+    {
+      "id": "L-PWR-2",
+      "category": "POWER",
+      "predicate": "POWER_OUTAGE_AUTORECLOSE",
+      "minute": 10,
+      "end_minute": 25,
+      "room_id": "R5",
+      "target_room": "R4",
+      "breaker_id": "B-4",
+      "event": "MANUAL_TEST_THROW_OFF",
+      "summary_key": "RD_EV_LPWR2"
+    },
+    {
+      "id": "L-PWR-3",
+      "category": "POWER",
+      "predicate": "POWER_OUTAGE_AUTORECLOSE",
+      "minute": 25,
+      "room_id": "R4",
+      "breaker_id": "B-4",
+      "grams": 0,
+      "status": "EMPTY",
+      "event": "THERMAL_AUTO_RECLOSE_15M",
+      "summary_key": "RD_EV_LPWR3"
+    },
+    {
+      "id": "L-PWR-4",
+      "category": "POWER",
+      "predicate": "DOOR_REED_SEALED",
+      "minute": 25,
+      "start_minute": 0,
+      "end_minute": 30,
+      "room_id": "R4",
+      "sealed": true,
+      "summary_key": "RD_EV_LPWR4"
+    },
+    {
+      "id": "T-01",
+      "category": "TELEX",
+      "predicate": "TOOL_CHECKOUT",
+      "minute": 0,
+      "timestamp_label": "10:45",
+      "suspect_id": "SATO",
+      "tool_id": "#W3",
+      "room_id": "R5",
+      "breaker_id": "B-4",
+      "auto_reclose_minutes": 15,
+      "feeds_r4_power": true,
+      "feeds_r4_card_reader": true,
+      "feeds_r4_safe_live_alarm": true,
+      "mag_lock_fail_secure": true,
+      "raw_text_en": "SATO drew Hex Driver #W3. Breaker B-4 feeds R4 Power, Card Reader, and Safe Weight-Plate Live Alarm; manual throw holds exact 15m thermal auto-reclose. R4 Mag-Lock fail-secure.",
+      "summary_key": "RD_TELEX_01"
+    },
+    {
+      "id": "T-02",
+      "category": "TELEX",
+      "predicate": "AUDIT_AND_WIRE",
+      "minute": 16,
+      "timestamp_label": "10:50-11:16",
+      "suspect_id": "KRAMER",
+      "audit_suspect_id": "VANCE",
+      "room_id": "STREET",
+      "offsite_wire_minute": 16,
+      "raw_text_en": "10:50 E. VANCE requested R4 Vault B microfilm shelf index. 11:04 V. KRAMER signed out Street Gate; confirmed off-site courier wire from Downtown Post Office at 11:16.",
+      "summary_key": "RD_TELEX_02"
+    },
+    {
+      "id": "T-03",
+      "category": "TELEX",
+      "predicate": "PHONE_CALL",
+      "minute": 14,
+      "start_minute": 14,
+      "end_minute": 17,
+      "timestamp_label": "11:14-11:17",
+      "suspect_id": "BRENNER",
+      "room_id": "R2",
+      "vault_handle_deadbolted": true,
+      "raw_text_en": "Continuous 3m call from R2 Corridor Wall Phone by H. BRENNER (11:14-11:17): 'Corridor dim. Tested R4 Vault handle -- mag-lock deadbolted shut.'",
+      "summary_key": "RD_TELEX_03"
+    },
+    {
+      "id": "BP-R3R4",
+      "category": "INSPECTION",
+      "predicate": "SCENE_INSPECTION_1130",
+      "minute": 30,
+      "static_only": true,
+      "room_id": "R3",
+      "target_room": "R4",
+      "anchor_norm": [0.80, 0.48],
+      "tool_id": "#W3",
+      "brass_shavings_in_r4": true,
+      "summary_key": "RD_INSP_R3R4"
+    },
+    {
+      "id": "BP-R1",
+      "category": "INSPECTION",
+      "predicate": "SCENE_INSPECTION_1130",
+      "minute": 30,
+      "static_only": true,
+      "room_id": "R1",
+      "anchor_norm": [0.19, 0.36],
+      "splice_minute": 15,
+      "summary_key": "RD_INSP_R1"
+    }
+  ],
+  "contradiction_rules": [
+    {
+      "fact_id": "FACT_FORGED_LOG",
+      "fact_key": "RD_FACT_FORGED_LOG",
+      "pairs": [
+        ["L-KEY-8", "L-PWR-2"],
+        ["L-KEY-8", "T-03"],
+        ["L-KEY-8", "BP-R1"],
+        ["L-KEY-8", "T-01"]
+      ]
+    },
+    {
+      "fact_id": "FACT_SATO_SABOTAGE",
+      "fact_key": "RD_FACT_SATO_SABOTAGE",
+      "pairs": [
+        ["L-KEY-5", "L-PWR-2"],
+        ["L-KEY-5", "T-01"],
+        ["L-PWR-2", "T-01"],
+        ["L-PWR-3", "T-01"]
+      ]
+    },
+    {
+      "fact_id": "FACT_SATO_FORGER",
+      "fact_key": "RD_FACT_SATO_FORGER",
+      "pairs": [
+        ["L-KEY-6", "BP-R1"],
+        ["L-KEY-6", "L-KEY-8"],
+        ["L-KEY-7b", "BP-R1"]
+      ]
+    },
+    {
+      "fact_id": "FACT_VENT_ENTRY",
+      "fact_key": "RD_FACT_VENT_ENTRY",
+      "pairs": [
+        ["BP-R3R4", "L-PWR-4"],
+        ["BP-R3R4", "T-01"],
+        ["BP-R3R4", "T-03"]
+      ]
+    },
+    {
+      "fact_id": "FACT_VANCE_THIEF",
+      "fact_key": "RD_FACT_VANCE_THIEF",
+      "pairs": [
+        ["L-KEY-3", "BP-R3R4"],
+        ["L-KEY-3", "T-02"],
+        ["L-KEY-7", "BP-R3R4"]
+      ]
+    },
+    {
+      "fact_id": "FACT_KRAMER_CLEARED",
+      "fact_key": "RD_FACT_KRAMER_CLEARED",
+      "pairs": [
+        ["L-KEY-2", "L-PWR-1"],
+        ["L-KEY-2", "T-02"],
+        ["L-KEY-1", "L-PWR-1"]
+      ]
+    }
+  ],
+  "slot_corroboration": {
+    "thief": ["L-KEY-3", "L-KEY-7", "BP-R3R4", "T-02", "L-PWR-1"],
+    "accomplice": ["L-KEY-5", "L-KEY-6", "L-KEY-7b", "T-01", "BP-R1", "L-PWR-2"],
+    "method": ["BP-R3R4", "L-PWR-4", "T-01", "T-03", "L-PWR-1", "L-PWR-3"],
+    "coverup": ["L-KEY-8", "L-PWR-2", "T-03", "BP-R1", "L-KEY-6"]
+  },
+  "hint_ladder": [
+    {
+      "fact_id": "FACT_FORGED_LOG",
+      "hint_key": "RD_HINT_1",
+      "focus_minute": 15,
+      "evidence_pair": ["L-KEY-8", "L-PWR-2"]
+    },
+    {
+      "fact_id": "FACT_SATO_SABOTAGE",
+      "hint_key": "RD_HINT_2",
+      "focus_minute": 10,
+      "evidence_pair": ["L-KEY-5", "T-01"]
+    },
+    {
+      "fact_id": "FACT_VENT_ENTRY",
+      "hint_key": "RD_HINT_3",
+      "focus_minute": 30,
+      "evidence_pair": ["BP-R3R4", "L-PWR-4"]
+    },
+    {
+      "fact_id": "FACT_VANCE_THIEF",
+      "hint_key": "RD_HINT_4",
+      "focus_minute": 15,
+      "evidence_pair": ["L-KEY-3", "BP-R3R4"]
+    }
+  ],
+  "reconstruction_beats": [
+    {
+      "time_sec": 0.0,
+      "duration_sec": 2.5,
+      "minute": 10,
+      "focus_room": "R5",
+      "caption_key": "RD_RECON_BEAT1"
+    },
+    {
+      "time_sec": 2.5,
+      "duration_sec": 2.5,
+      "minute": 12,
+      "focus_room": "R3",
+      "caption_key": "RD_RECON_BEAT2"
+    },
+    {
+      "time_sec": 5.0,
+      "duration_sec": 2.5,
+      "minute": 15,
+      "focus_room": "R1",
+      "caption_key": "RD_RECON_BEAT3"
+    },
+    {
+      "time_sec": 7.5,
+      "duration_sec": 2.5,
+      "minute": 25,
+      "focus_room": "R4",
+      "caption_key": "RD_RECON_BEAT4"
+    }
+  ]
+}

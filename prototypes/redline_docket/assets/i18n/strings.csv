@@ -1,0 +1,168 @@
+keys,en,de_PSEUDO,zh_CN,ja
+RD_GAME_TITLE,REDLINE DOCKET,[REDLINE DOCKET äöüßä],红线卷宗,レッドライン調書
+RD_CASE00_TITLE,CASE #00: 11:15 VAULT BLACKOUT,[CASE #00: 11:15 VAULT BLACKOUT äöüßäöüßäö],00号案: 11:15金库停电,事件#00: 11:15金庫停電
+RD_CASE00_SUBTITLE,MERIDIAN FOUNDRY - ARCHIVE WING | 1978-11-14,[MERIDIAN FOUNDRY - ARCHIVE WING | 1978-11-14 äöüßäöüßäöüßäöü],子午铸造厂 - 档案区 | 1978-11-14,メリディアン鋳造所 - 書庫棟 | 1978-11-14
+RD_STAMPS_FMT,STAMPS: %d/%d,[STAMPS:  äöü]%d[/ äöü]%d,印章: %d/%d,印鑑: %d/%d
+RD_FACTS_FMT,FACTS: %d/%d,[FACTS:  äöü]%d[/ äöü]%d,事实: %d/%d,事実: %d/%d
+RD_UNDO_BTN,UNDO [Z],[UNDO [Z] äöü],撤销 [Z],戻す [Z]
+RD_HINT_BTN,HINT,[HINT äöü],提示,ヒント
+RD_MENU_BTN,SAVE & MENU [ESC],[SAVE & MENU [ESC] äöüßäö],保存菜单 [ESC],保存・設定 [ESC]
+RD_PIN_MODE_BTN,PIN THREAD [R],[PIN THREAD [R] äöüßä],红线关联 [R],赤糸ピン [R]
+RD_PIN_ACTIVE_BTN,PICK 2ND CLUE [R],[PICK 2ND CLUE [R] äöüßäö],选第二证据 [R],2件目を選択 [R]
+RD_HYPO_CLEAR_BTN,CLEAR THEORY,[CLEAR THEORY äöüß],清除假设,仮説クリア
+RD_ORIENT_STRIP,1. Scrub 11:00-11:30  |  2. Click logs to snap time & pin Red-Thread [R]  |  3. Stamp Verdict,[1. Scrub 11:00-11:30  |  2. Click logs to snap time & pin Red-Thread [R]  |  3. Stamp Verdict äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßä],1. 拖动11:00-11:30时间轴 | 2. 点击记录定位并连红线[R] | 3. 盖章判决,1. 11:00-11:30を操作 | 2. 記録で時刻移動・赤糸接続[R] | 3. 判決押印
+RD_DISMISS_BTN,HIDE,[HIDE äöü],隐藏,隠す
+RD_PIN_PROMPT_FMT,RED-THREAD ACTIVE: Anchor [%s] -> Click 2nd clue or blueprint pin,[RED-THREAD ACTIVE: Anchor [ äöüßäöüßä]%s[] -> Click 2nd clue or blueprint pin äöüßäöüßäöüßä],红线模式: 已选[%s] -> 请点击第二条证据或蓝图标注,赤糸接続中: [%s] -> 2件目の証拠か図面ピンを選択
+RD_THREAD_PAIR_FMT,%s  <-->  %s,%s[  <-->   äöü]%s,%s  <-->  %s,%s  <-->  %s
+RD_SLIP_HEAD_FMT,%s  |  %s,%s[  |   äöü]%s,%s  |  %s,%s  |  %s
+RD_CLOCK_FMT,11:%02d,[11: äöü]%02d,11:%02d,11:%02d
+RD_DEFAULT_TESTER_ID,T-00,[T-00 äöü],T-00,T-00
+RD_ROOM_R1,R1 SECURITY LOBBY,[R1 SECURITY LOBBY äöüßäö],R1 安保大厅,R1 保安ロビー
+RD_ROOM_R2,R2 EAST CORRIDOR,[R2 EAST CORRIDOR äöüßäö],R2 东侧走廊,R2 東側廊下
+RD_ROOM_R3,R3 ARCHIVE OFFICE,[R3 ARCHIVE OFFICE äöüßäö],R3 档案室,R3 書庫室
+RD_ROOM_R4,R4 VAULT B,[R4 VAULT B äöüß],R4 B号金库,R4 金庫B
+RD_ROOM_R5,R5 SWITCHGEAR B-4,[R5 SWITCHGEAR B-4 äöüßäö],R5 配电室 B-4,R5 配電室 B-4
+RD_ROOM_STREET,STREET GATE (OFF-SITE),[STREET GATE (OFF-SITE) äöüßäöüß],街门 (场外),正門外 (敷地外)
+RD_FIX_R1,Punch-Tape Recorder,[Punch-Tape Recorder äöüßäöü],穿孔纸带记录仪,穿孔テープ記録機
+RD_FIX_R2,Corridor Wall Phone,[Corridor Wall Phone äöüßäöü],走廊壁挂电话,廊下壁掛け電話
+RD_FIX_R3,R3-R4 Service Vent,[R3-R4 Service Vent äöüßäö],R3-R4 检修风道,R3-R4 通気ダクト
+RD_FIX_R4,Fail-Secure Safe (420g),[Fail-Secure Safe (420g) äöüßäöüß],断电闭锁保险柜(420g),通電解除式金庫(420g)
+RD_FIX_R5,Main Breaker B-4,[Main Breaker B-4 äöüßäö],主断路器 B-4,主遮断器 B-4
+RD_FIX_STREET,Perimeter Exit,[Perimeter Exit äöüßä],外围出口,敷地外出口
+RD_BP_POWER_ON,POWER: ON,[POWER: ON äöü],电力: 正常,電源: 通電
+RD_BP_POWER_OFF,B-4 BLACKOUT (11:10-11:25),[B-4 BLACKOUT (11:10-11:25) äöüßäöüßä],B-4断电 (11:10-11:25),B-4停電 (11:10-11:25)
+RD_BP_READER_DEAD,READER & ALARM: OFF,[READER & ALARM: OFF äöüßäöü],读卡器与警报: 断电,読取機・警報: 停止
+RD_BP_REED_SEALED,DOOR REED: SEALED,[DOOR REED: SEALED äöüßäö],门磁状态: 全程闭合,扉センサ: 常時閉鎖
+RD_BP_SAFE_STANDBY,SAFE: ARMED,[SAFE: ARMED äöüß],保险柜: 待机,金庫: 監視中
+RD_BP_SAFE_420G,SAFE: PRESENT 420g,[SAFE: PRESENT 420g äöüßäö],保险柜: 在位 420g,金庫: 在庫 420g
+RD_BP_SAFE_ALARMOFF,SAFE ALARM: OFF (B-4),[SAFE ALARM: OFF (B-4) äöüßäöü],重量警报: 离线(B-4),重量警報: 停止(B-4)
+RD_BP_SAFE_EMPTY,SAFE: EMPTY 0g,[SAFE: EMPTY 0g äöüßä],保险柜: 空置 0g,金庫: 空 0g
+RD_BP_PHONE_CALL,CALL ACTIVE: BRENNER,[CALL ACTIVE: BRENNER äöüßäöü],通话中: 布伦纳,通話中: ブレナー
+RD_BP_ANOMALY_1115,11:15 LOG: #04 -> R4?,[11:15 LOG: #04 -> R4? äöüßäöü],11:15异常: #04进R4?,11:15異常: #04->R4?
+RD_BP_INSP_TAG,11:30 SCENE NOTE,[11:30 SCENE NOTE äöüßäö],11:30 现场勘查,11:30 現場検証
+RD_BP_HYPO_TAG,THEORY?,[THEORY? äöü],假设?,仮説?
+RD_BP_HYPO_SELECTED_FMT,THEORY PIN: Click room to place %s (or ESC),[THEORY PIN: Click room to place  äöüßäöüßäöü]%s[ (or ESC) äöü],假设模式: 点击房间放置%s (ESC取消),仮説配置: %sを置く部屋を選択 (ESC解除)
+RD_BP_LEGEND,SOLID = LOGGED  |  DASHED = THEORY  |  LOUPE = 11:30 STATIC SCENE,[SOLID = LOGGED  |  DASHED = THEORY  |  LOUPE = 11:30 STATIC SCENE äöüßäöüßäöüßäöüßäöüßäöü],实线=实录 | 虚线=假设 | 放大镜=11:30静态勘查,実線=記録 | 点線=仮説 | ルーペ=11:30現場検証
+RD_TIME_PREV_BTN,-1m,[-1m äöü],-1分,-1分
+RD_TIME_NEXT_BTN,+1m,[+1m äöü],+1分,+1分
+RD_TIME_PLAY_BTN,PLAY,[PLAY äöü],播放,再生
+RD_TIME_PAUSE_BTN,PAUSE,[PAUSE äöü],暂停,停止
+RD_TIME_STATUS_NORMAL,NOMINAL TELEMETRY,[NOMINAL TELEMETRY äöüßäö],系统正常,正常稼働
+RD_TIME_STATUS_PING,11:05 SAFE PING: 420g PRESENT,[11:05 SAFE PING: 420g PRESENT äöüßäöüßäö],11:05重量回传: 420g在位,11:05重量応答: 420g確認
+RD_TIME_STATUS_BLACKOUT,R4 BLACKOUT: READER & ALARM OFF,[R4 BLACKOUT: READER & ALARM OFF äöüßäöüßäöü],R4停电: 读卡器与警报离线,R4停電: 読取機・警報停止
+RD_TIME_STATUS_ANOMALY,R4 BLACKOUT | 11:15 LOG ANOMALY!,[R4 BLACKOUT | 11:15 LOG ANOMALY! äöüßäöüßäöü],R4停电 | 11:15刷卡异常!,R4停電 | 11:15記録異常!
+RD_TIME_STATUS_RESTORE,15m AUTO-RECLOSE | SAFE EMPTY 0g,[15m AUTO-RECLOSE | SAFE EMPTY 0g äöüßäöüßäöü],15分自动合闸 | 保险柜0g,15分自動復旧 | 金庫0g
+RD_TIME_STATUS_INSPECT,11:30 POST-INCIDENT INSPECTION,[11:30 POST-INCIDENT INSPECTION äöüßäöüßäö],11:30 事后现场勘查,11:30 事後現場検証
+RD_SUS_KRAMER,V. KRAMER,[V. KRAMER äöü],V. 克拉默,V. クレイマー
+RD_SUS_SATO,M. SATO,[M. SATO äöü],M. 佐藤,M. サトウ
+RD_SUS_VANCE,E. VANCE,[E. VANCE äöü],E. 范斯,E. ヴァンス
+RD_SUS_BRENNER,H. BRENNER,[H. BRENNER äöüß],H. 布伦纳,H. ブレナー
+RD_ROLE_KRAMER,#01 Chief Auditor (Cylinder),[#01 Chief Auditor (Cylinder) äöüßäöüßäö],#01 首席审计 (圆柱),#01 主任監査 (円柱)
+RD_ROLE_SATO,#02 Maintenance Tech (Prism),[#02 Maintenance Tech (Prism) äöüßäöüßäö],#02 维修技师 (棱柱),#02 保守技師 (三角柱)
+RD_ROLE_VANCE,#03 Senior Archivist (Octagon),[#03 Senior Archivist (Octagon) äöüßäöüßäö],#03 高级档案员 (八角),#03 主任書庫員 (八角柱)
+RD_ROLE_BRENNER,#04 Floor Guard (Rook),[#04 Floor Guard (Rook) äöüßäöüß],#04 楼层警卫 (塔形),#04 巡回警備 (ルーク)
+RD_TAB_LOGS,[1] PUNCH-LOGS,[[1] PUNCH-LOGS äöüßä],[1] 穿孔记录,[1] 記録帯
+RD_TAB_TELEX,[2] TELEX & SCENE,[[2] TELEX & SCENE äöüßäö],[2] 电传与勘查,[2] 電報・検証
+RD_TAB_THREADS,[3] RED-THREAD,[[3] RED-THREAD äöüßä],[3] 红线墙,[3] 赤糸整理
+RD_TAB_VERDICT,[4] VERDICT,[[4] VERDICT äöüß],[4] 判决卡,[4] 判決書
+RD_SEC_PWR_LOGS,POWER & VAULT SENSOR STRIP (L-PWR),[POWER & VAULT SENSOR STRIP (L-PWR) äöüßäöüßäöüß],电力与金库传感器带 (L-PWR),電源・金庫センサ記録 (L-PWR)
+RD_SEC_KEY_LOGS,KEYCARD ACCESS PUNCH-TAPE (L-KEY),[KEYCARD ACCESS PUNCH-TAPE (L-KEY) äöüßäöüßäöüß],门禁穿孔纸带 (L-KEY),入退室穿孔テープ (L-KEY)
+RD_SEC_TELEXES,DISPATCH TELEX SLIPS (T-01..03),[DISPATCH TELEX SLIPS (T-01..03) äöüßäöüßäöü],调度电传单 (T-01..03),電報・業務票 (T-01..03)
+RD_SEC_INSPECTIONS,11:30 CRIME SCENE INSPECTION (STATIC),[11:30 CRIME SCENE INSPECTION (STATIC) äöüßäöüßäöüßä],11:30 现场静态勘查记录,11:30 現場検証メモ (静的)
+RD_ROW_PIN_BTN,PIN,[PIN äöü],连线,接続
+RD_ROW_ANCHOR_BTN,LINK,[LINK äöü],配对,結合
+RD_ROW_JUMP_BTN,GO,[GO äöü],定位,移動
+RD_THREADS_EMPTY,No Red-Threads pinned yet. Click PIN on two conflicting clues.,[No Red-Threads pinned yet. Click PIN on two conflicting clues. äöüßäöüßäöüßäöüßäöüßäö],尚未建立红线。点击两条矛盾证据上的连线按钮。,赤糸は未登録。矛盾する2件の証拠で接続を押す。
+RD_UNPIN_BTN,UNPIN,[UNPIN äöü],移除,解除
+RD_FACTS_HEADER,CORROBORATED CASE FACTS (%d/%d),[CORROBORATED CASE FACTS ( äöüßäöüßä]%d[/ äöü]%d[) äöü],已证实案情事实 (%d/%d),裏付け済み事実 (%d/%d)
+RD_THREADS_HEADER,ACTIVE RED-THREADS (%d),[ACTIVE RED-THREADS ( äöüßäöü]%d[) äöü],当前红线连接 (%d),接続中の赤糸 (%d)
+RD_FACT_LOCKED,[UNVERIFIED] Pin contradicting evidence pair to corroborate.,[[UNVERIFIED] Pin contradicting evidence pair to corroborate. äöüßäöüßäöüßäöüßäöüßä],[未证实] 连接相互矛盾的证据以确认事实。,[未確認] 矛盾する証拠対を赤糸で結ぶと確定。
+RD_EV_LKEY1,11:02 | #01 KRAMER  R3 Archive -> R2 Corridor,[11:02 | #01 KRAMER  R3 Archive -> R2 Corridor äöüßäöüßäöüßäöüß],11:02 | #01 克拉默  R3档案室 -> R2走廊,11:02 | #01 クレイマー R3書庫 -> R2廊下
+RD_EV_LKEY2,11:04 | #01 KRAMER  R1 Lobby -> STREET (Off-Site),[11:04 | #01 KRAMER  R1 Lobby -> STREET (Off-Site) äöüßäöüßäöüßäöüßä],11:04 | #01 克拉默  R1大厅 -> 街门(离场),11:04 | #01 クレイマー R1ロビー -> 正門外
+RD_EV_LKEY3,11:06 | #03 VANCE   R2 Corridor -> R3 Archive,[11:06 | #03 VANCE   R2 Corridor -> R3 Archive äöüßäöüßäöüßäöüß],11:06 | #03 范斯    R2走廊 -> R3档案室,11:06 | #03 ヴァンス   R2廊下 -> R3書庫
+RD_EV_LKEY4,11:08 | #04 BRENNER R1 Lobby -> R2 Corridor Patrol,[11:08 | #04 BRENNER R1 Lobby -> R2 Corridor Patrol äöüßäöüßäöüßäöüßäö],11:08 | #04 布伦纳  R1大厅 -> R2走廊巡逻,11:08 | #04 ブレナー   R1ロビー -> R2巡回
+RD_EV_LKEY5,11:09 | #02 SATO    R2 Corridor -> R5 Switchgear,[11:09 | #02 SATO    R2 Corridor -> R5 Switchgear äöüßäöüßäöüßäöüßä],11:09 | #02 佐藤    R2走廊 -> R5配电室,11:09 | #02 サトウ     R2廊下 -> R5配電室
+RD_EV_LKEY6,11:13 | #02 SATO    R5 Switchgear -> R1 Security Lobby,[11:13 | #02 SATO    R5 Switchgear -> R1 Security Lobby äöüßäöüßäöüßäöüßäöü],11:13 | #02 佐藤    R5配电室 -> R1安保大厅,11:13 | #02 サトウ     R5配電室 -> R1保安ロビー
+RD_EV_LKEY8,11:15 | #04 BRENNER R4 Vault B -- GRANTED [!],[11:15 | #04 BRENNER R4 Vault B -- GRANTED [!] äöüßäöüßäöüßäöüß],11:15 | #04 布伦纳  R4金库 -- 放行 [!],11:15 | #04 ブレナー   R4金庫 -- 許可 [!]
+RD_EV_LKEY7B,11:19 | #02 SATO    R1 Lobby -> R2 Corridor,[11:19 | #02 SATO    R1 Lobby -> R2 Corridor äöüßäöüßäöüßäöü],11:19 | #02 佐藤    R1大厅 -> R2走廊,11:19 | #02 サトウ     R1ロビー -> R2廊下
+RD_EV_LKEY7,11:26 | #03 VANCE   R3 Archive -> R2 Corridor,[11:26 | #03 VANCE   R3 Archive -> R2 Corridor äöüßäöüßäöüßäöüß],11:26 | #03 范斯    R3档案室 -> R2走廊,11:26 | #03 ヴァンス   R3書庫 -> R2廊下
+RD_EV_LPWR1,11:05 | R4 Safe Weight-Plate Ping: PRESENT (420g),[11:05 | R4 Safe Weight-Plate Ping: PRESENT (420g) äöüßäöüßäöüßäöüßä],11:05 | R4保险柜重量回传: 在位 (420g),11:05 | R4金庫重量応答: 在庫 (420g)
+RD_EV_LPWR2,11:10 | Breaker B-4 (R4 Power/Reader/Alarm): MANUAL THROW OFF,[11:10 | Breaker B-4 (R4 Power/Reader/Alarm): MANUAL THROW OFF äöüßäöüßäöüßäöüßäöüßä],11:10 | 断路器B-4(R4供电/读卡/警报): 手动分闸,11:10 | 遮断器B-4(R4電源/読取/警報): 手動遮断
+RD_EV_LPWR3,11:25 | B-4 15m THERMAL AUTO-RECLOSE | R4 Safe: EMPTY (0g),[11:25 | B-4 15m THERMAL AUTO-RECLOSE | R4 Safe: EMPTY (0g) äöüßäöüßäöüßäöüßäöüß],11:25 | B-4 15分热自动合闸 | R4保险柜: 空(0g),11:25 | B-4 15分熱自動復旧 | R4金庫: 空(0g)
+RD_EV_LPWR4,11:00-11:30 | R4 Door Reed Sensor: SEALED (0 opens),[11:00-11:30 | R4 Door Reed Sensor: SEALED (0 opens) äöüßäöüßäöüßäöüßäö],11:00-11:30 | R4金库门磁: 持续闭合(0次开启),11:00-11:30 | R4扉リードセンサ: 常時閉鎖(開閉0)
+RD_TELEX_01,"SATO drew Hex Driver #W3. Breaker B-4 feeds R4 Power, Card Reader, and Safe Weight-Plate Live Alarm; manual throw holds exact 15m thermal auto-reclose. R4 Mag-Lock fail-secure.","[SATO drew Hex Driver #W3. Breaker B-4 feeds R4 Power, Card Reader, and Safe Weight-Plate Live Alarm; manual throw holds exact 15m thermal auto-reclose. R4 Mag-Lock fail-secure. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäö]",10:45 佐藤领用六角起子#W3。B-4为R4电力、读卡器及保险柜重量实时警报供电，手动分闸精确15分钟自动合闸。R4磁力锁断电闭锁。,10:45 サトウが六角レンチ#W3借用。B-4はR4電源・読取機・金庫重量警報へ給電し、手動遮断は厳密に15分で自動復旧。R4磁気錠は停電時閉鎖。
+RD_TELEX_02,10:50 E. VANCE requested R4 Vault B microfilm shelf index. 11:04 V. KRAMER signed out Street Gate; confirmed off-site courier wire from Downtown Post Office at 11:16.,[10:50 E. VANCE requested R4 Vault B microfilm shelf index. 11:04 V. KRAMER signed out Street Gate; confirmed off-site courier wire from Downtown Post Office at 11:16. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäö],10:50 范斯调阅R4金库缩微胶片索引。11:04 克拉默登记离场，11:16市中心邮局汇电核实其不在场。,10:50 ヴァンスがR4金庫マイクロフィルム棚索引を請求。11:04 クレイマー退場、11:16中央郵便局から送金電報確認。
+RD_TELEX_03,Continuous 3m call from R2 Corridor Wall Phone by H. BRENNER (11:14-11:17): 'Corridor dim. Tested R4 Vault handle -- mag-lock deadbolted shut.',[Continuous 3m call from R2 Corridor Wall Phone by H. BRENNER (11:14-11:17): 'Corridor dim. Tested R4 Vault handle -- mag-lock deadbolted shut.' äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäö],11:14-11:17 布伦纳在R2壁挂电话连续通话3分钟: 走廊变暗，试拉R4金库门把手，磁力锁死锁紧闭。,11:14-11:17 ブレナーがR2廊下電話で3分連続通話: 廊下が暗く、R4金庫把手を確認したが磁気錠は完全施錠。
+RD_INSP_R3R4,11:30 Scene Note: R3-R4 vent grille unbolted with 6-pt Hex Driver #W3; fresh brass floor shavings inside R4.,[11:30 Scene Note: R3-R4 vent grille unbolted with 6-pt Hex Driver #W3; fresh brass floor shavings inside R4. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäö],11:30 勘查: R3-R4通风栅栏被#W3六角起子拆下，R4地面有新鲜黄铜碎屑。,11:30 現場検証: R3-R4通気口が#W3六角レンチで外され、R4床に黄銅削り屑あり。
+RD_INSP_R1,11:30 Scene Note: Fresh razor splice and manual punch holes on R1 Access Punch-Tape reel at 11:15 slot.,[11:30 Scene Note: Fresh razor splice and manual punch holes on R1 Access Punch-Tape reel at 11:15 slot. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüß],11:30 勘查: R1门禁纸带卷11:15位置有新鲜刀片拼接与手动打孔痕。,11:30 現場検証: R1穿孔テープ11:15位置に刃物切断と手作業穿孔の痕跡。
+RD_FACT_FORGED_LOG,FACT: 11:15 Badge #04 Vault log is forged on R1 punch-tape.,[FACT: 11:15 Badge #04 Vault log is forged on R1 punch-tape. äöüßäöüßäöüßäöüßäöüßä],事实: 11:15 #04号进金库记录系R1纸带伪造。,事実: 11:15の#04入室記録はR1テープ上の偽造。
+RD_FACT_SATO_SABOTAGE,"FACT: Sato alone in R5 threw B-4, silencing R4 Safe Alarm for 15m.","[FACT: Sato alone in R5 threw B-4, silencing R4 Safe Alarm for 15m. äöüßäöüßäöüßäöüßäöüßäöü]",事实: 佐藤独在R5拉断B-4，使R4重量警报离线15分。,事実: R5単独のサトウがB-4を遮断しR4警報を15分停止。
+RD_FACT_SATO_FORGER,FACT: Sato alone in R1 (11:13-11:19) spliced fake 11:15 log.,[FACT: Sato alone in R1 (11:13-11:19) spliced fake 11:15 log. äöüßäöüßäöüßäöüßäöüßä],事实: 佐藤11:13-11:19独在R1拼接伪造11:15记录。,事実: 11:13-11:19にR1単独のサトウが11:15記録を偽造。
+RD_FACT_VENT_ENTRY,FACT: Vault breached via R3-R4 vent with #W3 driver; door stayed sealed.,[FACT: Vault breached via R3-R4 vent with #W3 driver; door stayed sealed. äöüßäöüßäöüßäöüßäöüßäöüßä],事实: 窃贼用#W3起子经R3-R4风道潜入，金库门未开。,事実: #W3でR3-R4通気口から侵入。金庫扉は常時閉鎖。
+RD_FACT_VANCE_THIEF,FACT: Vance alone in R3 (11:06-11:26) held R4 shelf index & vent access.,[FACT: Vance alone in R3 (11:06-11:26) held R4 shelf index & vent access. äöüßäöüßäöüßäöüßäöüßäöüßä],事实: 范斯11:06-11:26独在R3且持索引，唯一可经风道入库。,事実: 11:06-11:26にR3単独のヴァンスが索引と通気口経路を保有。
+RD_FACT_KRAMER_CLEARED,FACT: Kramer left 11:04 before 11:05 safe ping & wired off-site 11:16.,[FACT: Kramer left 11:04 before 11:05 safe ping & wired off-site 11:16. äöüßäöüßäöüßäöüßäöüßäöüß],事实: 克拉默11:04离场早于11:05在位回传，11:16场外发报。,事実: クレイマーは11:05確認前の11:04に退場し11:16場外電報。
+RD_VERDICT_HEADER,CAUSAL INDICTMENT CARD (1-CLICK ASSIGN),[CAUSAL INDICTMENT CARD (1-CLICK ASSIGN) äöüßäöüßäöüßäö],因果起诉卡 (单击指认),因果起訴カード (1クリック指定)
+RD_SLOT_THIEF,1. PRIMARY THIEF (Entered R4 Safe),[1. PRIMARY THIEF (Entered R4 Safe) äöüßäöüßäöüß],1. 主犯 (进入R4保险柜),1. 実行犯 (R4金庫へ侵入)
+RD_SLOT_ACCOMPLICE,2. INSIDE ACCOMPLICE (Blackout & Forgery),[2. INSIDE ACCOMPLICE (Blackout & Forgery) äöüßäöüßäöüßäö],2. 内应同伙 (断电与伪造),2. 共犯者 (停電工作と記録偽造)
+RD_SLOT_METHOD,3. VAULT ENTRY METHOD,[3. VAULT ENTRY METHOD äöüßäöü],3. 金库潜入方式,3. 金庫侵入経路
+RD_SLOT_COVERUP,4. COVER-UP MECHANISM,[4. COVER-UP MECHANISM äöüßäöü],4. 掩盖伪造手段,4. 隠蔽・偽装工作
+RD_CITE_PREFIX,PROOF CHIP:,[PROOF CHIP: äöüß],引证:,根拠:
+RD_CITE_NONE,Optional Proof Chip,[Optional Proof Chip äöüßäöü],可选证据标签,任意の根拠選択
+RD_METH_R3_VENT,R3-R4 Ventilation Shaft (#W3 Hex),[R3-R4 Ventilation Shaft (#W3 Hex) äöüßäöüßäöüß],经R3-R4通风管道 (#W3六角起子),R3-R4通気ダクト (#W3レンチ)
+RD_METH_VAULT_DOOR_KEYCARD,R4 Vault Door via Keycard,[R4 Vault Door via Keycard äöüßäöüßä],刷门禁卡走R4金库正门,カードキーでR4金庫正門通過
+RD_METH_VAULT_DOOR_MAGLOCK_FAIL,Mag-Lock Failed Open in Blackout,[Mag-Lock Failed Open in Blackout äöüßäöüßäöü],停电致磁力锁自动弹开,停電で磁気錠が解放された
+RD_METH_PRE_BLACKOUT_THEFT,Pre-11:05 Theft During Earlier Visit,[Pre-11:05 Theft During Earlier Visit äöüßäöüßäöüßä],11:05前提前窃取,11:05以前の事前窃盗
+RD_COV_FORGED_BADGE04_R1,Forged 11:15 Badge #04 on R1 Tape,[Forged 11:15 Badge #04 on R1 Tape äöüßäöüßäöüß],在R1纸带伪造11:15 #04记录,R1テープに11:15 #04記録を偽造
+RD_COV_GENUINE_BADGE04_ENTRY,Genuine Badge #04 Vault Entry,[Genuine Badge #04 Vault Entry äöüßäöüßäö],#04号真实刷卡进入金库,#04の正規カード入室
+RD_COV_B4_MANUAL_RESTORE_BY_GUARD,Guard Manually Reset B-4 at 11:25,[Guard Manually Reset B-4 at 11:25 äöüßäöüßäöüß],警卫于11:25手动恢复B-4,警備が11:25にB-4を手動復旧
+RD_COV_NO_COVERUP_SENSOR_GLITCH,Unaltered Tape / Sensor Glitch,[Unaltered Tape / Sensor Glitch äöüßäöüßäö],纸带未改动 / 传感器故障,テープ改ざん無・センサ誤作動
+RD_STAMP_BTN,STAMP INDICTMENT VERDICT,[STAMP INDICTMENT VERDICT äöüßäöüß],盖章签发起诉判决,起訴判決を押印
+RD_CONTRA_TITLE,CONTRADICTION NOTICE [%s],[CONTRADICTION NOTICE [ äöüßäöüß]%s[] äöü],矛盾驳回通知 [%s],矛盾通知 [%s]
+RD_ERR_INCOMPLETE_VERDICT,Assign all 4 Verdict slots before stamping.,[Assign all 4 Verdict slots before stamping. äöüßäöüßäöüßäöü],请先填满4项起诉槽位再盖章。,4項目すべて選択してから押印してください。
+RD_ERR_SLOT_EMPTY,Verdict slot is unassigned.,[Verdict slot is unassigned. äöüßäöüßä],起诉槽位尚未指定。,判決項目が未選択です。
+RD_VERDICT_VALID,All 4 slots corroborated. Indictment sealed.,[All 4 slots corroborated. Indictment sealed. äöüßäöüßäöüßäöü],四项结论完全吻合，起诉书已签发。,全4項目が裏付けられました。起訴成立。
+RD_CONTRA_METHOD_PREBLACKOUT,"Disproved by L-PWR-1: Safe pinged PRESENT (420g) at 11:05, proving theft occurred after 11:05.","[Disproved by L-PWR-1: Safe pinged PRESENT (420g) at 11:05, proving theft occurred after 11:05. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßä]",被L-PWR-1证伪: 11:05保险柜回传420g在位，失窃发生于11:05之后。,L-PWR-1と矛盾: 11:05時点で金庫は420g在庫あり。盗難は11:05以降。
+RD_CONTRA_METHOD_DOOR_SEALED,Disproved by L-PWR-4: R4 Door Reed stayed SEALED 11:00-11:30 with zero door opens.,[Disproved by L-PWR-4: R4 Door Reed stayed SEALED 11:00-11:30 with zero door opens. äöüßäöüßäöüßäöüßäöüßäöüßäöüßä],被L-PWR-4证伪: R4门磁11:00-11:30全程闭合，正门从未开启。,L-PWR-4と矛盾: R4扉センサは11:00-11:30常時閉鎖、開閉ゼロ。
+RD_CONTRA_METHOD_MAGLOCK,Disproved by T-01 & T-03: R4 Mag-Lock is fail-secure and Brenner tested it deadbolted shut.,[Disproved by T-01 & T-03: R4 Mag-Lock is fail-secure and Brenner tested it deadbolted shut. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüß],被T-01与T-03证伪: R4磁力锁断电闭锁，且布伦纳实测门已死锁。,T-01・T-03と矛盾: R4磁気錠は停電時閉鎖、ブレナーも施錠確認済み。
+RD_CONTRA_METHOD_GENERIC,Disproved by BP-R3R4: Physical inspection shows unbolted R3-R4 vent grille.,[Disproved by BP-R3R4: Physical inspection shows unbolted R3-R4 vent grille. äöüßäöüßäöüßäöüßäöüßäöüßäö],被BP-R3R4证伪: 现场勘查明确显示R3-R4风道被拆开。,BP-R3R4と矛盾: 現場検証でR3-R4通気口開放が確認済み。
+RD_CONTRA_COVER_GENUINE,Disproved by L-PWR-2 & T-03: R4 reader was off 11:10-11:25 and Brenner was on R2 phone 11:14-11:17.,[Disproved by L-PWR-2 & T-03: R4 reader was off 11:10-11:25 and Brenner was on R2 phone 11:14-11:17. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöü],被L-PWR-2与T-03证伪: R4读卡器11:10-11:25断电，且布伦纳11:14-11:17在R2通话。,L-PWR-2・T-03と矛盾: 11:10-11:25はR4読取機停止、ブレナーはR2通話中。
+RD_CONTRA_COVER_AUTORECLOSE,Disproved by L-PWR-3 & T-01: B-4 auto-reclosed at exact 15m (11:25) with R5 empty.,[Disproved by L-PWR-3 & T-01: B-4 auto-reclosed at exact 15m (11:25) with R5 empty. äöüßäöüßäöüßäöüßäöüßäöüßäöüßä],被L-PWR-3与T-01证伪: B-4按15分自动合闸，11:25配电室无人。,L-PWR-3・T-01と矛盾: B-4は厳密15分で自動復旧、11:25のR5は無人。
+RD_CONTRA_COVER_GLITCH,Disproved by BP-R1: Fresh razor splice found on R1 punch-tape reel at 11:15.,[Disproved by BP-R1: Fresh razor splice found on R1 punch-tape reel at 11:15. äöüßäöüßäöüßäöüßäöüßäöüßäöü],被BP-R1证伪: R1穿孔纸带11:15处存在新鲜刀片拼接痕。,BP-R1と矛盾: R1穿孔テープ11:15位置に明確な刃物改ざん痕あり。
+RD_CONTRA_COVER_GENERIC,Disproved by L-KEY-8: 11:15 Badge #04 entry conflicts with blackout power strip.,[Disproved by L-KEY-8: 11:15 Badge #04 entry conflicts with blackout power strip. äöüßäöüßäöüßäöüßäöüßäöüßäöüß],被L-KEY-8证伪: 11:15 #04记录与断电记录直接冲突。,L-KEY-8と矛盾: 11:15の#04記録は停電記録と両立しない。
+RD_CONTRA_THIEF_KRAMER,Disproved by L-KEY-2 & L-PWR-1: Kramer exited Street Gate 11:04 before 11:05 safe ping & wired off-site 11:16.,[Disproved by L-KEY-2 & L-PWR-1: Kramer exited Street Gate 11:04 before 11:05 safe ping & wired off-site 11:16. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäö],被L-KEY-2与L-PWR-1证伪: 克拉默11:04已离场早于11:05回传，11:16场外发报。,L-KEY-2・L-PWR-1と矛盾: クレイマーは11:05前の11:04退場、11:16場外電報。
+RD_CONTRA_THIEF_BRENNER,Disproved by T-03: Brenner stayed on R2 wall phone 11:14-11:17 and never entered R3.,[Disproved by T-03: Brenner stayed on R2 wall phone 11:14-11:17 and never entered R3. äöüßäöüßäöüßäöüßäöüßäöüßäöüßä],被T-03证伪: 布伦纳11:14-11:17在R2通话且从未进入R3。,T-03と矛盾: ブレナーは11:14-11:17にR2通話中、R3未入室。
+RD_CONTRA_THIEF_SATO,"Disproved by L-KEY-6: Sato was logged in R5 (11:09-11:13) and R1 (11:13-11:19), never R3.","[Disproved by L-KEY-6: Sato was logged in R5 (11:09-11:13) and R1 (11:13-11:19), never R3. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöü]",被L-KEY-6证伪: 佐藤先后在R5与R1活动，从未进入R3。,L-KEY-6と矛盾: サトウはR5・R1に所在しR3へ未入室。
+RD_CONTRA_THIEF_GENERIC,Disproved by L-KEY-3: Check who uniquely occupied R3 during the 11:10-11:25 blackout.,[Disproved by L-KEY-3: Check who uniquely occupied R3 during the 11:10-11:25 blackout. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäö],被L-KEY-3证伪: 请核查11:10-11:25断电期间谁独自位于R3。,L-KEY-3と矛盾: 11:10-11:25停電中にR3単独在室の人物を確認。
+RD_CONTRA_ACC_SAME_PERSON,Disproved by L-KEY-5 & L-KEY-3: Two rooms (R3 and R5/R1) were occupied simultaneously.,[Disproved by L-KEY-5 & L-KEY-3: Two rooms (R3 and R5/R1) were occupied simultaneously. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäö],被L-KEY-5与L-KEY-3证伪: R3与R5/R1同时有不同人员活动。,L-KEY-5・L-KEY-3と矛盾: R3とR5/R1に同時刻で別人が所在。
+RD_CONTRA_ACC_KRAMER,Disproved by L-KEY-2 & T-02: Kramer left to STREET at 11:04 and wired from Downtown at 11:16.,[Disproved by L-KEY-2 & T-02: Kramer left to STREET at 11:04 and wired from Downtown at 11:16. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßä],被L-KEY-2与T-02证伪: 克拉默11:04离场并于11:16在市中心发报。,L-KEY-2・T-02と矛盾: クレイマーは11:04退場、11:16中央郵便局。
+RD_CONTRA_ACC_BRENNER,"Disproved by T-03: Brenner patrolled R2 and was on the wall phone 11:14-11:17, never in R5 or R1.","[Disproved by T-03: Brenner patrolled R2 and was on the wall phone 11:14-11:17, never in R5 or R1. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäö]",被T-03证伪: 布伦纳在R2巡逻并通话，未去过R5或R1。,T-03と矛盾: ブレナーはR2巡回・通話中でR5・R1未入室。
+RD_CONTRA_ACC_VANCE,Disproved by L-KEY-3 & T-01: Vance stayed in R3 11:06-11:26 and never entered R5 or R1.,[Disproved by L-KEY-3 & T-01: Vance stayed in R3 11:06-11:26 and never entered R5 or R1. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäö],被L-KEY-3与T-01证伪: 范斯11:06-11:26一直在R3，未去过R5或R1。,L-KEY-3・T-01と矛盾: ヴァンスは11:06-11:26までR3在室、R5・R1未入室。
+RD_CONTRA_ACC_GENERIC,Disproved by T-01: Check who drew #W3 and occupied R5 at 11:10 & R1 at 11:15.,[Disproved by T-01: Check who drew #W3 and occupied R5 at 11:10 & R1 at 11:15. äöüßäöüßäöüßäöüßäöüßäöüßäöü],被T-01证伪: 请核查谁借用#W3且在11:10独处R5、11:15独处R1。,T-01と矛盾: #W3借用者かつ11:10のR5・11:15のR1単独在室者を確認。
+RD_HINT_1,HINT: Compare L-KEY-8 (11:15 Brenner -> R4 GRANTED) against L-PWR-2 (11:10 B-4 outage).,[HINT: Compare L-KEY-8 (11:15 Brenner -> R4 GRANTED) against L-PWR-2 (11:10 B-4 outage). äöüßäöüßäöüßäöüßäöüßäöüßäöüßäö],提示: 对比L-KEY-8(11:15布伦纳进R4)与L-PWR-2(11:10 B-4断电)。,ヒント: L-KEY-8(11:15 R4入室)とL-PWR-2(11:10 B-4停電)を比較。
+RD_HINT_2,HINT: Check R5 at 11:10 (L-KEY-5) and read T-01 on Breaker B-4's Safe Live Alarm.,[HINT: Check R5 at 11:10 (L-KEY-5) and read T-01 on Breaker B-4's Safe Live Alarm. äöüßäöüßäöüßäöüßäöüßäöüßäöüß],提示: 查看11:10谁在R5(L-KEY-5)，并读T-01关于B-4重量警报的说明。,ヒント: 11:10のR5在室者(L-KEY-5)とT-01のB-4警報仕様を確認。
+RD_HINT_3,HINT: Compare 11:30 vent note (BP-R3R4) with R4 Door Reed sensor (L-PWR-4).,[HINT: Compare 11:30 vent note (BP-R3R4) with R4 Door Reed sensor (L-PWR-4). äöüßäöüßäöüßäöüßäöüßäöüßäö],提示: 对比11:30风道勘查(BP-R3R4)与R4门磁(L-PWR-4)。,ヒント: 11:30通気口検証(BP-R3R4)とR4扉センサ(L-PWR-4)を比較。
+RD_HINT_4,HINT: Who stayed uniquely alone in R3 Archive from 11:06 to 11:26 (L-KEY-3 / T-02)?,[HINT: Who stayed uniquely alone in R3 Archive from 11:06 to 11:26 (L-KEY-3 / T-02)? äöüßäöüßäöüßäöüßäöüßäöüßäöüßä],提示: 11:06至11:26期间谁独自留在R3档案室(L-KEY-3 / T-02)?,ヒント: 11:06-11:26にR3書庫へ単独在室した人物は(L-KEY-3 / T-02)?
+RD_HINTS_DISABLED,Hints are OFF in Settings (ESC). Enable to use Hint Ledger.,[Hints are OFF in Settings (ESC). Enable to use Hint Ledger. äöüßäöüßäöüßäöüßäöüßä],提示已在设置(ESC)中关闭。开启后可使用。,ヒントは設定(ESC)でOFFです。有効にしてください。
+RD_RECON_BANNER,CRIME RECONSTRUCTION (%0.1fs / 10.0s),[CRIME RECONSTRUCTION ( äöüßäöüß]%0.1f[s / 10.0s) äöüß],案情还原重演 (%0.1fs / 10.0s),犯行再現 (%0.1fs / 10.0s)
+RD_RECON_BEAT1,"11:10 | M. SATO alone in R5 throws Breaker B-4 -> R4 Power, Card Reader & Safe Alarm go dark.","[11:10 | M. SATO alone in R5 throws Breaker B-4 -> R4 Power, Card Reader & Safe Alarm go dark. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßä]",11:10 | 佐藤独在R5拉下B-4 -> R4电力、读卡器与重量警报全部断电。,11:10 | R5単独のサトウがB-4遮断 -> R4電源・読取機・重量警報停止。
+RD_RECON_BEAT2,"11:12 | E. VANCE alone in R3 unbolts vent using Sato's #W3 driver, enters dark R4, steals 420g microfilm.","[11:12 | E. VANCE alone in R3 unbolts vent using Sato's #W3 driver, enters dark R4, steals 420g microfilm. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßä]",11:12 | 范斯独在R3用佐藤的#W3起子拆通风道潜入R4，窃走420g缩微胶片。,11:12 | R3単独のヴァンスが#W3で通気口を外し暗闇のR4から420g窃盗。
+RD_RECON_BEAT3,11:15 | M. SATO alone in R1 razor-splices fake Badge #04 log while Brenner is on R2 wall phone.,[11:15 | M. SATO alone in R1 razor-splices fake Badge #04 log while Brenner is on R2 wall phone. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßä],11:15 | 佐藤独在R1拼接伪造#04进库记录，此时布伦纳正在R2通话。,11:15 | R1単独のサトウが#04偽造記録を貼付。ブレナーはR2通話中。
+RD_RECON_BEAT4,11:25 | Breaker B-4 completes 15m thermal auto-reclose -> lights return -> Safe pings EMPTY (0g).,[11:25 | Breaker B-4 completes 15m thermal auto-reclose -> lights return -> Safe pings EMPTY (0g). äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäö],11:25 | B-4满15分钟自动合闸恢复供电 -> 保险柜回传空置(0g)。,11:25 | B-4が15分で自動復旧し通電再開 -> 金庫は空(0g)を報告。
+RD_WIN_STAMP,CASE CLOSED - INDICTMENT ISSUED,[CASE CLOSED - INDICTMENT ISSUED äöüßäöüßäöü],结案 - 起诉书已签发,事件解決 - 起訴状発付
+RD_LOSS_STAMP,CASE DISMISSED - 0 STAMPS LEFT,[CASE DISMISSED - 0 STAMPS LEFT äöüßäöüßäö],驳回 - 印章已耗尽,却下 - 印鑑残数0
+RD_SUMMARY_FMT,Time: %ds | Stamps Left: %d/3 | Threads: %d | Facts: %d/6 | Hints: %d,[Time:  äöü]%d[s | Stamps Left:  äöüßäö]%d[/3 | Threads:  äöüßä]%d[ | Facts:  äöüß]%d[/6 | Hints:  äöüß]%d,耗时: %d秒 | 余章: %d/3 | 红线: %d | 事实: %d/6 | 提示: %d,時間: %d秒 | 残印: %d/3 | 赤糸: %d | 事実: %d/6 | ヒント: %d
+RD_REPLAY_RECON_BTN,REPLAY 10s RECON,[REPLAY 10s RECON äöüßäö],重放10秒还原,10秒再現を再生
+RD_RETRY_BTN,REVIEW & RETRY,[REVIEW & RETRY äöüßä],复核证据重试,証拠を見直す
+RD_RESET_BTN,NEW CASE RUN,[NEW CASE RUN äöüß],重新开始本案,最初からやり直す
+RD_COPY_TEL_BTN,COPY TELEMETRY JSON,[COPY TELEMETRY JSON äöüßäöü],复制测试日志JSON,計測JSONをコピー
+RD_COPIED_OK,Telemetry JSON copied & saved locally.,[Telemetry JSON copied & saved locally. äöüßäöüßäöüßä],测试日志已复制并本地保存。,計測JSONをコピー・保存しました。
+RD_PAUSE_TITLE,DOSSIER PAUSED - ATOMIC SAVE READY,[DOSSIER PAUSED - ATOMIC SAVE READY äöüßäöüßäöüß],卷宗已暂停 - 随时原子存档,一時停止 - いつでも保存可能
+RD_RESUME_BTN,RESUME [ESC],[RESUME [ESC] äöüß],继续 [ESC],再開 [ESC]
+RD_SAVE_NOW_BTN,SAVE PROGRESS,[SAVE PROGRESS äöüßä],立即保存,今すぐ保存
+RD_SAVE_QUIT_BTN,SAVE & EXIT,[SAVE & EXIT äöüß],保存并退出,保存して終了
+RD_SAVED_OK,Saved atomically to slot 0.,[Saved atomically to slot 0. äöüßäöüßä],已原子保存至槽位0。,スロット0へ安全に保存しました。
+RD_UI_SCALE_LABEL,UI SCALE: %d%%,[UI SCALE:  äöüß]%d%%,界面缩放: %d%%,UI倍率: %d%%
+RD_SKIP_HINTS_LABEL,Skip Orientation / Hints Off,[Skip Orientation / Hints Off äöüßäöüßäö],跳过引导 / 关闭提示,案内スキップ・ヒントOFF
+RD_LOCALE_LABEL,LANGUAGE / LAYOUT,[LANGUAGE / LAYOUT äöüßäö],语言与排版,言語・レイアウト
+RD_TESTER_ID_LABEL,PLAYTESTER ID,[PLAYTESTER ID äöüßä],测试员编号,テスターID
+RD_SHORTCUTS_TIP,Keys: Left/Right Scrub | 1-4 Tabs | R Pin | Z Undo | Space Play | ESC Menu,[Keys: Left/Right Scrub | 1-4 Tabs | R Pin | Z Undo | Space Play | ESC Menu äöüßäöüßäöüßäöüßäöüßäöüßäö],快捷键: 左右拖时间 | 1-4切换 | R红线 | Z撤销 | 空格播放 | ESC菜单,操作: 左右時刻 | 1-4タブ | R赤糸 | Z戻す | Space再生 | ESC設定
