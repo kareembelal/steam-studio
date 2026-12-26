@@ -1,14 +1,27 @@
 #!/usr/bin/env bash
-# PT-01: Multi-platform Godot 4.4-stable release exporter (HTML5/Web + Windows x86_64)
+# PT-01: Multi-platform Godot 4.4-stable release exporter (HTML5/Web + optional Windows x86_64)
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 EXPORT_ROOT="${REPO_ROOT}/exports"
-PROTOS=("brineworks" "redline_docket" "lantern_charter")
+PROTOS=()
+WEB_ONLY=0
 MAX_ZIP_MB=150
 
-if [ "$#" -gt 0 ]; then
-  PROTOS=("$@")
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --web-only)
+      WEB_ONLY=1
+      ;;
+    *)
+      PROTOS+=("$1")
+      ;;
+  esac
+  shift
+done
+
+if [ "${#PROTOS[@]}" -eq 0 ]; then
+  PROTOS=("brineworks" "redline_docket" "lantern_charter")
 fi
 
 export PATH="${HOME}/.local/bin:${PATH}"
@@ -34,7 +47,11 @@ for proto in "${PROTOS[@]}"; do
     exit 1
   fi
 
-  echo "=== Exporting ${proto} (Import + Web + Windows Desktop) ==="
+  if [ "${WEB_ONLY}" -eq 1 ]; then
+    echo "=== Exporting ${proto} (Import + Web HTML5 only) ==="
+  else
+    echo "=== Exporting ${proto} (Import + Web + Windows Desktop) ==="
+  fi
   # Ensure resources & translations are freshly imported before export
   godot --headless --path "${pdir}" --import
 
@@ -53,20 +70,25 @@ for proto in "${PROTOS[@]}"; do
     fi
   done
 
-  # 2. Windows Desktop x86_64
-  win_dir="${EXPORT_ROOT}/${proto}_win64"
-  rm -rf "${win_dir}" "${EXPORT_ROOT}/${proto}-win64.zip"
-  mkdir -p "${win_dir}"
-  godot --headless --path "${pdir}" --export-release "Windows Desktop" "${win_dir}/${proto}.exe"
-  (cd "${win_dir}" && zip -qr "${EXPORT_ROOT}/${proto}-win64.zip" .)
+  zlist=("${EXPORT_ROOT}/${proto}-web.zip")
 
-  if [ ! -f "${win_dir}/${proto}.exe" ] || [ ! -f "${win_dir}/${proto}.pck" ]; then
-    echo "[export_prototypes] ERROR: Missing Windows .exe or .pck in ${win_dir}" >&2
-    exit 1
+  if [ "${WEB_ONLY}" -eq 0 ]; then
+    # 2. Windows Desktop x86_64
+    win_dir="${EXPORT_ROOT}/${proto}_win64"
+    rm -rf "${win_dir}" "${EXPORT_ROOT}/${proto}-win64.zip"
+    mkdir -p "${win_dir}"
+    godot --headless --path "${pdir}" --export-release "Windows Desktop" "${win_dir}/${proto}.exe"
+    (cd "${win_dir}" && zip -qr "${EXPORT_ROOT}/${proto}-win64.zip" .)
+
+    if [ ! -f "${win_dir}/${proto}.exe" ] || [ ! -f "${win_dir}/${proto}.pck" ]; then
+      echo "[export_prototypes] ERROR: Missing Windows .exe or .pck in ${win_dir}" >&2
+      exit 1
+    fi
+    zlist+=("${EXPORT_ROOT}/${proto}-win64.zip")
   fi
 
   # Verify package size <= 150 MB
-  for zfile in "${EXPORT_ROOT}/${proto}-web.zip" "${EXPORT_ROOT}/${proto}-win64.zip"; do
+  for zfile in "${zlist[@]}"; do
     size_mb=$(du -m "${zfile}" | cut -f1)
     echo "  -> ${zfile} (${size_mb} MB)"
     if [ "${size_mb}" -gt "${MAX_ZIP_MB}" ]; then

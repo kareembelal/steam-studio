@@ -244,7 +244,19 @@ Phase 1 negative-review forensics (`data/exports/top_winners_negative_reviews.cs
 ### 7.2 Mandatory Pre-Merge & Phase Exit Quality Gates
 No PR or Phase Gate may pass unless ALL items below are green:
 1. **Governance & Evidence Check:** Every number cites its source file and exact-vs-estimate status; Zero Brain-Rot & Zero-Gaps rules satisfied.
-2. **Independent Adversarial Audit (`@critic`):** Phase 2 gate >= **85%** per category / **90/100** total (`93.5/100` PASSED); Phase 3 gate **ALL 3 prototypes >= 88/100** (`docs/06_phase3_prototype_scoring_log.md`) with valid Web + Windows exports.
-3. **Automated Technical Suite & CI (Phase 3+):** `.github/workflows/ci.yml` green — `gdformat --check`, `gdlint` (`gdtoolkit==4.3.1`), `godot --headless` (4.4-stable) parse check, `run_tests.gd`, `run_soak.gd`, `run_demo_parity.gd` (Phase 5–6), `sync_shared.py --check`, `check_i18n.py` (incl. `de_PSEUDO` + CJK glyphs), `check_copy.py --allowlist`, and `postprocess_sprite.py --verify` (incl. dimetric angle-drift & tile-seam checks) ALL exit `0`.
+2. **Independent Adversarial Audit (`@critic`):** Phase 2 gate >= **85%** per category / **90/100** total (`93.5/100` PASSED); Phase 3 gate **ALL 3 prototypes >= 88/100** (`docs/06_phase3_prototype_scoring_log.md`) under the active rubric (`ADR-009`: playable core loop + Web HTML5 export + basic smoke tests; soak/CSP/perf/Windows/audio/visual polish deferred to Phase 4).
+3. **Automated Technical Suite & CI (Phase 3+):** Run headless boot (`godot --headless --path <project_dir> --quit-after 1`) and basic smoke tests (`tests/run_tests.gd`). Full CI gates (`run_soak.gd`, `verify_case_solvability.gd`, `run_perf_bench.gd`, `run_demo_parity.gd`, Windows export, full audio/visual polish) are enforced on the winning title from Phase 4 onward (`ADR-009`).
 4. **Asset & Disclosure Compliance (Phase 3+):** `assets/ASSET_MANIFEST.csv` complete; zero unaudited AI assets; Steam AI disclosure language aligned verbatim with `AGENTS.md` §6.2.
 5. **Human Owner Sign-Off:** Final greenlight recorded in `DECISIONS.md` and corresponding task checked off in `MY_TASKS.md`.
+
+### 7.3 Mandatory `HANDOFF.md` Rule (Every Finished Task)
+- Maintain **`HANDOFF.md`** in the repository root and update it **in the same commit** after every finished task (commit + push after each finished task).
+- **Hard Length Cap:** Keep `HANDOFF.md` strictly **under 60 lines** containing:
+  1. Current state (branch, HEAD, active phase)
+  2. Done
+  3. Remaining
+  4. How to run and test
+  5. Critic scores
+  6. Open decisions
+  7. Next step
+

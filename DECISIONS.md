@@ -129,3 +129,24 @@
   4. **GitHub Pre-Release Binary Distribution (`exports/` Gitignored):** Packaged playtest builds (`exports/{brineworks,redline_docket,lantern_charter}-{web,win64}.zip`) are excluded from Git via `.gitignore` and attached to a **GitHub Pre-Release (`phase-3-playtest-v0.1`)** via `gh release create`, keeping repository size lean and well below GitHub limits.
   5. **GitHub Issues as Shared Swarm State:** Track all 34 Phase 3 backlog items live as GitHub Issues mapped in `docs/phase3_github_issues.json`. Engineering/QA/Packaging/Guide tasks (`31` issues) close with CLI verification evidence; human playtest execution & winner gate tasks (`PT-03`, `PT-04`, `PT-05`) stay **OPEN** with label `awaiting-human-playtest`.
 - **Consequences:** Clean repo paths, zero-friction browser & Windows testing for 5–10 humans, zero git-bloat binary commits, and crystal-clear GitHub Issue traceability across the entire Phase 3 swarm.
+
+---
+
+## ADR-009: Phase 3 Throwaway Micro-Prototype Scope Cut, Updated Critic Rubric & Mandatory `HANDOFF.md`
+- **Date:** 2026-12-26
+- **Status:** Accepted (Owner override; supersedes heavier Phase 3 full-suite rules in `ADR-008` and `docs/05_phase3_prototype_backlog.json`)
+- **Context:** Builders hit individual model quota right after drafting nearly complete prototypes on disk. Because Phase 3 micro-prototypes are **throwaway tests to validate whether the core loop is fun** with 5–10 human playtesters, burning quota on exhaustive soak/CSP/perf harnesses, Windows desktop exports, or audio/visual polish slows down human validation.
+- **Decision:**
+  1. **Scope Cut (Keep vs. Defer):**
+     - **KEEP:** Playable 5-minute core loop, single-threaded **Web (HTML5)** itch.io-ready export (`exports/<proto>-web.zip`), and basic headless smoke tests (`godot --headless --quit-after 1` + `tests/run_tests.gd`). Preserve existing uncommitted work on disk.
+     - **DEFER (Phase 4 / Post-Winner):** Soak, formal CSP, and perf suites (`run_soak.gd`, `verify_case_solvability.gd`, `run_perf_bench.gd`), Windows x86_64 `.exe` exports, and audio/visual polish passes.
+  2. **Updated Phase 3 Critic Rubric (`>= 88 / 100` Pass Mark Preserved):**
+     - **Playable Core Loop & Clarity (30 pts)** — end-to-end 5-min loop, clear UI/controls, real win/loss state, zero brain-rot.
+     - **Smoke Tests & Zero Bugs/Softlocks (25 pts)** — zero parse/runtime errors on headless boot, `tests/run_tests.gd` passes, no softlocks.
+     - **Core Hook Feel in First 5 Minutes (20 pts)** — signature mechanic lands cleanly in the opening 5 minutes.
+     - **Web (HTML5) Export Readiness (15 pts)** — clean single-threaded HTML5 export (`index.html/js/wasm/pck`) ready for itch.io.
+     - **Spec Alignment & Basic Hygiene (10 pts)** — faithful core loop per `docs/02_top3_prototype_specs.md` & clean code/copy hygiene (deferred suites/Windows/audio/visual polish explicitly exempt from deductions).
+  3. **Quota-Safe Sequential Swarm Rules:** Only **ONE** worker active at a time; no new agents spawned; do not wake `@producer` or `@architect` unless blocked; models pinned (`brineworks-dev`/`redline-dev`/`lantern-dev` keep current; `architect`/`critic` -> `gemini-4-neon-high`; `producer` -> `gemini-4-hydrogen-high`); order `brineworks-dev` -> `redline-dev` -> `lantern-dev` -> `critic` once -> targeted fixes only; board posts `<5` lines; commit + push after each finished task.
+  4. **Mandatory `HANDOFF.md` Rule (Added to `AGENTS.md` §7.3):** Maintain repo-root `HANDOFF.md` (`<60` lines: current state, done, remaining, how to run/test, critic scores, open decisions, next step) and update it in the **same commit** after every finished task.
+- **Consequences:** Rapid, low-quota delivery of 3 fun, playtester-ready HTML5 micro-prototypes with zero wasted polish before humans pick the single Phase 4 winner.
+
