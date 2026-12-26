@@ -8,7 +8,8 @@
 
 ## 1. How to Launch the 3 Builds (Zero-Friction Options)
 
-Download the playtest packages from our **GitHub Pre-Release `phase-3-playtest-v0.1`** (or use the direct itch.io / browser links shared by the studio owner):
+Download the three `12 MB` single-threaded HTML5/Web packages from our **GitHub Pre-Release `phase-3-playtest-v0.1`** / isolated [`phase-3-playtest-builds`](https://github.com/kareembelal/steam-studio/tree/phase-3-playtest-builds) branch (or use itch.io links shared by the owner):
+- **Direct Downloads:** [brineworks-web.zip](https://github.com/kareembelal/steam-studio/raw/phase-3-playtest-builds/brineworks-web.zip) · [redline_docket-web.zip](https://github.com/kareembelal/steam-studio/raw/phase-3-playtest-builds/redline_docket-web.zip) · [lantern_charter-web.zip](https://github.com/kareembelal/steam-studio/raw/phase-3-playtest-builds/lantern_charter-web.zip)
 
 ### Option A — Play in Browser (HTML5 / Web — Fastest, Zero Install!)
 - **Via itch.io / hosted link (Recommended):** Click the private URL for each prototype in your assigned order below. Works on Chrome, Firefox, Edge, and Safari (single-threaded Godot 4.4 Web export — no special browser flags needed).
