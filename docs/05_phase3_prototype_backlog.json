@@ -1,0 +1,1185 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-25",
+  "phase": "Phase 3 — Three Playable 5-Minute Micro-Prototypes & Human Playtest Bake-Off",
+  "schedule_window": "2027-01-04 to 2027-02-14 (Weeks 2–7)",
+  "critic_gate_reference": {
+    "document": "docs/04_iteration_scoring_log.md",
+    "iteration": 2,
+    "score": 93.5,
+    "status": "GATE PASSED",
+    "carryover_notes_integrated": [
+      "C-01: Brineworks Cycle 6–14 Tier-2 Dome pauses Salt Boost while dome_integrity < 100% (or requires 5 Water/cycle) so Scenario B (2 chains, no relocate) deterministically hits 0% HP even under active Salt Boost (embedded in P1-02 & P1-07).",
+      "C-02: Redline Docket Case 00 T-01 explicitly states Breaker B-4 feeds R4 Power, Card Reader, AND R4 Safe Weight-Plate Live Alarm 11:10–11:25 (embedded in P2-01 & P2-06).",
+      "C-03: Updated .github/ISSUE_TEMPLATE/playtest_report.md L43 from '10–35 hour' to '8–22 hour' trimmed complete 1.0 version (resolved directly on disk)."
+    ]
+  },
+  "toolchain_pins": {
+    "godot_version": "4.4-stable",
+    "godot_renderer": "gl_compatibility",
+    "gdtoolkit_version": "4.3.1",
+    "ci_workflow": ".github/workflows/ci.yml",
+    "asset_manifest": "assets/ASSET_MANIFEST.csv",
+    "telemetry_filename_pattern": "playtest_<proto>_<tester_id>.json"
+  },
+  "prototypes": [
+    {
+      "id": "P1",
+      "slug": "p1_brineworks",
+      "title": "BRINEWORKS",
+      "funnel_score": 92,
+      "target_price_usd": 19.99,
+      "directory": "prototypes/p1_brineworks",
+      "trimmed_1_0_scope": "4 escalating Islands (12–16h), <3,500 words"
+    },
+    {
+      "id": "P2",
+      "slug": "p2_redline_docket",
+      "title": "REDLINE DOCKET",
+      "funnel_score": 86,
+      "target_price_usd": 16.99,
+      "directory": "prototypes/p2_redline_docket",
+      "trimmed_1_0_scope": "8 handcrafted interconnected Cases (8–11h), <6,500 words (Cold Cases -> Update 1.1)"
+    },
+    {
+      "id": "P3",
+      "slug": "p3_lantern_charter",
+      "title": "LANTERN CHARTER",
+      "funnel_score": 87,
+      "target_price_usd": 17.99,
+      "directory": "prototypes/p3_lantern_charter",
+      "trimmed_1_0_scope": "3 Frontier Biomes x 9 Ward Buildings x 3 Charter Seals (15–22h), <6,000 words"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "SH-01",
+      "stream": "SHARED",
+      "title": "Provision pinned Godot 4.4-stable headless toolchain, gdtoolkit==4.3.1, .gitignore & GitHub Actions CI",
+      "priority": "P0",
+      "week": "Week 2 (Jan 4–10)",
+      "target_dir": ".github/workflows/",
+      "owner_role": "@architect",
+      "labels": ["phase-3", "shared", "P0", "ci-infra"],
+      "dependencies": [],
+      "file_ownership": [
+        ".github/workflows/ci.yml",
+        ".gitignore",
+        "scripts/install_godot_ci.sh"
+      ],
+      "spec_refs": ["AGENTS.md §5", "docs/02_top3_prototype_specs.md §0.1, §6"],
+      "pain_points_addressed": [
+        "Prevents untested vibe-coded regressions (Defilade id=243868945 452v; Eslabong id=243888302 11v)"
+      ],
+      "carryover_notes": [],
+      "description": "Create repeatable Linux setup script installing pinned Godot 4.4-stable headless binary + export templates and gdtoolkit==4.3.1; add .godot/ to .gitignore; commit .github/workflows/ci.yml running gdformat --check, gdlint, godot --headless parse/unit/soak, check_i18n.py, check_copy.py, and postprocess_sprite.py --verify on every push and PR.",
+      "acceptance_criteria": [
+        "godot --version outputs 4.4.stable in devbox and GitHub Actions runner",
+        "gdlint --version and gdformat --version resolve gdtoolkit==4.3.1",
+        ".gitignore excludes .godot/ across prototypes/ and game/ without ignoring *.import",
+        ".github/workflows/ci.yml runs cleanly on push/PR and fails fast on any non-zero exit code"
+      ],
+      "verification_commands": [
+        "godot --version",
+        "gdlint --version",
+        "python3 -c \"import yaml; yaml.safe_load(open('.github/workflows/ci.yml'))\""
+      ],
+      "estimated_effort": "0.5 agent-day"
+    },
+    {
+      "id": "SH-02",
+      "stream": "SHARED",
+      "title": "Implement shared BaseSim RefCounted deterministic contract & canonical SHA-256 hashing",
+      "priority": "P0",
+      "week": "Week 2 (Jan 4–10)",
+      "target_dir": "prototypes/shared/",
+      "owner_role": "@architect",
+      "labels": ["phase-3", "shared", "P0", "sim-core"],
+      "dependencies": ["SH-01"],
+      "file_ownership": [
+        "prototypes/shared/sim_interface.gd",
+        "prototypes/shared/test_runner_base.gd",
+        "prototypes/shared/tests/test_base_sim.gd"
+      ],
+      "spec_refs": ["AGENTS.md §4", "docs/02_top3_prototype_specs.md §0.2"],
+      "pain_points_addressed": [
+        "Strict Vector2i/int deterministic logic with zero SceneTree coupling (shapez 2 id=224096746 19v float drift; Gladiator Guild id=236639539 50v softlocks)"
+      ],
+      "carryover_notes": [],
+      "description": "Build BaseSim (extends RefCounted, 0 Node/SceneTree imports) providing explicit seeded RandomNumberGenerator, ordered command_log, bounded 100-entry undo_stack ring buffer, typed apply_command/undo_last/serialize_to_dict hooks, and canonical key-sorted JSON SHA-256 compute_state_hash(). Include lightweight headless test runner base class.",
+      "acceptance_criteria": [
+        "Zero references to Node, Node2D, Control, Input, Time, SceneTree, or global rand*() inside sim_interface.gd",
+        "compute_state_hash() produces identical SHA-256 digest regardless of Dictionary insertion order",
+        "undo_stack enforces 100-entry bound without memory leak",
+        "Unit test suite passes headlessly with exit code 0"
+      ],
+      "verification_commands": [
+        "gdformat --check prototypes/shared/",
+        "gdlint prototypes/shared/",
+        "godot --headless --path prototypes/shared -s res://tests/test_base_sim.gd"
+      ],
+      "estimated_effort": "0.5 agent-day"
+    },
+    {
+      "id": "SH-03",
+      "stream": "SHARED",
+      "title": "Implement atomic SaveManager (Save & Exit Anywhere) and AppSettings (UI Scale 85–140%, Skip Hints)",
+      "priority": "P0",
+      "week": "Week 2 (Jan 4–10)",
+      "target_dir": "prototypes/shared/",
+      "owner_role": "@architect",
+      "labels": ["phase-3", "shared", "P0", "qol"],
+      "dependencies": ["SH-02"],
+      "file_ownership": [
+        "prototypes/shared/save_manager.gd",
+        "prototypes/shared/app_settings.gd",
+        "prototypes/shared/tests/test_save_manager.gd"
+      ],
+      "spec_refs": ["AGENTS.md §3.3, §4", "docs/02_top3_prototype_specs.md §0.1, §0.2"],
+      "pain_points_addressed": [
+        "Defilade id=243865972 (986v) & Star Trek id=218732350 (545v) missing mid-match save",
+        "Keep Driving id=226729923 (14v) UI scaling; Star Trek id=228632589 (319v) forced unskippable tutorial"
+      ],
+      "carryover_notes": [],
+      "description": "Implement atomic save persistence (.tmp write -> JSON round-trip parse validation -> .bak rotation -> DirAccess.rename_absolute) hooked into NOTIFICATION_WM_CLOSE_REQUEST, Pause Save & Quit, and phase transitions. Implement AppSettings persisting UI scale (85%–140%), Skip Tutorial / Hints Off toggle, audio bus volumes, and locale.",
+      "acceptance_criteria": [
+        "Simulated crash mid-write leaves prior valid .json / .bak intact (0 save corruption)",
+        "Round-trip save -> reload restores identical BaseSim compute_state_hash() and rng_state",
+        "AppSettings exposes UI scale 85%–140% and Skip Tutorial toggle persisted cleanly in user://settings.json"
+      ],
+      "verification_commands": [
+        "gdformat --check prototypes/shared/",
+        "gdlint prototypes/shared/",
+        "godot --headless --path prototypes/shared -s res://tests/test_save_manager.gd"
+      ],
+      "estimated_effort": "0.5 agent-day"
+    },
+    {
+      "id": "SH-04",
+      "stream": "SHARED",
+      "title": "Implement privacy-safe local TelemetryLogger (playtest_<proto>_<tester_id>.json)",
+      "priority": "P0",
+      "week": "Week 2 (Jan 4–10)",
+      "target_dir": "prototypes/shared/",
+      "owner_role": "@architect",
+      "labels": ["phase-3", "shared", "P0", "playtest"],
+      "dependencies": ["SH-02"],
+      "file_ownership": [
+        "prototypes/shared/telemetry_logger.gd",
+        "prototypes/shared/tests/test_telemetry_logger.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §0.5, §5.1", ".github/ISSUE_TEMPLATE/playtest_report.md"],
+      "pain_points_addressed": [
+        "Quantifies first-3-minute confusion & <2h refund churn objectively across 5–10 testers without network tracking"
+      ],
+      "carryover_notes": [],
+      "description": "Implement strictly local (zero HTTP/socket calls) TelemetryLogger writing user://playtest_logs/playtest_<proto>_<tester_id>.json with session_duration_sec, first_action_latency_sec, stuck_events_first_3min (>90s stall or hint click in 0:00–3:00), idle_intervals_gt_30s, undo_count, relocate_count, hint_count, win_loss_outcome, and p99_frame_ms.",
+      "acceptance_criteria": [
+        "Output filename matches playtest_<proto>_<tester_id>.json exactly",
+        "Zero HTTPRequest, StreamPeer, or network imports anywhere in telemetry_logger.gd",
+        "Validates JSON output schema on flush and supports 1-click Copy Log Folder Path on Win/Loss screen"
+      ],
+      "verification_commands": [
+        "gdformat --check prototypes/shared/",
+        "gdlint prototypes/shared/",
+        "godot --headless --path prototypes/shared -s res://tests/test_telemetry_logger.gd"
+      ],
+      "estimated_effort": "0.5 agent-day"
+    },
+    {
+      "id": "SH-05",
+      "stream": "SHARED",
+      "title": "Bundle OFL MSDF Latin+CJK font fallback chain & build check_i18n.py (+35% de_PSEUDO & glyph verifier)",
+      "priority": "P0",
+      "week": "Week 2 (Jan 4–10)",
+      "target_dir": "prototypes/shared/",
+      "owner_role": "@architect",
+      "labels": ["phase-3", "shared", "P0", "i18n"],
+      "dependencies": ["SH-01"],
+      "file_ownership": [
+        "prototypes/shared/fonts/studio_font_chain.tres",
+        "prototypes/shared/fonts/mono_font_chain.tres",
+        "prototypes/shared/fonts/OFL_LICENSE.txt",
+        "prototypes/shared/i18n_font_manager.gd",
+        "prototypes/shared/check_i18n.py"
+      ],
+      "spec_refs": ["AGENTS.md §3.3, §5", "docs/02_top3_prototype_specs.md §0.3"],
+      "pain_points_addressed": [
+        "Captures Phase 1 3.7x CJK/global revenue lift (sweet_spot_profile.csv) and eliminates Magicraft id=225595910 missing-letter glyphs & Eslabong id=243888302 jumping UI"
+      ],
+      "carryover_notes": [],
+      "description": "Configure OFL MSDF font fallback chains (Noto Sans + Noto Sans CJK SC/TC/JP/KR; JetBrains Mono + CJK fallback) and write check_i18n.py verifying: (1) zero hardcoded UI literals outside tr() in src/, (2) format placeholder parity (%s/%d) across all locales, (3) deterministic de_PSEUDO (+35% length expansion) generation & bounds check, and (4) 100% glyph coverage for all strings.csv codepoints.",
+      "acceptance_criteria": [
+        "All font assets carry verified OFL licenses logged in ASSET_MANIFEST.csv",
+        "check_i18n.py catches intentionally injected hardcoded UI strings, missing keys, and mismatched %d placeholders with non-zero exit code",
+        "check_i18n.py validates CJK test strings (zh_CN, ja) against bundled font glyph tables"
+      ],
+      "verification_commands": [
+        "python3 -m py_compile prototypes/shared/check_i18n.py",
+        "python3 prototypes/shared/check_i18n.py --self-test"
+      ],
+      "estimated_effort": "0.75 agent-day"
+    },
+    {
+      "id": "SH-06",
+      "stream": "SHARED",
+      "title": "Build postprocess_sprite.py (LUT quantization, alpha cleanup, 26.565° dimetric drift, tile-seam & manifest audit)",
+      "priority": "P0",
+      "week": "Week 2 (Jan 4–10)",
+      "target_dir": "prototypes/shared/",
+      "owner_role": "@art-pipeline",
+      "labels": ["phase-3", "shared", "P0", "art-pipeline", "anti-ai-slop"],
+      "dependencies": ["SH-01"],
+      "file_ownership": [
+        "prototypes/shared/postprocess_sprite.py",
+        "prototypes/shared/templates/iso_128x64_diamond_mask.png"
+      ],
+      "spec_refs": ["AGENTS.md §6.1", "docs/02_top3_prototype_specs.md §0.4"],
+      "pain_points_addressed": [
+        "Eliminates Roottrees id=233570843 (153v) AI artifacts, Super Fantasy Kingdom id=234335816 (23v) pixel-slewing, Eslabong id=234904440 (13v) asset licensing, and Critic Pre-Mortem isometric drift"
+      ],
+      "carryover_notes": [],
+      "description": "Write deterministic Python sprite post-processor & CI verifier enforcing: (1) alpha halo threshold (<24->0, >235->255), (2) 18–20 color Studio JSON LUT quantization, (3) 64x64/128x96/128x128 texel normalization, (4) 26.565° (128x64 diamond) dimetric angle-drift check rejecting >2px base deviation, (5) terrain tile-seam wrap audit (mean_edge_delta <= 12), (6) top-left 45° lighting quadrant check, and (7) --verify mode auditing SHA-256 hashes & human_reviewer fields in assets/ASSET_MANIFEST.csv.",
+      "acceptance_criteria": [
+        "Self-test rejects synthetic tilted-base sprite (>2px drift), high-delta seam tile (>12), halo fringe PNG, and unmanifested asset file",
+        "Quantized output pixels strictly belong to the target palette LUT JSON",
+        "--verify exits 0 only when every asset in assets/ has a matching SHA-256 row in assets/ASSET_MANIFEST.csv"
+      ],
+      "verification_commands": [
+        "python3 -m py_compile prototypes/shared/postprocess_sprite.py",
+        "python3 prototypes/shared/postprocess_sprite.py --self-test"
+      ],
+      "estimated_effort": "1.0 agent-day"
+    },
+    {
+      "id": "SH-07",
+      "stream": "SHARED",
+      "title": "Build check_copy.py Anti-Claude-Speak copy & tooltip conciseness linter with domain allowlist",
+      "priority": "P1",
+      "week": "Week 2 (Jan 4–10)",
+      "target_dir": "prototypes/shared/",
+      "owner_role": "@architect",
+      "labels": ["phase-3", "shared", "P1", "anti-ai-slop"],
+      "dependencies": ["SH-05"],
+      "file_ownership": [
+        "prototypes/shared/check_copy.py"
+      ],
+      "spec_refs": ["AGENTS.md §5, §6.1", "docs/02_top3_prototype_specs.md §0.4"],
+      "pain_points_addressed": [
+        "Eliminates Defilade id=244031786 (526v) & id=243963467 (267v) + Eslabong id=238273712 (15v) raw LLM 'Claudespeak' backlash"
+      ],
+      "carryover_notes": [],
+      "description": "Write Python copy linter scanning assets/i18n/strings.csv against banned LLM clichés ('delve', 'tapestry', 'testament', 'as it really looks', etc.), enforcing <=18 words/button tooltip conciseness (and <=32 words/telex for P2), and supporting --allowlist <project_dir>/assets/i18n/copy_allowlist.json so authentic technical/domain terms never cause false positives.",
+      "acceptance_criteria": [
+        "Fails with exact CSV line and key name on banned LLM phrases or >18-word button tooltips",
+        "Correctly honors per-project assets/i18n/copy_allowlist.json exemptions",
+        "Self-test passes with exit code 0"
+      ],
+      "verification_commands": [
+        "python3 -m py_compile prototypes/shared/check_copy.py",
+        "python3 prototypes/shared/check_copy.py --self-test"
+      ],
+      "estimated_effort": "0.5 agent-day"
+    },
+    {
+      "id": "P1-01",
+      "stream": "P1_BRINEWORKS",
+      "title": "Scaffold prototypes/p1_brineworks Godot 4.4 project, Island 00 JSON data, LUT & i18n tables",
+      "priority": "P0",
+      "week": "Week 2 (Jan 4–10)",
+      "target_dir": "prototypes/p1_brineworks/",
+      "owner_role": "@p1-dev",
+      "labels": ["phase-3", "p1-brineworks", "P0"],
+      "dependencies": ["SH-01", "SH-05"],
+      "file_ownership": [
+        "prototypes/p1_brineworks/project.godot",
+        "prototypes/p1_brineworks/data/recipes.json",
+        "prototypes/p1_brineworks/data/island_00_tidegate.json",
+        "prototypes/p1_brineworks/assets/palettes/brineworks_lut.json",
+        "prototypes/p1_brineworks/assets/i18n/strings.csv",
+        "prototypes/p1_brineworks/assets/i18n/copy_allowlist.json"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §1.1, §1.3, §1.4"],
+      "pain_points_addressed": [
+        "Data-driven recipes & CJK-ready string tables from Day 1 (<3,500w 1.0 cap; ~350w Phase 3)"
+      ],
+      "carryover_notes": [],
+      "description": "Initialize standalone Godot 4.4-stable gl_compatibility project (1280x720 canvas_items expand, untyped_declaration=error), encode Tidegate Shoal 16x16 terrain/elevation/starter elev=1 Still+Pan+Amphibious Dredger JSON, 20-color Mediterranean Saltworks LUT, English + de_PSEUDO + CJK smoke strings.csv, and copy_allowlist.json (bittern, desalination, sea-glass, shoal).",
+      "acceptance_criteria": [
+        "godot --headless --path prototypes/p1_brineworks --quit-after 1 exits 0 with zero warnings",
+        "island_00_tidegate.json places starter Still+Pan strictly on elev=1 (SHOAL) and Dome/Floodgate on elev=2 (HIGH)",
+        "check_i18n.py and check_copy.py exit 0 on initial tables"
+      ],
+      "verification_commands": [
+        "godot --headless --path prototypes/p1_brineworks --quit-after 1",
+        "python3 prototypes/shared/check_i18n.py prototypes/p1_brineworks",
+        "python3 prototypes/shared/check_copy.py prototypes/p1_brineworks --allowlist prototypes/p1_brineworks/assets/i18n/copy_allowlist.json"
+      ],
+      "estimated_effort": "0.5 agent-day"
+    },
+    {
+      "id": "P1-02",
+      "stream": "P1_BRINEWORKS",
+      "title": "Implement pure Vector2i BrineSim core (coupled byproducts, 180t/120t integer tick periods, amphibious dredger, C-01 fix)",
+      "priority": "P0",
+      "week": "Week 2 (Jan 4–10)",
+      "target_dir": "prototypes/p1_brineworks/src/sim/",
+      "owner_role": "@p1-dev",
+      "labels": ["phase-3", "p1-brineworks", "P0", "sim-core"],
+      "dependencies": ["SH-02", "P1-01"],
+      "file_ownership": [
+        "prototypes/p1_brineworks/src/sim/brine_types.gd",
+        "prototypes/p1_brineworks/src/sim/brine_state.gd",
+        "prototypes/p1_brineworks/src/sim/brine_sim.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §1.1, §1.3", "docs/04_iteration_scoring_log.md §3 C-01"],
+      "pain_points_addressed": [
+        "Sandustry id=233610154 (45v) straight-line recipes; shapez 2 id=233337631 (42v) zero-stakes & id=224096746 (19v) float drift; MineMogul id=232341129 (69v) physics lag"
+      ],
+      "carryover_notes": [
+        "C-01: Disable Salt Boost automatically whenever dome_integrity < 100% (or set Cycle 6–14 Tier-2 Dome demand to 5 Fresh Water/cycle) so Scenario B (2 chains blueprinted, starter elev=1 Still NOT relocated) deterministically drops to 0% Dome HP even with Salt Boost active!"
+      ],
+      "description": "Implement zero-SceneTree deterministic BrineSim extending BaseSim: 16x16 integer grid, 180 ticks/cycle (120t Salt-boosted 3:2 integer period), Pump (1/30t), Still (4 Brine -> 2 Water + 2 Heavy Brine), Evaporator (2 Heavy Brine -> 1 Salt + 1 Bittern), Amphibious Silt Dredger (1/60t, floats uninterrupted through Cycle 6–9 Spring Tide), Kiln (1 Bittern + 2 Silt -> 1 Sea-Glass), Dome Tier-1 (C1–5: 2 Water) -> Tier-2 (C6–14: 4 Water + C-01 Salt-boost pause while HP<100%), 2-cycle Bittern corrosion, and Cycle-14 20 Sea-Glass win/loss check.",
+      "acceptance_criteria": [
+        "Zero Node/SceneTree/float coordinate imports in src/sim/; machine step order strictly sorted by machine_id ascending",
+        "C-01 implemented cleanly: Scenario A (1 chain, no Blueprint) AND Scenario B (2 chains, no Relocate, with OR without Salt Boost) BOTH fail deterministically",
+        "Scenario C (2 chains + Relocate) wins cleanly (Cycle 14 unboosted; Cycle <=11 Gold Par with 120t Salt boost)",
+        "Amphibious Silt Dredger maintains 1 Silt / 60t uninterrupted during Cycles 6–9 Spring Tide"
+      ],
+      "verification_commands": [
+        "gdformat --check prototypes/p1_brineworks/src/sim/",
+        "gdlint prototypes/p1_brineworks/src/sim/",
+        "godot --headless --path prototypes/p1_brineworks --quit-after 1"
+      ],
+      "estimated_effort": "2.0 agent-days"
+    },
+    {
+      "id": "P1-03",
+      "stream": "P1_BRINEWORKS",
+      "title": "Implement Minute-1 Blueprints (B), 1-Click District Drag-Relocate (M, 1-tile snap), Infinite Undo & Atomic Save",
+      "priority": "P0",
+      "week": "Week 3 (Jan 11–17)",
+      "target_dir": "prototypes/p1_brineworks/src/sim/",
+      "owner_role": "@p1-dev",
+      "labels": ["phase-3", "p1-brineworks", "P0", "qol"],
+      "dependencies": ["SH-03", "P1-02"],
+      "file_ownership": [
+        "prototypes/p1_brineworks/src/sim/brine_commands.gd",
+        "prototypes/p1_brineworks/src/sim/brine_blueprint.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §1.1, §1.2, §1.3"],
+      "pain_points_addressed": [
+        "Plan B: Terraform id=214272452 (52v) unmovable stations; shapez 2 id=224139400 (19v) 4h-locked blueprints; Defilade id=243865972 (986v) no mid-match save"
+      ],
+      "carryover_notes": [],
+      "description": "Implement SimCommand handlers: PLACE_MACHINE, PLACE_PIPE_PATH, REMOVE_RECT, STAMP_BLUEPRINT (unlocked from Tick 0), DRAG_RELOCATE_DISTRICT (validates target footprint/elevation, moves machines + internal pipes + all buffers with 0 lost items, auto-snaps direct 1-tile adjacent ports ONLY, flags severed exterior ports disconnected_stub=true — multi-tile A* strictly OUT of Phase 3), UNDO, REWIND_SNAPSHOT (2 cycles), and full SaveManager serialization.",
+      "acceptance_criteria": [
+        "Mass conservation holds strictly across DRAG_RELOCATE_DISTRICT: sum(in_buf + out_buf + pipe_cargo) before == after",
+        "UNDO after DRAG_RELOCATE_DISTRICT restores bit-identical compute_state_hash()",
+        "Direct 1-tile adjacent exterior ports auto-snap; non-adjacent severed ports flag disconnected_stub=true cleanly without cross-fluid contamination",
+        "Mid-tide save/reload at arbitrary tick produces identical final SHA-256 hash"
+      ],
+      "verification_commands": [
+        "gdformat --check prototypes/p1_brineworks/src/sim/",
+        "gdlint prototypes/p1_brineworks/src/sim/",
+        "godot --headless --path prototypes/p1_brineworks --quit-after 1"
+      ],
+      "estimated_effort": "1.5 agent-days"
+    },
+    {
+      "id": "P1-04",
+      "stream": "P1_BRINEWORKS",
+      "title": "Build Brineworks 2D Isometric TileMapLayer View, Tide Forecast, Heatmap [H] & Relocate Ghost Preview",
+      "priority": "P0",
+      "week": "Week 3 (Jan 11–17)",
+      "target_dir": "prototypes/p1_brineworks/src/view/",
+      "owner_role": "@p1-dev",
+      "labels": ["phase-3", "p1-brineworks", "P0", "view"],
+      "dependencies": ["P1-03"],
+      "file_ownership": [
+        "prototypes/p1_brineworks/src/view/main.tscn",
+        "prototypes/p1_brineworks/src/view/world_view.gd",
+        "prototypes/p1_brineworks/src/view/flow_heatmap_layer.gd",
+        "prototypes/p1_brineworks/src/view/build_ghost_preview.gd",
+        "prototypes/p1_brineworks/src/view/iso_camera.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §1.3"],
+      "pain_points_addressed": [
+        "Plan B id=221748487 (31v) hidden flood zones; Town to City id=228137799 (25v) GPU heat; Defilade id=244031786 unintended move confirm"
+      ],
+      "carryover_notes": [],
+      "description": "Build decoupled presentation layer subscribing to BrineSim diffs: 2:1 dimetric 128x64 TileMapLayer terrain & frame-swapped water, TideForecastOverlay with Cycle-6 countdown badges on every elev=1 tile, PipeCanalLayer with pulsing amber stub markers, Y-sorted MachineSprites (bobbing Amphibious Dredger + steam puffs + BargeTokens), FlowHeatmapLayer ([H] green/amber/crimson bottlenecks), explicit confirm BuildGhostPreview for [B] Blueprint & [M] Drag-Relocate, and bounds-clamped IsoCamera.",
+      "acceptance_criteria": [
+        "Deleting src/view/ leaves all src/sim/ tests passing 100%",
+        "Active draw calls <= 32 on saturated 16x16 island; zero heavy custom 3D/fragment shaders",
+        "TideForecastOverlay visibly highlights all elev=1 floodable tiles from Cycle 1 with countdown badges",
+        "Box-select supports both click-drag AND click-start/click-end toggle for Steam Deck trackpad accessibility"
+      ],
+      "verification_commands": [
+        "gdformat --check prototypes/p1_brineworks/src/view/",
+        "gdlint prototypes/p1_brineworks/src/view/",
+        "godot --headless --path prototypes/p1_brineworks --quit-after 1"
+      ],
+      "estimated_effort": "2.0 agent-days"
+    },
+    {
+      "id": "P1-05",
+      "stream": "P1_BRINEWORKS",
+      "title": "Build Brineworks Anchored HUD, Click-to-Trace Recipe Graph, Charter Modal & Telemetry Hooks",
+      "priority": "P1",
+      "week": "Week 4 (Jan 18–24)",
+      "target_dir": "prototypes/p1_brineworks/src/ui/",
+      "owner_role": "@p1-dev",
+      "labels": ["phase-3", "p1-brineworks", "P1", "ui"],
+      "dependencies": ["SH-03", "SH-04", "P1-04"],
+      "file_ownership": [
+        "prototypes/p1_brineworks/src/ui/hud_controller.gd",
+        "prototypes/p1_brineworks/src/ui/recipe_tooltip_card.gd",
+        "prototypes/p1_brineworks/src/ui/pause_end_modal.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §1.2, §1.3", "AGENTS.md §3.3"],
+      "pain_points_addressed": [
+        "Sandustry id=236677958 (15v) opaque recipes; Eslabong id=243888302 (11v) jumping UI/ESC close; Keep Driving id=226729923 (14v) UI scale"
+      ],
+      "carryover_notes": [],
+      "description": "Build fixed-anchor Control HUD: TopBar (Cycle/14, Tide Countdown, Dome HP & Water 4/4, Floodgate 0/20, Speed 0x/1x/2x, Save & Quit), BottomToolbar (5 Machines, Pipe, Blueprint [B], District Move [M], Undo [Ctrl+Z], Heatmap [H], Tide [T]), Click-to-Trace RecipeTooltipCard showing exact integer tick ratios, Pause/Settings/UI-Scale/Skip-Hints/Win-Loss Charter modal (Gold <=11 / Silver <=13 / Bronze 14 Par + 1-click Rewind 2 Cycles), and TelemetryLogger wiring.",
+      "acceptance_criteria": [
+        "Zero UI panels jump or shift dimensions when hovering/selecting tools; ESC cleanly closes topmost modal or toggles Pause",
+        "Clicking any resource icon opens the 1-screen visual chain card (Pump -> Still -> Pan + Dredger -> Kiln -> Floodgate)",
+        "All visible text uses tr() keys with >=14px logical MSDF font at 1280x800 and honors 85%–140% UI Scale",
+        "TelemetryLogger writes playtest_p1_brineworks_<tester_id>.json on win/loss/exit"
+      ],
+      "verification_commands": [
+        "gdformat --check prototypes/p1_brineworks/",
+        "gdlint prototypes/p1_brineworks/",
+        "python3 prototypes/shared/check_i18n.py prototypes/p1_brineworks",
+        "python3 prototypes/shared/check_copy.py prototypes/p1_brineworks --allowlist prototypes/p1_brineworks/assets/i18n/copy_allowlist.json"
+      ],
+      "estimated_effort": "1.5 agent-days"
+    },
+    {
+      "id": "P1-06",
+      "stream": "P1_BRINEWORKS",
+      "title": "Produce & audit 18 Brineworks Mediterranean Saltworks visual assets, 6 CC0 SFX & ASSET_MANIFEST.csv",
+      "priority": "P1",
+      "week": "Week 4 (Jan 18–24)",
+      "target_dir": "prototypes/p1_brineworks/assets/",
+      "owner_role": "@art-pipeline",
+      "labels": ["phase-3", "p1-brineworks", "P1", "art-pipeline", "anti-ai-slop"],
+      "dependencies": ["SH-06", "P1-01"],
+      "file_ownership": [
+        "prototypes/p1_brineworks/assets/sprites/",
+        "prototypes/p1_brineworks/assets/ui/",
+        "prototypes/p1_brineworks/assets/audio/",
+        "prototypes/p1_brineworks/assets/ASSET_MANIFEST.csv"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §1.4", "AGENTS.md §6.1"],
+      "pain_points_addressed": [
+        "Roottrees id=233570843 (153v) zero human hands/faces; Super Fantasy Kingdom id=234335816 (23v) uniform texel density"
+      ],
+      "carryover_notes": [],
+      "description": "Generate & post-process 12 architectural Nano Banana 3 sprites (3 terrain tiles, 5 machines incl. Amphibious Dredger pontoon, Colony Dome, Floodgate Beacon, Barge Hull, Corroded Soil) through postprocess_sprite.py (brineworks_lut.json, 26.565° angle-drift & tile-seam audits) + 6 clean geometric SVG resource icons + 6 CC0 Sonniss/Kenney UI & tidal foley clips. Log every asset in assets/ASSET_MANIFEST.csv for Human Owner inspection.",
+      "acceptance_criteria": [
+        "Zero human faces, hands, portraits, or baked-in rasterized text in any asset",
+        "postprocess_sprite.py --verify prototypes/p1_brineworks exits 0 (<=2px dimetric drift, <=12 tile-seam delta, 100% LUT match)",
+        "Every sprite, icon, and CC0 audio clip has a verified SHA-256 & license row in assets/ASSET_MANIFEST.csv"
+      ],
+      "verification_commands": [
+        "python3 prototypes/shared/postprocess_sprite.py --verify prototypes/p1_brineworks"
+      ],
+      "estimated_effort": "1.5 agent-days"
+    },
+    {
+      "id": "P1-07",
+      "stream": "P1_BRINEWORKS",
+      "title": "Implement Brineworks headless QA suite (forced Blueprint/Relocate C-01 proof, mass-conservation soak & 36x36 perf bench)",
+      "priority": "P0",
+      "week": "Week 5 (Jan 25–31)",
+      "target_dir": "prototypes/p1_brineworks/tests/",
+      "owner_role": "@qa-runner",
+      "labels": ["phase-3", "p1-brineworks", "P0", "qa"],
+      "dependencies": ["P1-03", "P1-05"],
+      "file_ownership": [
+        "prototypes/p1_brineworks/tests/run_tests.gd",
+        "prototypes/p1_brineworks/tests/run_soak.gd",
+        "prototypes/p1_brineworks/tests/run_perf_bench.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §1.5", "docs/04_iteration_scoring_log.md §3 C-01"],
+      "pain_points_addressed": [
+        "Proves Zero Brain-Rot stakes, zero softlocks, 0-loss relocate, and locked 120fps desktop / 60fps Steam Deck budget"
+      ],
+      "carryover_notes": [
+        "C-01: Explicitly assert Salt-boosted Scenario B (2 chains blueprinted, starter elev=1 Still NOT relocated) hits 0% Dome HP deterministically!"
+      ],
+      "description": "Write full headless verification suite testing: (1) test_blueprint_and_relocate_required (Scenario A loss, Scenario B unboosted & C-01 Salt-boosted loss, Scenario C unboosted Cycle-14 win & Salt-boosted Cycle <=11 Gold win), (2) test_relocate_conservation (50 random DRAG_RELOCATE_DISTRICT + UNDO cycles, 0 item loss, bit-identical hash), (3) test_dredger_floats_in_tide, (4) test_save_reload_hash, (5) 100-seed soak + 10,000 fuzzed commands, and (6) 36x36 saturated 1.0 perf benchmark (<2.5ms mean tick, <180MB RSS).",
+      "acceptance_criteria": [
+        "run_tests.gd exits 0 with 100% assertions green including C-01 Salt-boosted Scenario B fail check",
+        "run_soak.gd --seeds=100 --cycles=14 exits 0 with 0 crashes, 0 softlocks, 100% bot winnability",
+        "run_perf_bench.gd --grid=36 --ticks=5000 reports mean_tick_ms < 2.5, p99_tick_ms < 4.0, RSS < 180 MB"
+      ],
+      "verification_commands": [
+        "godot --headless --path prototypes/p1_brineworks -s res://tests/run_tests.gd",
+        "godot --headless --path prototypes/p1_brineworks -s res://tests/run_soak.gd -- --seeds=100 --cycles=14",
+        "godot --headless --path prototypes/p1_brineworks -s res://tests/run_perf_bench.gd -- --grid=36 --ticks=5000"
+      ],
+      "estimated_effort": "1.0 agent-day"
+    },
+    {
+      "id": "P1-08",
+      "stream": "P1_BRINEWORKS",
+      "title": "Brineworks de_PSEUDO (+35%) layout overflow pass, Owner human copy edit & Steam Deck 1280x800 ergonomics check",
+      "priority": "P2",
+      "week": "Week 5 (Jan 25–31)",
+      "target_dir": "prototypes/p1_brineworks/",
+      "owner_role": "@p1-dev",
+      "labels": ["phase-3", "p1-brineworks", "P2", "polish", "steam-deck"],
+      "dependencies": ["P1-05", "P1-06", "P1-07"],
+      "file_ownership": [
+        "prototypes/p1_brineworks/assets/i18n/strings.csv",
+        "prototypes/p1_brineworks/src/ui/deck_input_map.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §0.3, §1.3", "AGENTS.md §3.3"],
+      "pain_points_addressed": [
+        "Steam Deck readability & click-start/click-end box-select ergonomics; German/CJK layout stability"
+      ],
+      "carryover_notes": [],
+      "description": "Verify zero clipped labels at 1280x800 under de_PSEUDO (+35% expansion) and zh_CN/ja smoke keys, verify gamepad/trackpad bindings (Left-stick pan, RT/A click-start/click-end box-select, LB/RB tools, Y Heatmap, B Undo), and incorporate Human Owner terse English copy polish.",
+      "acceptance_criteria": [
+        "Zero overflowing labels at 1280x800 with de_PSEUDO and 120% UI Scale",
+        "All core actions completable using Steam Deck gamepad/trackpad controls without holding mouse drag",
+        "Full CI suite (gdlint, gdformat, headless tests, i18n, copy, sprite-verify) exits 0"
+      ],
+      "verification_commands": [
+        "python3 prototypes/shared/check_i18n.py prototypes/p1_brineworks",
+        "python3 prototypes/shared/check_copy.py prototypes/p1_brineworks --allowlist prototypes/p1_brineworks/assets/i18n/copy_allowlist.json"
+      ],
+      "estimated_effort": "0.5 agent-day"
+    },
+    {
+      "id": "P2-01",
+      "stream": "P2_REDLINE_DOCKET",
+      "title": "Scaffold prototypes/p2_redline_docket Godot 4.4 project, watertight Case 00 JSON (incl. C-02), LUT & i18n tables",
+      "priority": "P0",
+      "week": "Week 2 (Jan 4–10)",
+      "target_dir": "prototypes/p2_redline_docket/",
+      "owner_role": "@p2-dev",
+      "labels": ["phase-3", "p2-redline-docket", "P0"],
+      "dependencies": ["SH-01", "SH-05"],
+      "file_ownership": [
+        "prototypes/p2_redline_docket/project.godot",
+        "prototypes/p2_redline_docket/data/case_00_blackout.json",
+        "prototypes/p2_redline_docket/assets/palettes/redline_lut.json",
+        "prototypes/p2_redline_docket/assets/i18n/strings.csv",
+        "prototypes/p2_redline_docket/assets/i18n/copy_allowlist.json"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §2.1, §2.3, §2.4", "docs/04_iteration_scoring_log.md §3 C-02"],
+      "pain_points_addressed": [
+        "Duck Detective id=227114341 (10v) >=2 independent clues/step; Golden Idol id=228971474 (17v) zero moon-logic; Defilade 526v terse human copy (<6,500w 1.0 cap; ~480w Phase 3)"
+      ],
+      "carryover_notes": [
+        "C-02: In case_00_blackout.json T-01, explicitly state Breaker B-4 feeds R4 Power, Card Reader, AND R4 Safe Weight-Plate Live Alarm (11:10–11:25) alongside exact 15m thermal auto-reclose so Sato's motive for tripping a fail-secure breaker is 100% self-evident."
+      ],
+      "description": "Initialize Godot 4.4-stable gl_compatibility project, encode complete watertight Case 00 ('The 11:15 Vault Blackout') JSON with 5 rooms, 4 geometric suspects, 8 keycard rows (Kramer exits R1->STREET 11:04; Sato uniquely alone in R5@11:10 and R1@11:13–11:19), L-PWR (11:05 Safe Weight Ping 420g PRESENT, 11:10 B-4 throw, 11:25 15m auto-reclose + 0g EMPTY, Reed SEALED), 3 terse <=32w telexes (with C-02 B-4 live-alarm note in T-01), grounded 11:30 Crime Scene Inspection Markers, 18-color Swiss-print LUT, and copy_allowlist.json (telex, reclose, mag-lock, switchgear).",
+      "acceptance_criteria": [
+        "godot --headless --path prototypes/p2_redline_docket --quit-after 1 exits 0",
+        "C-02 verified: T-01 stays <=32 words while explicitly stating Breaker B-4 feeds R4 Power, Card Reader, and Safe Weight-Plate Live Alarm (15m thermal auto-reclose)",
+        "Zero impossible omniscient sensor events exist in timeline data; inspection markers are strictly static 11:30 post-incident facts"
+      ],
+      "verification_commands": [
+        "godot --headless --path prototypes/p2_redline_docket --quit-after 1",
+        "python3 prototypes/shared/check_i18n.py prototypes/p2_redline_docket",
+        "python3 prototypes/shared/check_copy.py prototypes/p2_redline_docket --allowlist prototypes/p2_redline_docket/assets/i18n/copy_allowlist.json"
+      ],
+      "estimated_effort": "0.5 agent-day"
+    },
+    {
+      "id": "P2-02",
+      "stream": "P2_REDLINE_DOCKET",
+      "title": "Implement DocketCase, exhaustive 192-state CSP DocketSolver & deterministic DocketSim (Red-Thread, Verdict, Undo, Save)",
+      "priority": "P0",
+      "week": "Week 2 (Jan 4–10)",
+      "target_dir": "prototypes/p2_redline_docket/src/sim/",
+      "owner_role": "@p2-dev",
+      "labels": ["phase-3", "p2-redline-docket", "P0", "sim-core", "csp-solver"],
+      "dependencies": ["SH-02", "SH-03", "P2-01"],
+      "file_ownership": [
+        "prototypes/p2_redline_docket/src/sim/docket_case.gd",
+        "prototypes/p2_redline_docket/src/sim/docket_solver.gd",
+        "prototypes/p2_redline_docket/src/sim/docket_sim.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §2.1, §2.3"],
+      "pain_points_addressed": [
+        "Séance of Blake Manor id=234028040 (107v) zero passive VN / zero auto-deduction; Golden Idol id=228971474 (17v) grounded Contradiction Notices preventing Mad-Libs guessing"
+      ],
+      "carryover_notes": [],
+      "description": "Implement pure RefCounted declarative case loader, formal exhaustive CSP solver evaluating all 4x3x4x4=192 verdict tuples (verifying exact 1/192 uniqueness, singleton room occupancy proofs, and >=2 independent clues per slot), and deterministic DocketSim supporting SCRUB_TIME (0..30), PLACE_HYPO_PAWN, PIN_THREAD/UNPIN_THREAD, SET_VERDICT_SLOT, SET_CITATION, STAMP_VERDICT (returns concrete disproving evidence_id on any wrong slot; 3-stamp limit), REQUEST_HINT, UNDO, and <8KB atomic SaveManager snapshots.",
+      "acceptance_criteria": [
+        "Zero Node/SceneTree dependencies inside src/sim/",
+        "DocketSolver proves Case 00 has valid_assignments.size() == 1 (VANCE, SATO, R3_VENT, FORGED_BADGE04_R1) and >=2 independent clues per slot",
+        "Every single one of the 191 wrong verdict tuples returns a specific disproving evidence_id and decrements stamps_remaining cleanly",
+        "Atomic save/reload preserves pinned_threads, hypo pawns, unlocked_facts, verdict_draft, stamps, and SHA-256 hash"
+      ],
+      "verification_commands": [
+        "gdformat --check prototypes/p2_redline_docket/src/sim/",
+        "gdlint prototypes/p2_redline_docket/src/sim/",
+        "godot --headless --path prototypes/p2_redline_docket --quit-after 1"
+      ],
+      "estimated_effort": "1.5 agent-days"
+    },
+    {
+      "id": "P2-03",
+      "stream": "P2_REDLINE_DOCKET",
+      "title": "Build locked Split-Pane 1978 Blueprint Cutaway, Timeline Scrubber & Red-Thread Bézier Overlay",
+      "priority": "P0",
+      "week": "Week 3 (Jan 11–17)",
+      "target_dir": "prototypes/p2_redline_docket/src/view/",
+      "owner_role": "@p2-dev",
+      "labels": ["phase-3", "p2-redline-docket", "P0", "view"],
+      "dependencies": ["P2-02"],
+      "file_ownership": [
+        "prototypes/p2_redline_docket/src/view/main.tscn",
+        "prototypes/p2_redline_docket/src/view/blueprint_pane.gd",
+        "prototypes/p2_redline_docket/src/view/timeline_scrubber.gd",
+        "prototypes/p2_redline_docket/src/view/red_thread_overlay.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §2.1, §2.3"],
+      "pain_points_addressed": [
+        "Blake Manor id=216141774 (25v) zero room-walking load screens; Golden Idol id=222737188 (2v) zero fiddly floating modals on Steam Deck"
+      ],
+      "carryover_notes": [],
+      "description": "Build warm banker's-lamp lit 1978 drafting desk with locked 58%/42% HBoxContainer split (zero draggable floating windows): 5-room 2:1 isometric cutaway TileMapLayer, PowerDarknessLayer darkening R4 strictly 11:10–11:25, static 11:30 Crime Scene InspectionMarkers, color+shape dual-coded SuspectPawns (confirmed logged positions + dotted player hypothesis pins), brass TimelineScrubberBar (11:00–11:30 with -1m/+1m buttons), and curved crimson Bézier RedThreadOverlay with mechanical snap tween.",
+      "acceptance_criteria": [
+        "Timeline scrubber animates ONLY grounded logged 1978 telemetry + player hypothesis pins (zero impossible 11:15 vent animation)",
+        "Clicking any Punch-Log row snaps TimelineScrubber to that exact minute smoothly",
+        "Active draw calls <= 22; locked 120fps desktop / 60fps (<5W) Steam Deck"
+      ],
+      "verification_commands": [
+        "gdformat --check prototypes/p2_redline_docket/src/view/",
+        "gdlint prototypes/p2_redline_docket/src/view/",
+        "godot --headless --path prototypes/p2_redline_docket --quit-after 1"
+      ],
+      "estimated_effort": "1.5 agent-days"
+    },
+    {
+      "id": "P2-04",
+      "stream": "P2_REDLINE_DOCKET",
+      "title": "Build Right Instrument Pane (Logs, Telexes, 1-Click Verdict Card), 10s Crime Reconstruction & Telemetry Hooks",
+      "priority": "P1",
+      "week": "Week 4 (Jan 18–24)",
+      "target_dir": "prototypes/p2_redline_docket/src/ui/",
+      "owner_role": "@p2-dev",
+      "labels": ["phase-3", "p2-redline-docket", "P1", "ui"],
+      "dependencies": ["SH-03", "SH-04", "P2-03"],
+      "file_ownership": [
+        "prototypes/p2_redline_docket/src/ui/instrument_pane.gd",
+        "prototypes/p2_redline_docket/src/ui/verdict_card_panel.gd",
+        "prototypes/p2_redline_docket/src/ui/resolution_overlay.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §2.1, §2.2, §2.3"],
+      "pain_points_addressed": [
+        "Golden Idol id=222737188 1-click/tap assignment (no mandatory drag); Critic Pre-Mortem #2 tactile noir climax preventing dry spreadsheet feel"
+      ],
+      "carryover_notes": [],
+      "description": "Implement RightInstrumentPane tabs ([1] Punch-Logs with Red-Thread pin toggles, [2] Swiss-print TelexBinder <=32w slips, [3] 4-slot 1-click VerdictCardPanel + evidence citation chips + heavy Brass Stamp Lever), Contradiction Notice feedback banner, 10-second animated noir crime-reconstruction replay on Win (Sato throws B-4 -> Vance unscrews vent -> Sato splices R1 tape -> B-4 auto-recloses 11:25), Pause/Save-Anywhere modal, and TelemetryLogger export.",
+      "acceptance_criteria": [
+        "Every Verdict slot and evidence citation is assignable via 1 click/tap (zero mandatory drag-and-drop)",
+        "Correct submission triggers heavy CASE CLOSED stamp animation + 10-second blueprint crime reconstruction replay",
+        "TelemetryLogger writes playtest_p2_redline_docket_<tester_id>.json with pinned-thread count, wrong-stamp count, and solve time"
+      ],
+      "verification_commands": [
+        "gdformat --check prototypes/p2_redline_docket/",
+        "gdlint prototypes/p2_redline_docket/",
+        "python3 prototypes/shared/check_i18n.py prototypes/p2_redline_docket",
+        "python3 prototypes/shared/check_copy.py prototypes/p2_redline_docket --allowlist prototypes/p2_redline_docket/assets/i18n/copy_allowlist.json"
+      ],
+      "estimated_effort": "1.5 agent-days"
+    },
+    {
+      "id": "P2-05",
+      "stream": "P2_REDLINE_DOCKET",
+      "title": "Produce & audit 14 Redline Docket 1978 Swiss-print visual assets, 6 mechanical CC0 SFX & ASSET_MANIFEST.csv",
+      "priority": "P1",
+      "week": "Week 4 (Jan 18–24)",
+      "target_dir": "prototypes/p2_redline_docket/assets/",
+      "owner_role": "@art-pipeline",
+      "labels": ["phase-3", "p2-redline-docket", "P1", "art-pipeline", "anti-ai-slop"],
+      "dependencies": ["SH-06", "P2-01"],
+      "file_ownership": [
+        "prototypes/p2_redline_docket/assets/sprites/",
+        "prototypes/p2_redline_docket/assets/ui/",
+        "prototypes/p2_redline_docket/assets/audio/",
+        "prototypes/p2_redline_docket/assets/ASSET_MANIFEST.csv"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §2.4", "AGENTS.md §6.1"],
+      "pain_points_addressed": [
+        "Roottrees id=233570843 (153v) zero human faces/hands — lathe-turned geometric wooden pawns & Swiss-print blueprints (vector SVG Escape Hatch ready)"
+      ],
+      "carryover_notes": [],
+      "description": "Produce & verify 8 geometric wooden suspect pawns (Cylinder/Prism/Octagon/Rook, color+shape dual-coded) and room-prop sprites through postprocess_sprite.py (redline_lut.json, 26.565° dimetric check) + 6 pure-vector SVG instruments/stamps + 6 CC0 analog punch-card clack, red-thread snap, breaker thunk, and heavy brass stamp SFX. Log 100% of files in assets/ASSET_MANIFEST.csv.",
+      "acceptance_criteria": [
+        "Zero human faces, hands, portraits, or baked-in rasterized text in any asset",
+        "postprocess_sprite.py --verify prototypes/p2_redline_docket exits 0",
+        "Human Owner visual + zero-Claudespeak English telex edit sign-off recorded in ASSET_MANIFEST.csv"
+      ],
+      "verification_commands": [
+        "python3 prototypes/shared/postprocess_sprite.py --verify prototypes/p2_redline_docket"
+      ],
+      "estimated_effort": "1.0 agent-day"
+    },
+    {
+      "id": "P2-06",
+      "stream": "P2_REDLINE_DOCKET",
+      "title": "Implement Redline Docket formal CSP solvability verifier, 191-wrong-verdict contradiction test & 2,000-cmd fuzz soak",
+      "priority": "P0",
+      "week": "Week 5 (Jan 25–31)",
+      "target_dir": "prototypes/p2_redline_docket/tests/",
+      "owner_role": "@qa-runner",
+      "labels": ["phase-3", "p2-redline-docket", "P0", "qa", "csp-solver"],
+      "dependencies": ["P2-02", "P2-04"],
+      "file_ownership": [
+        "prototypes/p2_redline_docket/tests/run_tests.gd",
+        "prototypes/p2_redline_docket/tests/verify_case_solvability.gd",
+        "prototypes/p2_redline_docket/tests/run_soak.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §2.5", "docs/04_iteration_scoring_log.md §3 C-02"],
+      "pain_points_addressed": [
+        "Mathematically guarantees zero moon-logic, zero co-occupancy bugs, and zero brute-force exploits across Case 00"
+      ],
+      "carryover_notes": [
+        "C-02: Explicitly assert T-01 declares Breaker B-4 disables R4 Safe Weight-Plate Live Alarm 11:10–11:25 in verify_case_solvability.gd"
+      ],
+      "description": "Write headless formal verification suite: (1) verify_case_solvability.gd asserting exact 1/192 unique valid solution, singleton occupancy (Sato alone R5@11:10 & R1@11:13–11:19, Kramer off-site 11:04+), >=2 independent clues per Verdict slot, and C-02 T-01 alarm predicate; (2) test_wrong_verdicts_cite_evidence asserting all 191 invalid tuples return a valid disproving evidence_id; (3) run_soak.gd executing 2,000 fuzzed scrub/pin/unpin/undo/save-reload commands with 0 crashes or orphaned threads.",
+      "acceptance_criteria": [
+        "verify_case_solvability.gd --case=case_00_blackout exits 0 proving 1/192 uniqueness & >=2 clues/slot",
+        "All 191 wrong verdict submissions cite a real evidence_id and reach Case Dismissed cleanly at 0 stamps",
+        "run_soak.gd --fuzz_cmds=2000 exits 0 with identical save/reload SHA-256 hashes"
+      ],
+      "verification_commands": [
+        "godot --headless --path prototypes/p2_redline_docket -s res://tests/run_tests.gd",
+        "godot --headless --path prototypes/p2_redline_docket -s res://tests/verify_case_solvability.gd -- --case=case_00_blackout",
+        "godot --headless --path prototypes/p2_redline_docket -s res://tests/run_soak.gd -- --fuzz_cmds=2000"
+      ],
+      "estimated_effort": "0.75 agent-day"
+    },
+    {
+      "id": "P2-07",
+      "stream": "P2_REDLINE_DOCKET",
+      "title": "Redline Docket de_PSEUDO (+35%) / CJK monospace layout check & Steam Deck touchscreen/D-pad tap parity",
+      "priority": "P2",
+      "week": "Week 5 (Jan 25–31)",
+      "target_dir": "prototypes/p2_redline_docket/",
+      "owner_role": "@p2-dev",
+      "labels": ["phase-3", "p2-redline-docket", "P2", "polish", "steam-deck"],
+      "dependencies": ["P2-04", "P2-05", "P2-06"],
+      "file_ownership": [
+        "prototypes/p2_redline_docket/assets/i18n/strings.csv",
+        "prototypes/p2_redline_docket/src/ui/deck_input_map.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §0.3, §2.3"],
+      "pain_points_addressed": [
+        "Golden Idol id=222737188 Steam Deck undocked ergonomics; CJK clue readability"
+      ],
+      "carryover_notes": [],
+      "description": "Verify JetBrains Mono + CJK fallback tabular alignment in Punch-Logs under de_PSEUDO (+35%) and zh_CN/ja at 1280x800, verify zero clipped telex cards at 120% UI Scale, and verify full D-pad/trackpad/touchscreen tap parity across all 3 instrument tabs.",
+      "acceptance_criteria": [
+        "Zero overflowing Punch-Log rows or clipped Telex slips at 1280x800 under de_PSEUDO and 120% UI Scale",
+        "Complete Case 00 playthrough verified using D-pad/tap inputs only (zero mouse drag)",
+        "Full CI verification passes with exit code 0"
+      ],
+      "verification_commands": [
+        "python3 prototypes/shared/check_i18n.py prototypes/p2_redline_docket",
+        "python3 prototypes/shared/check_copy.py prototypes/p2_redline_docket --allowlist prototypes/p2_redline_docket/assets/i18n/copy_allowlist.json"
+      ],
+      "estimated_effort": "0.5 agent-day"
+    },
+    {
+      "id": "P3-01",
+      "stream": "P3_LANTERN_CHARTER",
+      "title": "Scaffold prototypes/p3_lantern_charter Godot 4.4 project, Ironmarsh Seasons 1–3 JSON, LUT & i18n tables",
+      "priority": "P0",
+      "week": "Week 2 (Jan 4–10)",
+      "target_dir": "prototypes/p3_lantern_charter/",
+      "owner_role": "@p3-dev",
+      "labels": ["phase-3", "p3-lantern-charter", "P0"],
+      "dependencies": ["SH-01", "SH-05"],
+      "file_ownership": [
+        "prototypes/p3_lantern_charter/project.godot",
+        "prototypes/p3_lantern_charter/data/ironmarsh_s1_3.json",
+        "prototypes/p3_lantern_charter/assets/palettes/lantern_lut.json",
+        "prototypes/p3_lantern_charter/assets/i18n/strings.csv",
+        "prototypes/p3_lantern_charter/assets/i18n/copy_allowlist.json"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §3.1, §3.3, §3.4"],
+      "pain_points_addressed": [
+        "Data-driven ward/frontier definitions & CJK-ready string tables from Day 1 (<6,000w 1.0 cap; ~420w Phase 3)"
+      ],
+      "carryover_notes": [],
+      "description": "Initialize Godot 4.4-stable gl_compatibility project, encode Ironmarsh Seasons 1–3 JSON (starting 40 Cr, 6 Tim, 4 Oil, 6 Prov, 5 Morale, Keep at (3,3), 3-tile South Canal, 5 buildings, Charter Supply Exchange 10 Cr -> +2 Tim|+2 Oil, explicit 6-node graph edges N0<->N1/N2, N1<->N3, N2<->N4, N3/N4<->N5, N2 +4 Salvaged Timber, N3 Deep Miasma, N5 hop+ignition costs), 20-color Lantern Diorama LUT, and copy_allowlist.json (ironmarsh, miasma, charter, grit, toll).",
+      "acceptance_criteria": [
+        "godot --headless --path prototypes/p3_lantern_charter --quit-after 1 exits 0",
+        "ironmarsh_s1_3.json encodes exact Critic-audited Season 1–3 balances & explicit 6-node graph edges",
+        "check_i18n.py and check_copy.py exit 0 on initial tables"
+      ],
+      "verification_commands": [
+        "godot --headless --path prototypes/p3_lantern_charter --quit-after 1",
+        "python3 prototypes/shared/check_i18n.py prototypes/p3_lantern_charter",
+        "python3 prototypes/shared/check_copy.py prototypes/p3_lantern_charter --allowlist prototypes/p3_lantern_charter/assets/i18n/copy_allowlist.json"
+      ],
+      "estimated_effort": "0.5 agent-day"
+    },
+    {
+      "id": "P3-02",
+      "stream": "P3_LANTERN_CHARTER",
+      "title": "Implement pure Vector2i CharterSim & shared CharterAdjacency engine (3 winning archetypes, Supply Exchange, Undo, Save)",
+      "priority": "P0",
+      "week": "Week 2 (Jan 4–10)",
+      "target_dir": "prototypes/p3_lantern_charter/src/sim/",
+      "owner_role": "@p3-dev",
+      "labels": ["phase-3", "p3-lantern-charter", "P0", "sim-core"],
+      "dependencies": ["SH-02", "SH-03", "P3-01"],
+      "file_ownership": [
+        "prototypes/p3_lantern_charter/src/sim/charter_types.gd",
+        "prototypes/p3_lantern_charter/src/sim/charter_adjacency.gd",
+        "prototypes/p3_lantern_charter/src/sim/charter_sim.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §3.1, §3.3"],
+      "pain_points_addressed": [
+        "Super Fantasy Kingdom id=223122967 (18v) single-build rail & id=221359302 (333v) shallow incremental; Terminus id=223760686 (33v) rule/preview mismatch; Gladiator Guild id=236639539 (50v) unit freezes; Defilade 986v mid-turn save"
+      ],
+      "carryover_notes": [],
+      "description": "Implement pure turn-based RefCounted simulation: CharterAdjacency.evaluate_ward() shared identically by hover preview AND commit (0 desync!), 5 buildings with Soot/Canal/Courtyard buffering, 1x/season Charter Supply Exchange, 6-node deterministic frontier dispatch (exact hop cost 1 Oil + 1 Prov, Season-2 Marsh Fog +1 Oil unless N4 Shrine lit, Miasma/Antidote/Grit logic, N5 Beacon ignition requiring 8 Tim + 3 Oil + 2 Gear + Morale>=3 + Fatigue<Grit), UNDO_BUILD, and <10KB atomic SaveManager snapshots.",
+      "acceptance_criteria": [
+        "Zero Node/SceneTree dependencies inside src/sim/",
+        "preview_placement() and COMMIT_WARD_PHASE call the exact same CharterAdjacency.evaluate_ward() function",
+        "Exact Python-audited balances match to the integer for Crag-Forge (12 Cr, 9 Tim, 10 Oil, 6 Prov, 7 Gear, 7 Mor), Marsh-Apothecary (55 Cr, 11 Tim, 4 Oil, 4 Prov, 6 Gear, 7 Mor), and Barracks-Grit",
+        "Mid-turn save/reload restores identical SHA-256 hash"
+      ],
+      "verification_commands": [
+        "gdformat --check prototypes/p3_lantern_charter/src/sim/",
+        "gdlint prototypes/p3_lantern_charter/src/sim/",
+        "godot --headless --path prototypes/p3_lantern_charter --quit-after 1"
+      ],
+      "estimated_effort": "1.5 agent-days"
+    },
+    {
+      "id": "P3-03",
+      "stream": "P3_LANTERN_CHARTER",
+      "title": "Build Ward Isometric View, Adjacency Combo-Pop VFX & Frontier Hex View with Dynamic Radial Lantern Fog-Carving",
+      "priority": "P0",
+      "week": "Week 3 (Jan 11–17)",
+      "target_dir": "prototypes/p3_lantern_charter/src/view/",
+      "owner_role": "@p3-dev",
+      "labels": ["phase-3", "p3-lantern-charter", "P0", "view"],
+      "dependencies": ["P3-02"],
+      "file_ownership": [
+        "prototypes/p3_lantern_charter/src/view/main.tscn",
+        "prototypes/p3_lantern_charter/src/view/ward_iso_view.gd",
+        "prototypes/p3_lantern_charter/src/view/adjacency_halo_layer.gd",
+        "prototypes/p3_lantern_charter/src/view/frontier_hex_view.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §3.1, §3.3"],
+      "pain_points_addressed": [
+        "Critic Pre-Mortem #3 visual/streamer hook (dynamic radial lantern fog-carving + combo-pop cascades eliminating dry board-game feel); Becastled id=232342440 (45v) clean discrete placement"
+      ],
+      "carryover_notes": [],
+      "description": "Build StageSwitcher (150ms crossfade) toggling WardIsometricView (8x8 cobble/canal TileMapLayer, Y-sorted miniature sprites, warm hearth glow, AdjacencyHaloLayer emerald/crimson/teal arcs + spark/ripple combo-pop VFX) and FrontierHexView (FogMapLayer with additive 2D radial lantern fog-carving pools around lit nodes/squad tokens, 6 diegetic brass FrontierNodePins with explicit edge lines & cost/yield badges, enamel SquadTokenLayer, and full-screen golden Beacon flare climax).",
+      "acceptance_criteria": [
+        "Hovering Forge adjacent to Apothecary previews crimson soot smoke; buffering via Canal/Courtyard triggers emerald/teal combo-pop spark feedback",
+        "Advancing squads across N0->N5 visibly carves warm amber radial light pools out of storm-slate fog using lightweight 2D additive masks (<=28 draw calls, >=60fps Steam Deck)",
+        "Lighting N4 Shrine visibly clears Season-2 Marsh Fog overlay; lighting N5 Beacon triggers screen-wide golden flare"
+      ],
+      "verification_commands": [
+        "gdformat --check prototypes/p3_lantern_charter/src/view/",
+        "gdlint prototypes/p3_lantern_charter/src/view/",
+        "godot --headless --path prototypes/p3_lantern_charter --quit-after 1"
+      ],
+      "estimated_effort": "2.0 agent-days"
+    },
+    {
+      "id": "P3-04",
+      "stream": "P3_LANTERN_CHARTER",
+      "title": "Build Lantern Charter Anchored HUD, Deterministic Hover Delta Card, Chronicle Modal & Telemetry Hooks",
+      "priority": "P1",
+      "week": "Week 4 (Jan 18–24)",
+      "target_dir": "prototypes/p3_lantern_charter/src/ui/",
+      "owner_role": "@p3-dev",
+      "labels": ["phase-3", "p3-lantern-charter", "P1", "ui"],
+      "dependencies": ["SH-03", "SH-04", "P3-03"],
+      "file_ownership": [
+        "prototypes/p3_lantern_charter/src/ui/hud_controller.gd",
+        "prototypes/p3_lantern_charter/src/ui/deterministic_preview_card.gd",
+        "prototypes/p3_lantern_charter/src/ui/pause_end_modal.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §3.2, §3.3"],
+      "pain_points_addressed": [
+        "Keep Driving id=243036568 (29v) zero hidden debuffs; Our Adventurer Guild id=225961181 (11v) terse <15w tooltips; Minami Lane id=222366947 (6v) clear strategic stakes"
+      ],
+      "carryover_notes": [],
+      "description": "Build fixed-anchor HUD: TopResourceLedger (Season 1/3, Crowns, Timber, Oil, Prov, Gear, Antidotes, Morale, Next-Season Fog Forecast), PhaseActionTray (5 Build Cards + 1x/season Supply Exchange + Free Undo [Ctrl+Z] in Phase A; Squad Dispatch & Light Beacon in Phase B), DeterministicPreviewCard displaying exact before/after resource delta table on hover, Royal Charter Chronicle Win/Loss modal (Strategy Archetype Badge, Surplus Score, 1-click Try Alternate Strategy / Retry Season 3), and TelemetryLogger wiring.",
+      "acceptance_criteria": [
+        "DeterministicPreviewCard displays exact before/after deltas for every building placement and frontier hop with zero discrepancies vs sim resolution",
+        "All visible text uses tr() keys (<=15 words/tooltip) and honors 85%–140% UI Scale",
+        "TelemetryLogger writes playtest_p3_lantern_charter_<tester_id>.json capturing chosen archetype, undo count, and win/loss outcome"
+      ],
+      "verification_commands": [
+        "gdformat --check prototypes/p3_lantern_charter/",
+        "gdlint prototypes/p3_lantern_charter/",
+        "python3 prototypes/shared/check_i18n.py prototypes/p3_lantern_charter",
+        "python3 prototypes/shared/check_copy.py prototypes/p3_lantern_charter --allowlist prototypes/p3_lantern_charter/assets/i18n/copy_allowlist.json"
+      ],
+      "estimated_effort": "1.5 agent-days"
+    },
+    {
+      "id": "P3-05",
+      "stream": "P3_LANTERN_CHARTER",
+      "title": "Produce & audit 16 Lantern Charter Tabletop Diorama visual assets, 6 CC0 SFX & ASSET_MANIFEST.csv",
+      "priority": "P1",
+      "week": "Week 4 (Jan 18–24)",
+      "target_dir": "prototypes/p3_lantern_charter/assets/",
+      "owner_role": "@art-pipeline",
+      "labels": ["phase-3", "p3-lantern-charter", "P1", "art-pipeline", "anti-ai-slop"],
+      "dependencies": ["SH-06", "P3-01"],
+      "file_ownership": [
+        "prototypes/p3_lantern_charter/assets/sprites/",
+        "prototypes/p3_lantern_charter/assets/ui/",
+        "prototypes/p3_lantern_charter/assets/audio/",
+        "prototypes/p3_lantern_charter/assets/ASSET_MANIFEST.csv"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §3.4", "AGENTS.md §6.1"],
+      "pain_points_addressed": [
+        "Zero human faces/hands/anime portraits (Roottrees 153v; Our Adventurer Guild id=217761859); uniform roof scale & dimetric alignment"
+      ],
+      "carryover_notes": [],
+      "description": "Generate & post-process 10 carved wooden/stone architectural miniature sprites (Cobble, South Canal, Ruin, Charter Keep, Forge, Barracks, Apothecary, Granary, Courtyard, Signal Beacon) through postprocess_sprite.py (lantern_lut.json, 26.565° angle-drift & tile-seam audits) + 6 pure-vector SVG enamel heraldic squad tokens & resource icons + 6 CC0 hammered-brass chime, wood-block placement, hearth crackle, and beacon flare SFX. Log 100% in assets/ASSET_MANIFEST.csv.",
+      "acceptance_criteria": [
+        "Zero human faces, hands, portraits, anime characters, or baked-in rasterized text in any asset",
+        "postprocess_sprite.py --verify prototypes/p3_lantern_charter exits 0 (<=2px dimetric drift, <=12 seam delta, 100% LUT match)",
+        "Human Owner visual + zero-Claudespeak copy sign-off logged in ASSET_MANIFEST.csv"
+      ],
+      "verification_commands": [
+        "python3 prototypes/shared/postprocess_sprite.py --verify prototypes/p3_lantern_charter"
+      ],
+      "estimated_effort": "1.25 agent-days"
+    },
+    {
+      "id": "P3-06",
+      "stream": "P3_LANTERN_CHARTER",
+      "title": "Implement Lantern Charter headless QA & Multi-Archetype Diversity Soak (3x 100% wins vs <10% random bot)",
+      "priority": "P0",
+      "week": "Week 5 (Jan 25–31)",
+      "target_dir": "prototypes/p3_lantern_charter/tests/",
+      "owner_role": "@qa-runner",
+      "labels": ["phase-3", "p3-lantern-charter", "P0", "qa"],
+      "dependencies": ["P3-02", "P3-04"],
+      "file_ownership": [
+        "prototypes/p3_lantern_charter/tests/run_tests.gd",
+        "prototypes/p3_lantern_charter/tests/run_soak.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §3.1, §3.5"],
+      "pain_points_addressed": [
+        "Mathematically guarantees 3 genuinely distinct winning build paths (Zero Brain-Rot) and 0 real-time softlocks"
+      ],
+      "carryover_notes": [],
+      "description": "Write headless QA & balance verification suite asserting: (1) test_preview_equals_commit (hover delta == committed delta across all 64 tiles x 5 buildings), (2) test_mid_turn_save_reload (bit-identical SHA-256 hash), (3) multi-archetype bot proof (Crag-Forge, Marsh-Apothecary, Barracks-Grit all win 100% with exact audited Season-3 resource balances), (4) 2,000-seed unthinking random bot wins <10% (~8.9%), and (5) 10,000 fuzzed UI commands produce 0 crashes/softlocks.",
+      "acceptance_criteria": [
+        "run_tests.gd exits 0 verifying preview-commit parity, Undo hash identity, and save/reload determinism",
+        "run_soak.gd proves Crag-Forge, Marsh-Apothecary, and Barracks-Grit win 100% while 2,000 random runs win < 10%",
+        "10,000 fuzzed commands complete with 0 crashes, 0 negative resource bugs, and 0 softlocks"
+      ],
+      "verification_commands": [
+        "godot --headless --path prototypes/p3_lantern_charter -s res://tests/run_tests.gd",
+        "godot --headless --path prototypes/p3_lantern_charter -s res://tests/run_soak.gd -- --seeds=2000"
+      ],
+      "estimated_effort": "0.75 agent-day"
+    },
+    {
+      "id": "P3-07",
+      "stream": "P3_LANTERN_CHARTER",
+      "title": "Lantern Charter de_PSEUDO (+35%) / CJK layout check & Steam Deck 1280x800 D-pad grid/hex ergonomics",
+      "priority": "P2",
+      "week": "Week 5 (Jan 25–31)",
+      "target_dir": "prototypes/p3_lantern_charter/",
+      "owner_role": "@p3-dev",
+      "labels": ["phase-3", "p3-lantern-charter", "P2", "polish", "steam-deck"],
+      "dependencies": ["P3-04", "P3-05", "P3-06"],
+      "file_ownership": [
+        "prototypes/p3_lantern_charter/assets/i18n/strings.csv",
+        "prototypes/p3_lantern_charter/src/ui/deck_input_map.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §0.3, §3.3"],
+      "pain_points_addressed": [
+        "Steam Deck 1280x800 readability & D-pad navigation; German/CJK layout stability"
+      ],
+      "carryover_notes": [],
+      "description": "Verify zero clipped labels on TopResourceLedger and DeterministicPreviewCard at 1280x800 under de_PSEUDO (+35%) and zh_CN/ja at 120% UI Scale, and verify full D-pad/gamepad tile & hex cursor navigation.",
+      "acceptance_criteria": [
+        "Zero overflowing labels at 1280x800 with de_PSEUDO and 120% UI Scale",
+        "Complete Seasons 1–3 playthrough verified using Steam Deck gamepad controls",
+        "Full CI suite exits 0"
+      ],
+      "verification_commands": [
+        "python3 prototypes/shared/check_i18n.py prototypes/p3_lantern_charter",
+        "python3 prototypes/shared/check_copy.py prototypes/p3_lantern_charter --allowlist prototypes/p3_lantern_charter/assets/i18n/copy_allowlist.json"
+      ],
+      "estimated_effort": "0.5 agent-day"
+    },
+    {
+      "id": "PT-01",
+      "stream": "PLAYTEST_GATE",
+      "title": "Package native Windows & Linux/Steam Deck builds (<=150MB each) with unified Tester ID launcher & log export",
+      "priority": "P0",
+      "week": "Week 5 (Jan 25–31)",
+      "target_dir": "prototypes/shared/",
+      "owner_role": "@qa-runner",
+      "labels": ["phase-3", "playtest", "P0", "packaging"],
+      "dependencies": ["P1-07", "P2-06", "P3-06"],
+      "file_ownership": [
+        "prototypes/shared/export_prototypes.sh",
+        "prototypes/shared/tester_welcome_modal.tscn",
+        "prototypes/shared/tester_welcome_modal.gd"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §0.5, §5.1", "PLAN.md Phase 3"],
+      "pain_points_addressed": [
+        "Magicraft id=222475976 native Linux/Steam Deck builds (zero Proton layer bugs); identical build polish across all 3 finalists for fair blind bake-off"
+      ],
+      "carryover_notes": [],
+      "description": "Create repeatable Godot 4.4 headless export script packaging native Windows x86_64 and Linux x86_64 ZIPs (<=150 MB each) for p1_brineworks, p2_redline_docket, and p3_lantern_charter with an identical startup Tester ID prompt (T-01..T-10) and 1-click Export Playtest Log button outputting playtest_<proto>_<tester_id>.json.",
+      "acceptance_criteria": [
+        "All 6 native packages (3 prototypes x Win/Linux) export cleanly via CLI with <=150 MB ZIP size each",
+        "Each build boots cold with identical title-screen quality, prompts for Tester ID, and writes playtest_<proto>_<tester_id>.json on completion",
+        "Smoke-tested on clean runtime environment verifying bundled OFL fonts render Latin & CJK cleanly with p99 FPS >= 60"
+      ],
+      "verification_commands": [
+        "bash prototypes/shared/export_prototypes.sh --dry-run",
+        "bash prototypes/shared/export_prototypes.sh --verify-sizes"
+      ],
+      "estimated_effort": "1.0 agent-day"
+    },
+    {
+      "id": "PT-02",
+      "stream": "PLAYTEST_GATE",
+      "title": "Owner internal smoke test, final visual/copy AI-slop sign-off & Latin-square tester schedule lock",
+      "priority": "P0",
+      "week": "Week 5 (Jan 25–31)",
+      "target_dir": "MY_TASKS.md",
+      "owner_role": "Human Owner",
+      "labels": ["phase-3", "playtest", "P0", "human-only"],
+      "dependencies": ["PT-01", "P1-06", "P2-05", "P3-05"],
+      "file_ownership": [
+        "MY_TASKS.md"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §5.1", "docs/03_gtm_and_budget.md §6", "MY_TASKS.md"],
+      "pain_points_addressed": [
+        "Eliminates order-fatigue bias via 6-order Latin square (ABC..CBA) and ensures zero AI artifacts reach external playtesters"
+      ],
+      "carryover_notes": [],
+      "description": "Human Owner plays all 3 packaged builds (~15 min total), signs off on every row of assets/ASSET_MANIFEST.csv + terse English copy, and assigns 12–15 recruited testers (50% core niche buyers / 50% general PC gamers) across the 6-order Latin-square schedule split between Live Discord Screen-Share (3–5) and Async Self-Recorded Video (3–5) modes.",
+      "acceptance_criteria": [
+        "All 3 packaged builds pass Owner cold boot, Save & Quit, and win-state check",
+        "100% of assets/ASSET_MANIFEST.csv rows signed approved by Human Owner",
+        "At least 10 confirmed testers assigned across ABC/ACB/BAC/BCA/CAB/CBA orders for Feb 1–14 window"
+      ],
+      "verification_commands": [
+        "python3 prototypes/shared/postprocess_sprite.py --verify prototypes/p1_brineworks",
+        "python3 prototypes/shared/postprocess_sprite.py --verify prototypes/p2_redline_docket",
+        "python3 prototypes/shared/postprocess_sprite.py --verify prototypes/p3_lantern_charter"
+      ],
+      "estimated_effort": "2.0 owner hours"
+    },
+    {
+      "id": "PT-03",
+      "stream": "PLAYTEST_GATE",
+      "title": "Execute Wave 1 Blind Human Playtest Bake-Off (n = 5–10 testers, 3-Min Silence Rule, Live + Async Video)",
+      "priority": "P0",
+      "week": "Weeks 6–7 (Feb 1–14)",
+      "target_dir": ".github/ISSUE_TEMPLATE/",
+      "owner_role": "Human Owner",
+      "labels": ["phase-3", "playtest", "P0", "human-only"],
+      "dependencies": ["PT-02"],
+      "file_ownership": [
+        "docs/playtest_results/wave1/"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §5.1", "docs/03_gtm_and_budget.md §6", ".github/ISSUE_TEMPLATE/playtest_report.md"],
+      "pain_points_addressed": [
+        "Real human signal kills paper-game optimism bias before spending >$100 or 7 months on Phase 4–6"
+      ],
+      "carryover_notes": [
+        "C-03 already applied: playtest_report.md L43 cleanly asks about $16.99–$19.99 for a polished 8–22 hour complete 1.0 version."
+      ],
+      "description": "Run counterbalanced blind bake-off across 5–10 humans (target 8–10) using Live 25-min Discord Screen-Shares (3–5) and Async Recorded Videos (3–5), strictly enforcing the 3-Minute Zero-Coaching Silence Rule on each prototype and archiving completed playtest_report.md surveys + playtest_<proto>_<tester_id>.json logs under docs/playtest_results/wave1/.",
+      "acceptance_criteria": [
+        "Minimum 5 (target 8–10) qualified testers complete all 3 builds in assigned Latin-square order",
+        "Every session archives both a completed playtest_report.md record and 3 telemetry JSON files (playtest_<proto>_<tester_id>.json)",
+        "Total Owner time stays strictly within 6–8 hrs/week cap"
+      ],
+      "verification_commands": [
+        "python3 -c \"import glob, sys; files=glob.glob('docs/playtest_results/wave1/playtest_*.json'); sys.exit(0 if len(files)>=15 else 1)\""
+      ],
+      "estimated_effort": "6.0–8.0 owner hours across 2 weeks"
+    },
+    {
+      "id": "PT-04",
+      "stream": "PLAYTEST_GATE",
+      "title": "Build & run aggregate_playtests.py scoring Wave 1 telemetry & surveys against Phase 3 Go/Kill & Escape Hatch gates",
+      "priority": "P0",
+      "week": "Week 7 (Feb 8–14)",
+      "target_dir": "prototypes/shared/",
+      "owner_role": "@producer",
+      "labels": ["phase-3", "playtest", "P0", "analytics"],
+      "dependencies": ["SH-04", "PT-03"],
+      "file_ownership": [
+        "prototypes/shared/aggregate_playtests.py",
+        "docs/playtest_results/wave1/bakeoff_summary.md"
+      ],
+      "spec_refs": ["docs/02_top3_prototype_specs.md §5.2", "PLAN.md Phase 3 Exit Criteria"],
+      "pain_points_addressed": [
+        "Objective quantitative winner decision preventing confirmation bias; automatic Zero-AI-Art Escape Hatch trigger audit"
+      ],
+      "carryover_notes": [],
+      "description": "Write Python aggregator parsing all docs/playtest_results/wave1/playtest_<proto>_<tester_id>.json logs and survey CSV/JSON records to compute exact Phase 3 gate table: Wishlist Intent (>=70% pass / <50% kill), Agency (>=4.0), Clarity/UI (>=3.8 & <=20% 3-min stuck), Visual Cohesion (>=3.8 & >1 AI-art flag -> AUTOMATIC Zero-AI-Art Escape Hatch), Organic Win/Loss Completion (>=60% inside 8m), Weighted Forced-Choice Rank (#1=3, #2=1, #3=0), and Crash/FPS stability.",
+      "acceptance_criteria": [
+        "aggregate_playtests.py validates schema on every JSON log and outputs clean Markdown scoreboard in bakeoff_summary.md",
+        "Explicitly evaluates all 7 Phase 3 Winner Gates, concept-specific Kill Triggers, tie-breaker rule, and Zero-AI-Art Escape Hatch status",
+        "Unit self-test on synthetic fixture logs passes with exit code 0"
+      ],
+      "verification_commands": [
+        "python3 -m py_compile prototypes/shared/aggregate_playtests.py",
+        "python3 prototypes/shared/aggregate_playtests.py --self-test"
+      ],
+      "estimated_effort": "0.5 agent-day"
+    },
+    {
+      "id": "PT-05",
+      "stream": "PLAYTEST_GATE",
+      "title": "Phase 3 Exit Gate, ADR-008 Winner Promotion into game/, Steamworks Approval Check & Phase 4 Budget Unlock",
+      "priority": "P0",
+      "week": "Week 7 (Feb 14, 2027)",
+      "target_dir": "game/",
+      "owner_role": "Human Owner",
+      "labels": ["phase-3", "gate", "P0", "human-only"],
+      "dependencies": ["PT-04"],
+      "file_ownership": [
+        "DECISIONS.md",
+        "PLAN.md",
+        "game/"
+      ],
+      "spec_refs": ["PLAN.md Phase 3 Exit Criteria", "DECISIONS.md ADR-006", "docs/02_top3_prototype_specs.md §5.2"],
+      "pain_points_addressed": [
+        "Enforces stage-gated $100->$200/$300 cash protection (zero spend beyond $100 until winner chosen) and clean game/ promotion"
+      ],
+      "carryover_notes": [],
+      "description": "Verify Valve Steamworks Partner tax/bank/identity verification is APPROVED; review bakeoff_summary.md; record ADR-008 in DECISIONS.md crowning 1 Winner (or triggering the 10-day loop-fix contingency if no build hits >=50% wishlist intent); promote winning prototype cleanly into game/ (activating Zero-AI-Art Escape Hatch to SVG/Blender orthographic if >1 tester flagged AI art); archive losing 2 prototypes in prototypes/; unlock Phase 4 cash allocation ($0 Floor / $100 Lean / $145 Target Max for 100% human graphic Main Capsule + DMCA-safe audio).",
+      "acceptance_criteria": [
+        "ADR-008 recorded in DECISIONS.md with exact bake-off metrics, Steamworks AppID approval confirmation, and Zero-AI-Art Escape Hatch decision",
+        "Winning prototype promoted cleanly into game/ with 100% headless CI passing; zero losing prototype files copied into game/",
+        "PR merged to main tagging phase-3-winner before Phase 4 vertical slice work begins on Feb 15, 2027"
+      ],
+      "verification_commands": [
+        "gdformat --check game/",
+        "gdlint game/",
+        "godot --headless --path game -s res://tests/run_tests.gd"
+      ],
+      "estimated_effort": "1.5 owner hours + 0.5 agent-day"
+    }
+  ]
+}
