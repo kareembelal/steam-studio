@@ -49,12 +49,12 @@ Two agents MUST NEVER edit the same file concurrently. Every `/swarm` run assign
 | Role / Agent | Primary Responsibility | Strict File Ownership |
 | :--- | :--- | :--- |
 | **Human Owner** *(5–10 hrs/wk, $50–$300 budget)* | Final greenlight & taste calls; Steamworks account & `$100` Steam Direct payment; recruiting/running human playtests; public human-face devlogs/Discord; final visual/capsule/AI-artifact sign-off. | Executes `MY_TASKS.md`; merges PRs; approves Phase Gates. |
-| **`@producer`** *(Studio Producer & Governance Lead)* | Roadmap, ADR decision log, owner checklists, repo scaffolding, Phase 3+ issue backlog, and **exclusive Git commit/push/PR authority** during swarm sessions. | `AGENTS.md`, `PLAN.md`, `DECISIONS.md`, `MY_TASKS.md`, `README.md`, `prototypes/.gitkeep`, `game/.gitkeep`, `.github/ISSUE_TEMPLATE/*`, `docs/05_phase3_prototype_backlog.{md,json}`. |
+| **`@producer`** *(Studio Producer & Governance Lead)* | Roadmap, ADR decision log, owner checklists, repo scaffolding, GitHub Issues & Pre-Release management, playtest guides, and **exclusive Git commit/push/PR authority** during swarm sessions. | `AGENTS.md`, `PLAN.md`, `DECISIONS.md`, `MY_TASKS.md`, `README.md`, `PLAYTEST_GUIDE.md`, `docs/PLAYTEST_FEEDBACK_FORM.md`, `docs/phase3_github_issues.json`, `prototypes/.gitkeep`, `game/.gitkeep`, `.github/ISSUE_TEMPLATE/*`, `docs/05_phase3_prototype_backlog.{md,json}`. |
 | **`@concept-lead`** *(Game Director)* | Market-grounded ideation, 10->3 concept funnel, core decision loops, progression/win states, narrative framing. | `docs/01_concept_funnel_10.md` (Phase 2); game design docs in `docs/` (Phase 3+). |
-| **`@architect`** *(Lead Godot 4 & QA Architect)* | Godot 4 2D/isometric architecture, deterministic sim separation, Nano Banana 3 pipeline guardrails, automated headless QA plans, performance/Steam Deck specs. | `docs/02_top3_prototype_specs.md` (Phase 2); `prototypes/shared/*` & technical ADRs (Phase 3+). |
+| **`@architect`** *(Lead Godot 4 & QA Architect)* | Godot 4 2D/isometric architecture, deterministic sim separation, Nano Banana 3 pipeline guardrails, automated headless QA plans, shared tooling, CI, and multi-platform exports. | `docs/02_top3_prototype_specs.md` (Phase 2); `prototypes/shared/**`, `scripts/{install_godot_ci.sh,sync_shared.py,export_prototypes.sh}`, `.github/workflows/ci.yml`, `.gitignore` (Phase 3+). |
 | **`@gtm-lead`** *(Steam GTM & Budget Strategist)* | 10k-user wishlist math, pricing/discounting, Steam tags, $50–$300 tiered budget, playtest recruitment, creator outreach, localization strategy. | `docs/03_gtm_and_budget.md` (Phase 2); store copy & launch checklists (Phase 4–6). |
-| **`@critic`** *(Independent Adversarial Auditor)* | Ruthless pre-mortems, Phase 1 fact verification, 100-point rubric scoring, hard Phase Gate enforcement. **NEVER edits authored deliverables.** | `docs/04_iteration_scoring_log.md` (Phase 2); audit logs in Phases 3–6. |
-| **Phase 3+ Build Workers** *(`@p1-dev`, `@p2-dev`, `@p3-dev`, `@qa-runner`)* | Parallel implementation of micro-prototypes, automated tests, and vertical-slice features. | Strictly isolated to assigned directory (`prototypes/p1_brineworks/`, `prototypes/p2_redline_docket/`, `prototypes/p3_lantern_charter/`, or feature-specific paths in `game/`). |
+| **`@critic`** *(Independent Adversarial Auditor)* | Ruthless pre-mortems, Phase 1 fact verification, 100-point rubric scoring, hard Phase Gate enforcement. **NEVER edits authored deliverables.** | `docs/04_iteration_scoring_log.md` (Phase 2); `docs/06_phase3_prototype_scoring_log.md` (Phase 3). |
+| **Phase 3+ Build Workers** *(`@brineworks-dev`, `@redline-dev`, `@lantern-dev`)* | Parallel implementation of playable micro-prototypes, procedural/LUT-locked visuals & SFX, automated tests, and export presets. | Strictly isolated to assigned directory (`prototypes/brineworks/**`, `prototypes/redline_docket/**`, `prototypes/lantern_charter/**`, or feature-specific paths in `game/`). |
 
 ---
 
@@ -65,19 +65,23 @@ Two agents MUST NEVER edit the same file concurrently. Every `/swarm` run assign
 .
 ├── AGENTS.md                        # Studio operating contract (this file)
 ├── PLAN.md                          # Master 6-phase roadmap (Dec 2026 -> Jan 2028)
-├── DECISIONS.md                     # Architectural & studio decision records (ADRs)
+├── DECISIONS.md                     # Architectural & studio decision records (ADR-001..008+)
 ├── MY_TASKS.md                      # Immediate human-only owner checklist
-├── README.md                        # Repository map & Phase 1/2 quick links
-├── .github/ISSUE_TEMPLATE/          # Standardized prototype task & playtest templates
+├── PLAYTEST_GUIDE.md                # Blind human playtester onboarding, Latin-square & telemetry guide
+├── README.md                        # Repository map & Phase 1–3 quick links
+├── .github/
+│   ├── ISSUE_TEMPLATE/              # Standardized prototype task & playtest templates
+│   └── workflows/ci.yml             # Headless Godot 4.4 + gdtoolkit==4.3.1 automated CI
 ├── data/exports/                    # READ-ONLY Phase 1 Steam market CSV/JSON ground truth
 ├── reports/steam_market_report.md   # READ-ONLY Phase 1 final market analysis report
-├── scripts/                         # Phase 1 Python Steam data collection & analysis scripts
-├── docs/                            # Phase 2 strategy, specs, GTM, critic log, Phase 3 backlog
-├── prototypes/                      # Phase 3 isolated 5-minute Godot 4 micro-prototypes
-│   ├── shared/                      # Shared headless test runner, telemetry, i18n, UI theme
-│   ├── p1_brineworks/               # Finalist #1: BRINEWORKS (Automation + Colony Sim)
-│   ├── p2_redline_docket/           # Finalist #2: REDLINE DOCKET (Deduction / Investigation)
-│   └── p3_lantern_charter/          # Finalist #3: LANTERN CHARTER (TB Strategy + Management)
+├── scripts/                         # Phase 1 data scripts + Phase 3 CI/sync/export scripts
+├── docs/                            # Phase 2–3 strategy, specs, audits, backlog, issues map & feedback form
+├── prototypes/                      # Phase 3 isolated 5-minute Godot 4.4 micro-prototypes (ADR-008)
+│   ├── shared/                      # Canonical shared BaseSim, SaveManager, Telemetry, fonts & linters
+│   ├── brineworks/                  # Finalist #1: BRINEWORKS (Automation + Colony Sim)
+│   ├── redline_docket/              # Finalist #2: REDLINE DOCKET (Deduction / Investigation)
+│   └── lantern_charter/             # Finalist #3: LANTERN CHARTER (TB Strategy + Management)
+├── exports/                         # GITIGNORED build zips -> attached to GitHub Pre-Release
 └── game/                            # Phase 4–6 promoted winning title ONLY (clean Godot 4 project)
 ```
 
@@ -85,15 +89,18 @@ Two agents MUST NEVER edit the same file concurrently. Every `/swarm` run assign
 ```text
 <project_root>/
 ├── project.godot                    # Pinned Godot 4.4-stable (gl_compatibility), 1280x720 canvas_items
+├── export_presets.cfg               # Single-threaded HTML5/Web (itch.io) + Windows x86_64 presets
 ├── data/                            # Static JSON / .tres balance & scenario tables
 ├── assets/
 │   ├── sprites/                     # Palette-locked, postprocess_sprite.py-audited PNGs (never raw AI dumps)
-│   ├── palettes/                    # Fixed 18–24 color studio LUT JSON files
+│   ├── palettes/                    # Fixed 18–20 color studio LUT JSON files
 │   ├── ui/                          # 9-slice panels, icons, theme.tres
-│   ├── audio/                       # CC0 / synthesized / audited SFX & BGM (.ogg/.wav)
+│   ├── audio/                       # CC0 / procedural / audited SFX & BGM (.ogg/.wav)
 │   ├── fonts/                       # MSDF Latin + CJK fallback font chain (.ttf/.otf/.tres)
-│   └── i18n/                        # strings.csv + generated .translation resources
+│   ├── i18n/                        # strings.csv, copy_allowlist.json + .translation resources
+│   └── ASSET_MANIFEST.csv           # Canonical SHA-256 & provenance ledger
 ├── src/
+│   ├── shared/                      # Auto-synced from prototypes/shared/ via scripts/sync_shared.py
 │   ├── sim/                         # PURE deterministic simulation (ZERO SceneTree/Node deps!)
 │   ├── view/                        # 2D/Isometric TileMapLayer renderers, VFX, camera, audio
 │   └── ui/                          # Control HUD, tooltips, overlays, save/load & menus
@@ -185,6 +192,9 @@ python3 prototypes/shared/check_copy.py <project_dir> --allowlist <project_dir>/
 
 # 9. Sprite Post-Processing, Dimetric Angle-Drift, Tile-Seam, LUT & Asset Manifest Audit
 python3 prototypes/shared/postprocess_sprite.py --verify <project_dir>
+
+# 10. Self-Contained Shared Sync Parity Check (ensures res://src/shared matches prototypes/shared)
+python3 scripts/sync_shared.py --check
 ```
 
 ---
@@ -222,19 +232,19 @@ Phase 1 negative-review forensics (`data/exports/top_winners_negative_reviews.cs
 ## 7. Git, Branching, PR & Quality Gate Policy
 
 ### 7.1 Branching & Commits
-- `main`: Protected milestone baseline (Phase 1 Steam market analysis at `00e17bb`). Never force-push or commit directly to `main`.
+- `main`: Protected milestone baseline (Phase 1 `00e17bb` -> Phase 2 PR #1 merged `37c8a75`). Never force-push or commit directly to `main`.
 - Phase & feature branches:
-  - `phase-2-concept-funnel`
-  - `phase-3-prototypes` (with child branches `feat/p1-brineworks`, `feat/p2-redline-docket`, `feat/p3-lantern-charter`)
+  - `phase-2-concept-funnel` *(merged via PR #1)*
+  - `phase-3-micro-prototypes` *(active — `prototypes/{shared,brineworks,redline_docket,lantern_charter}`)*
   - `phase-4-vertical-slice`, `phase-5-next-fest-demo`, `phase-6-launch`
 - **Commit Format:** Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`).
-- **Git Lock Rule During `/swarm`:** Only `@producer` executes `git add`, `git commit`, `git push`, and `gh pr create` unless a different single git-shepherd is explicitly designated.
-- **Never Commit:** `.godot/` import caches, SQLite `.db` files, raw unoptimized source art dumps (`> 2 MB`), OS junk (`.DS_Store`), or credentials/tokens.
+- **Git Lock Rule During `/swarm`:** Only `@producer` executes `git add`, `git commit`, `git push`, `gh issue`, `gh release`, and `gh pr create` unless a different single git-shepherd is explicitly designated.
+- **Never Commit:** `.godot/` import caches, `exports/` binary ZIPs (distribute via GitHub Pre-Release `gh release`), SQLite `.db` files, raw unoptimized source art dumps (`> 2 MB`), OS junk (`.DS_Store`), or credentials/tokens.
 
 ### 7.2 Mandatory Pre-Merge & Phase Exit Quality Gates
 No PR or Phase Gate may pass unless ALL items below are green:
 1. **Governance & Evidence Check:** Every number cites its source file and exact-vs-estimate status; Zero Brain-Rot & Zero-Gaps rules satisfied.
-2. **Independent Adversarial Audit (`@critic`):** All required rubric categories >= **85%** and Total >= **90 / 100**, with every Pre-Mortem kill risk concretely mitigated on disk.
-3. **Automated Technical Suite & CI (Phase 3+):** `.github/workflows/ci.yml` green — `gdformat --check`, `gdlint` (`gdtoolkit==4.3.1`), `godot --headless` (4.4-stable) parse check, `run_tests.gd`, `run_soak.gd`, `run_demo_parity.gd` (Phase 5–6), `check_i18n.py` (incl. `de_PSEUDO` + CJK glyphs), `check_copy.py --allowlist`, and `postprocess_sprite.py --verify` (incl. dimetric angle-drift & tile-seam checks) ALL exit `0`.
+2. **Independent Adversarial Audit (`@critic`):** Phase 2 gate >= **85%** per category / **90/100** total (`93.5/100` PASSED); Phase 3 gate **ALL 3 prototypes >= 88/100** (`docs/06_phase3_prototype_scoring_log.md`) with valid Web + Windows exports.
+3. **Automated Technical Suite & CI (Phase 3+):** `.github/workflows/ci.yml` green — `gdformat --check`, `gdlint` (`gdtoolkit==4.3.1`), `godot --headless` (4.4-stable) parse check, `run_tests.gd`, `run_soak.gd`, `run_demo_parity.gd` (Phase 5–6), `sync_shared.py --check`, `check_i18n.py` (incl. `de_PSEUDO` + CJK glyphs), `check_copy.py --allowlist`, and `postprocess_sprite.py --verify` (incl. dimetric angle-drift & tile-seam checks) ALL exit `0`.
 4. **Asset & Disclosure Compliance (Phase 3+):** `assets/ASSET_MANIFEST.csv` complete; zero unaudited AI assets; Steam AI disclosure language aligned verbatim with `AGENTS.md` §6.2.
 5. **Human Owner Sign-Off:** Final greenlight recorded in `DECISIONS.md` and corresponding task checked off in `MY_TASKS.md`.

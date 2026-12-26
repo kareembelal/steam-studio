@@ -1,5 +1,5 @@
-# Phase 3 isolated 5-minute playable Godot 4 micro-prototypes live here:
+# Phase 3 isolated 5-minute playable Godot 4.4 micro-prototypes live here (canonical paths per ADR-008):
 # - prototypes/shared/
-# - prototypes/p1_brineworks/
-# - prototypes/p2_redline_docket/
-# - prototypes/p3_lantern_charter/
+# - prototypes/brineworks/
+# - prototypes/redline_docket/
+# - prototypes/lantern_charter/

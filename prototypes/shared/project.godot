@@ -1,0 +1,29 @@
+; Engine configuration file.
+; Shared headless test & font harness for Phase 3 micro-prototypes (Godot 4.4-stable)
+
+config_version=5
+
+[application]
+
+config/name="Steam Studio Shared Core"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+
+[debug]
+
+gdscript/warnings/untyped_declaration=2
+gdscript/warnings/inferred_declaration=0
+gdscript/warnings/unused_variable=1
+gdscript/warnings/unused_parameter=1
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

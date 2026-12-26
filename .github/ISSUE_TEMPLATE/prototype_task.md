@@ -8,7 +8,7 @@ assignees: ""
 
 ## Task Metadata
 - **Backlog ID:** *(e.g., `SH-01`, `P1-04`, `QA-02` from `docs/05_phase3_prototype_backlog.json`)*
-- **Target Project:** `prototypes/shared/` | `prototypes/p1_brineworks/` | `prototypes/p2_redline_docket/` | `prototypes/p3_lantern_charter/` | `game/`
+- **Target Project:** `prototypes/shared/` | `prototypes/brineworks/` | `prototypes/redline_docket/` | `prototypes/lantern_charter/` | `game/`
 - **Priority:** `P0 (Blocker)` | `P1 (Core Loop / Playtest Required)` | `P2 (Polish / Stretch)`
 - **Owner Role:** `@architect` | `@sim-dev` | `@ui-dev` | `@art-pipeline` | `@qa-runner` | `Human Owner`
 - **Dependencies:** *(List blocking Backlog IDs or `None`)*

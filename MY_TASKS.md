@@ -45,18 +45,19 @@ Everything below is strictly **human-only leverage** (legal, payments, recruitin
 
 ---
 
-### [ ] Task #4 — Approve Phase 2 Top 3 Finalists, Active Budget Tier & Merge PR
-- **When Ready:** Immediately after `@critic` posts `GATE PASSED` (`>= 85%` every category, `>= 90/100` total) and `@producer` opens the `phase-2-concept-funnel` -> `main` PR.
-- **Top 3 Finalists Going to Phase 3 (Trimmed 1.0 MVPs synced to `docs/01` & `docs/02`):**
-  1. **`P1` BRINEWORKS (`92/100`, `$19.99` / `$17.99` launch):** Isometric tidal automation × colony domes (4 escalating islands, `<3,500` words, forced Minute-1 Blueprints & 1-click District Drag-Relocate).
-  2. **`P3` LANTERN CHARTER (`87/100`, `$17.99` / `$16.19` launch):** Turn-based isometric ward diorama with dynamic radial lantern fog-carving × 3-archetype deterministic frontier expeditions (3 biomes × 9 bldgs × 3 Seals, `<6,000` words).
-  3. **`P2` REDLINE DOCKET (`86/100`, `$16.99` / `$15.29` launch):** 1978 Bauhaus analog-forensics workbench with wooden suspect pawns, timeline scrubber & CSP-verified Verdict Stamp (8 handcrafted cases, `<6,500` words, Cold Cases in Update 1.1).
-- **Pick Your Active Pre-Launch Cash Budget Tier (`docs/03_gtm_and_budget.md` §3.2 — `$0` spent above `$100` until Feb 15!):**
-  - `[ ]` **`$100` Floor:** `$100` Steam fee + `$0` extra (Owner vector/in-game capsule composite + CC0 Sonniss/Kenney audio).
-  - `[ ]` **`$200` Lean:** `$100` Steam fee + **`$80` 100% human-drawn graphic Main Capsule + Vector Logo (ZERO AI base)** + `$20` DMCA-safe audio bundle.
-  - `[ ]` **`$300` Target Max *(Recommended)*:** `$100` Steam fee + **`$110` 100% human-drawn graphic/emblematic Main Capsule + Vector Logo (ZERO AI base)** + `$35` DMCA-safe audio bundle + **`$55` paid native `ZH-CN`/`JA`/`DE` Store+HUD QA** *(Wave 1 `6` verified langs at 1.0 -> Wave 2 `12` langs in D30 Update 1.1 funded by launch revenue!)*.
-- **Action Steps:** Skim `docs/01`, `docs/03`, and `docs/04` -> check your tier above -> approve & merge PR to launch Phase 3!
-- **Est. Time:** `1.0 hr` | **Cash:** `$0`
+### [x] Task #4 — Approve Phase 2 Top 3 Finalists, Active Budget Tier & Merge PR *(DONE — Dec 26, 2026)*
+- **Completed (`ADR-008`):** PR #1 merged cleanly into `main` (`37c8a75`); Phase 3 active on branch `phase-3-micro-prototypes` with canonical paths `prototypes/{brineworks,redline_docket,lantern_charter}`.
+- **Selected Budget Tier:** **`[x]` `$300` Target Max** (`$100` Steam fee now + `$110` 100% human-drawn graphic Main Capsule/Logo + `$35` DMCA-safe audio + `$55` native `ZH-CN`/`JA`/`DE` Store+HUD QA — `$0` spent above `$100` until Phase 3 playtesters pick the winner, with **Owner option to expand Capsule/Trailer budget post-playtest**!).
+
+---
+
+### [ ] Task #5 — Run Phase 3 Blind Human Playtest Bake-Off *(Ready Once PR #2 & Pre-Release `phase-3-playtest-v0.1` Land!)*
+- **Playtest Kit Ready on Disk:** [`PLAYTEST_GUIDE.md`](PLAYTEST_GUIDE.md) (6-order Latin-square schedule, Web/itch.io + Windows launch instructions, 3-min silence rule, telemetry export) & [`docs/PLAYTEST_FEEDBACK_FORM.md`](docs/PLAYTEST_FEEDBACK_FORM.md).
+- **Tracked Open GitHub Issues (`awaiting-human-playtest`):** `PT-03` (Run 5–10 Human Playtests), `PT-04` (Aggregate Telemetry & Surveys), `PT-05` (Crown Winner & Promote to `game/`).
+- **Action Steps:**
+  1. Download all 6 builds (`{brineworks,redline_docket,lantern_charter}-{web,win64}.zip`) from GitHub Pre-Release `phase-3-playtest-v0.1` (optionally upload the 3 `*-web.zip` builds to private unlisted itch.io pages for 1-click browser play!).
+  2. Do a 15-min personal smoke test across all 3 builds, then share `PLAYTEST_GUIDE.md` + assigned Tester ID (`T-01..T-10`) with your recruited testers.
+  3. Collect completed feedback forms + `playtest_<proto>_<tester_id>.json` files into `docs/playtest_results/wave1/` to crown 1 winner!
 
 ---
 
@@ -65,7 +66,7 @@ Everything below is strictly **human-only leverage** (legal, payments, recruitin
 | Hard Date | Milestone | Human-Only Action | Cumulative Cash (`$300` Max Tier) |
 | :--- | :--- | :--- | :---: |
 | **By Jan 25, 2027** | Steamworks Approved | Verify Valve tax/bank/identity approval & active AppID. | `$100` |
-| **Feb 1–14, 2027** | **Phase 3 Bake-Off** | Run 6-order Latin-square blind tests (`5–10` humans, Live + Async Video, **3-min silence rule**); file `.github/ISSUE_TEMPLATE/playtest_report.md` + `playtest_<proto>_<tester_id>.json`; **crown 1 winner** (check Zero-AI-Art Escape Hatch trigger!). | `$100` |
+| **Feb 1–14, 2027** | **Phase 3 Bake-Off** | Run 6-order Latin-square blind tests (`5–10` humans, Live + Async Video, **3-min silence rule**) using [`PLAYTEST_GUIDE.md`](PLAYTEST_GUIDE.md) & [`docs/PLAYTEST_FEEDBACK_FORM.md`](docs/PLAYTEST_FEEDBACK_FORM.md); **crown 1 winner** (check Zero-AI-Art Escape Hatch & optional Capsule/Trailer expansion!). | `$100` |
 | **Feb 15 – Mar 25** | Capsule, Copy & Trailer | Brief human artist for **100% human-drawn graphic Main Capsule + Vector Logo (`$110`, ZERO AI base)**, buy DMCA-safe audio (`$35`), rewrite 100% of English UI/store copy by hand, cut 60s gameplay trailer in Wks 11–12 (`$0`, OBS + DaVinci Resolve). | **`$245`** |
 | **Mar 26 – Apr 4, 2027** | **Coming Soon LIVE** | Publish Steam Coming Soon page (right after Mar 18–25 Spring Sale!) with verbatim Valve Jan 2026 disclosure; post reveal on Reddit/Bluesky/YouTube. | `$245` |
 | **Apr 5 – Apr 18** | Wave 2 Steam Playtest | Open `$0` Steam Playtest (`30–50` humans); check `>=35m` session & `<15%` 15-min drop-off + price check. | `$245` |

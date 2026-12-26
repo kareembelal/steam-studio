@@ -1,0 +1,84 @@
+name: Phase 3 Headless Godot 4.4 CI
+
+on:
+  push:
+    branches: ["main", "phase-3-micro-prototypes", "feat/**"]
+  pull_request:
+    branches: ["main", "phase-3-micro-prototypes"]
+
+jobs:
+  godot-headless-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned Godot 4.4-stable headless + gdtoolkit==4.3.1
+        env:
+          INSTALL_TEMPLATES: "0"
+        run: |
+          chmod +x scripts/install_godot_ci.sh
+          ./scripts/install_godot_ci.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Verify shared sync integrity
+        run: python3 scripts/sync_shared.py --check
+
+      - name: GDScript formatting and linting
+        run: |
+          gdformat --check prototypes/
+          gdlint prototypes/
+
+      - name: Shared Python tool self-tests (i18n, copy, sprite)
+        run: |
+          python3 prototypes/shared/check_i18n.py --self-test
+          python3 prototypes/shared/check_copy.py --self-test
+          python3 prototypes/shared/postprocess_sprite.py --self-test
+
+      - name: Shared Godot headless unit tests
+        run: |
+          godot --headless --path prototypes/shared --quit-after 1
+          godot --headless --path prototypes/shared -s res://tests/test_base_sim.gd
+          godot --headless --path prototypes/shared -s res://tests/test_save_manager.gd
+          godot --headless --path prototypes/shared -s res://tests/test_telemetry_logger.gd
+
+      - name: Prototype headless parse, unit, soak, solvability, perf, i18n, copy & sprite audits
+        run: |
+          set -euo pipefail
+          for proto in brineworks redline_docket lantern_charter; do
+            dir="prototypes/${proto}"
+            if [ ! -f "${dir}/project.godot" ]; then
+              echo "Skipping ${dir} (not scaffolded yet)"
+              continue
+            fi
+            echo "=== Auditing ${dir} ==="
+            godot --headless --path "${dir}" --quit-after 1
+            if [ -f "${dir}/tests/run_tests.gd" ]; then
+              godot --headless --path "${dir}" -s res://tests/run_tests.gd
+            fi
+            if [ -f "${dir}/tests/verify_case_solvability.gd" ]; then
+              godot --headless --path "${dir}" -s res://tests/verify_case_solvability.gd
+            fi
+            if [ -f "${dir}/tests/run_soak.gd" ]; then
+              godot --headless --path "${dir}" -s res://tests/run_soak.gd
+            fi
+            if [ -f "${dir}/tests/run_perf_bench.gd" ]; then
+              godot --headless --path "${dir}" -s res://tests/run_perf_bench.gd
+            fi
+            if [ -f "${dir}/assets/i18n/strings.csv" ]; then
+              python3 prototypes/shared/check_i18n.py "${dir}"
+              if [ -f "${dir}/assets/i18n/copy_allowlist.json" ]; then
+                python3 prototypes/shared/check_copy.py "${dir}" --allowlist "${dir}/assets/i18n/copy_allowlist.json"
+              else
+                python3 prototypes/shared/check_copy.py "${dir}"
+              fi
+            fi
+            if [ -f "${dir}/assets/ASSET_MANIFEST.csv" ]; then
+              python3 prototypes/shared/postprocess_sprite.py --verify "${dir}"
+            fi
+          done
