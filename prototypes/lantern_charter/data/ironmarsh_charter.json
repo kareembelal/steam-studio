@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "scenario_id": "ironmarsh_s1_3",
+  "proto_id": "lantern_charter",
+  "grid_size": [10, 10],
+  "max_seasons": 3,
+  "morale_min": 0,
+  "morale_max": 8,
+  "base_squad_grit": 4,
+  "starting_resources": {
+    "crowns": 40,
+    "timber": 6,
+    "oil": 4,
+    "provisions": 6,
+    "gear": 0,
+    "antidotes": 0,
+    "morale": 5
+  },
+  "keep": {
+    "pos": [4, 4],
+    "season_yield": {
+      "crowns": 10,
+      "oil": 1
+    }
+  },
+  "canal_tiles": [
+    [3, 5],
+    [4, 5],
+    [5, 5]
+  ],
+  "ruin_tiles": [
+    [1, 2],
+    [8, 2],
+    [7, 8]
+  ],
+  "supply_exchange": {
+    "max_per_season": 1,
+    "cost_crowns": 10,
+    "options": {
+      "timber": 2,
+      "oil": 2
+    }
+  },
+  "buildings": {
+    "FORGE": {
+      "cost": { "crowns": 15, "timber": 2 },
+      "season_yield": { "gear": 2 },
+      "adj_barracks_gear": 1,
+      "soot_morale_penalty": -2
+    },
+    "BARRACKS": {
+      "cost": { "crowns": 15, "timber": 2 },
+      "season_yield": {},
+      "grit_bonus": 2,
+      "unlocks_squad_2": true
+    },
+    "APOTHECARY": {
+      "cost": { "crowns": 12, "timber": 1 },
+      "season_yield": { "antidotes": 1 },
+      "season_fatigue_heal": 2
+    },
+    "GRANARY": {
+      "cost": { "crowns": 10, "timber": 2 },
+      "season_yield": { "provisions": 4 },
+      "adj_canal_provisions": 2
+    },
+    "COURTYARD": {
+      "cost": { "crowns": 8, "timber": 1 },
+      "season_yield": {},
+      "morale_base": 1,
+      "morale_adj_bonus": 1,
+      "buffers_soot": true
+    }
+  },
+  "frontier": {
+    "hop_base_cost": {
+      "oil": 1,
+      "provisions": 1
+    },
+    "fog_season": 2,
+    "fog_extra_oil": 1,
+    "edges": {
+      "N0": ["N1", "N2"],
+      "N1": ["N0", "N3"],
+      "N2": ["N0", "N4"],
+      "N3": ["N1", "N5"],
+      "N4": ["N2", "N5"],
+      "N5": ["N3", "N4"]
+    },
+    "nodes": {
+      "N0": {
+        "id": "N0",
+        "name_key": "LC_NODE_N0",
+        "branch": "gate",
+        "map_pos": [150, 310],
+        "hazard": "none",
+        "yield": {}
+      },
+      "N1": {
+        "id": "N1",
+        "name_key": "LC_NODE_N1",
+        "branch": "marsh",
+        "map_pos": [380, 185],
+        "hazard": "miasma",
+        "miasma_fatigue": 2,
+        "yield": { "timber": 3 }
+      },
+      "N2": {
+        "id": "N2",
+        "name_key": "LC_NODE_N2",
+        "branch": "crag",
+        "map_pos": [380, 435],
+        "hazard": "toll_bridge",
+        "choices": {
+          "toll": { "crowns": 12 },
+          "reinforce": { "gear": 2 }
+        },
+        "yield": { "oil": 3, "provisions": 2, "timber": 4 }
+      },
+      "N3": {
+        "id": "N3",
+        "name_key": "LC_NODE_N3",
+        "branch": "marsh",
+        "map_pos": [640, 185],
+        "hazard": "deep_miasma",
+        "miasma_fatigue": 2,
+        "req_min_gear": 2,
+        "req_or_min_squads": 2,
+        "yield": { "timber": 6, "crowns": 20 }
+      },
+      "N4": {
+        "id": "N4",
+        "name_key": "LC_NODE_N4",
+        "branch": "crag",
+        "map_pos": [640, 435],
+        "hazard": "none",
+        "lights_shrine": true,
+        "yield": { "oil": 3, "morale": 1 }
+      },
+      "N5": {
+        "id": "N5",
+        "name_key": "LC_NODE_N5",
+        "branch": "beacon",
+        "map_pos": [870, 310],
+        "hazard": "none",
+        "is_beacon": true,
+        "ignition_cost": { "timber": 8, "oil": 3, "gear": 2 },
+        "min_morale": 3,
+        "yield": {}
+      }
+    }
+  }
+}

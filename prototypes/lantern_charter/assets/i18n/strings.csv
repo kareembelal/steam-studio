@@ -1,0 +1,126 @@
+keys,en,de_PSEUDO,zh_CN,ja
+LC_TITLE,LANTERN CHARTER,[LANTERN CHARTER äöüßä],灯火宪章,ランタン憲章
+LC_SUBTITLE,Ironmarsh Ward | Seasons 1-3,[Ironmarsh Ward | Seasons 1-3 äöüßäöüßäö],铁沼区 | 第1-3季,鉄沼区 | 第1-3季
+LC_WELCOME_PITCH,"Build lantern-lit ward synergies, march squads into Ironmarsh, light the Beacon by Season 3.","[Build lantern-lit ward synergies, march squads into Ironmarsh, light the Beacon by Season 3. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüß]",规划灯火城区联动，派遣小队深入铁沼，在第3季前点亮烽火台。,灯火の城区連携を組み、隊を鉄沼へ派遣し第3季までに灯台を灯せ。
+LC_TESTER_ID_LABEL,Tester ID:,[Tester ID: äöüß],测试编号:,テストID:
+LC_BTN_NEW_CHARTER,Begin New Charter,[Begin New Charter äöüßäö],开启新宪章,新しい憲章を開始
+LC_BTN_CONTINUE,Continue Saved Charter,[Continue Saved Charter äöüßäöüß],继续已保存宪章,保存データから再開
+LC_SKIP_HINTS_LABEL,Skip Hints,[Skip Hints äöüß],跳过提示,ヒント非表示
+LC_SEASON_FMT,Season %d/%d,[Season  äö]%d[/ äö]%d,第 %d/%d 季,第 %d/%d 季
+LC_PHASE_WARD,Phase A: Ward Build,[Phase A: Ward Build äöüßäöü],阶段A: 城区建设,フェーズA: 城区建設
+LC_PHASE_EXPEDITION,Phase B: Frontier March,[Phase B: Frontier March äöüßäöüß],阶段B: 边境远征,フェーズB: 辺境遠征
+LC_PHASE_WON,Charter Sealed,[Charter Sealed äöüßä],宪章已封印,憲章達成
+LC_PHASE_LOST,Charter Failed,[Charter Failed äöüßä],宪章失败,憲章失敗
+LC_RES_CROWNS,Cr,[Cr äö],金,金
+LC_RES_TIMBER,Tim,[Tim äö],木,木
+LC_RES_OIL,Oil,[Oil äö],油,油
+LC_RES_PROV,Prov,[Prov äö],粮,糧
+LC_RES_GEAR,Gear,[Gear äö],械,具
+LC_RES_ANTIDOTE,Ant,[Ant äö],药,薬
+LC_RES_MORALE,Mor,[Mor äö],志,気
+LC_FORECAST_S1,Next: S2 Fog (+1 Oil/hop),[Next: S2 Fog (+1 Oil/hop) äöüßäöüßä],预告: 第2季浓雾 (+1油/步),予告: 第2季濃霧 (+1油/歩)
+LC_FORECAST_S2_FOG,S2 Marsh Fog Active (+1 Oil/hop),[S2 Marsh Fog Active (+1 Oil/hop) äöüßäöüßäöü],第2季沼雾生效 (+1油/步),第2季濃霧発動 (+1油/歩)
+LC_FORECAST_S2_CLEAR,Shrine Lit: Marsh Fog Cleared,[Shrine Lit: Marsh Fog Cleared äöüßäöüßäö],神坛已亮: 浓雾已散,社点灯: 濃霧解除
+LC_FORECAST_S3,Final Season: Light N5 Beacon,[Final Season: Light N5 Beacon äöüßäöüßäö],最终季: 点亮N5烽火台,最終季: N5灯台を点灯
+LC_BTN_STAGE_WARD,Ward [Tab],[Ward [Tab] äöüß],城区 [Tab],城区 [Tab]
+LC_BTN_STAGE_FRONTIER,Frontier [Tab],[Frontier [Tab] äöüßä],边境 [Tab],辺境 [Tab]
+LC_BTN_PAUSE,Menu [ESC],[Menu [ESC] äöüß],菜单 [ESC],メニュー [ESC]
+LC_BTN_UNDO,Undo [Z],[Undo [Z] äöü],撤销 [Z],戻す [Z]
+LC_BTN_COMMIT_WARD,Commit & March ->,[Commit & March -> äöüßäö],确认并出征 ->,確定し遠征へ ->
+LC_BTN_END_SEASON,End Season ->,[End Season -> äöüßä],结束本季 ->,季節終了 ->
+LC_BTN_LIGHT_BEACON,LIGHT CHARTER BEACON,[LIGHT CHARTER BEACON äöüßäöü],点亮宪章烽火台,憲章灯台を点灯
+LC_BTN_EXCHANGE_TIM,Exchange: 10Cr -> +2Tim,[Exchange: 10Cr -> +2Tim äöüßäöüß],补给: 10金 -> +2木,交換: 10金 -> +2木
+LC_BTN_EXCHANGE_OIL,Exchange: 10Cr -> +2Oil,[Exchange: 10Cr -> +2Oil äöüßäöüß],补给: 10金 -> +2油,交換: 10金 -> +2油
+LC_EXCHANGE_USED,Exchange Used (0/1),[Exchange Used (0/1) äöüßäöü],本季已用 (0/1),今季使用済 (0/1)
+LC_BLDG_KEEP,Charter Keep,[Charter Keep äöüß],宪章主堡,憲章本城
+LC_BLDG_CANAL,South Canal,[South Canal äöüß],南运河,南運河
+LC_BLDG_RUIN,Ancient Ruin,[Ancient Ruin äöüß],古代废墟,古遺跡
+LC_BLDG_FORGE,Forge,[Forge äö],铁匠铺,鍛冶場
+LC_BLDG_BARRACKS,Barracks,[Barracks äöü],兵营,兵舎
+LC_BLDG_APOTHECARY,Apothecary,[Apothecary äöüß],药房,薬局
+LC_BLDG_GRANARY,Granary,[Granary äö],粮仓,穀物倉
+LC_BLDG_COURTYARD,Courtyard,[Courtyard äöü],庭院,中庭
+LC_TIP_FORGE,15Cr 2Tim | +2 Gear/season. +1 adj Barracks. -2 Morale soot unless buffered.,[15Cr 2Tim | +2 Gear/season. +1 adj Barracks. -2 Morale soot unless buffered. äöüßäöüßäöüßäöüßäöüßäöüßäöü],15金2木 | 每季+2械。邻兵营+1。无缓冲邻药房/粮仓-2志。,15金2木 | 毎季+2具。兵舎隣接+1。無緩衝で薬局/倉に煤煙-2気。
+LC_TIP_BARRACKS,"15Cr 2Tim | Squad Max Grit 4->6, unlocks Squad 2. +1 Gear adj Forge.","[15Cr 2Tim | Squad Max Grit 4->6, unlocks Squad 2. +1 Gear adj Forge. äöüßäöüßäöüßäöüßäöüßäöüß]",15金2木 | 韧性4->6并解锁2队。邻铁匠铺+1械。,15金2木 | 耐久4->6、第2隊解放。鍛冶場隣接+1具。
+LC_TIP_APOTHECARY,12Cr 1Tim | +1 Antidote & -2 Fatigue/season. +1 Morale adj Courtyard.,[12Cr 1Tim | +1 Antidote & -2 Fatigue/season. +1 Morale adj Courtyard. äöüßäöüßäöüßäöüßäöüßäöüß],12金1木 | 每季+1药并减2疲劳。邻庭院+1志。,12金1木 | 毎季+1薬・疲労-2。中庭隣接+1気。
+LC_TIP_GRANARY,10Cr 2Tim | +4 Provisions/season. +2 Provisions adj Canal.,[10Cr 2Tim | +4 Provisions/season. +2 Provisions adj Canal. äöüßäöüßäöüßäöüßäöüß],10金2木 | 每季+4粮。邻运河额外+2粮。,10金2木 | 毎季+4糧。運河隣接で追加+2糧。
+LC_TIP_COURTYARD,"8Cr 1Tim | +1 Morale, buffers Forge soot. +1 Morale adj Keep or Apothecary.","[8Cr 1Tim | +1 Morale, buffers Forge soot. +1 Morale adj Keep or Apothecary. äöüßäöüßäöüßäöüßäöüßäöüßäö]",8金1木 | +1志，缓冲铁匠铺烟尘。邻主堡或药房+1志。,8金1木 | +1気、煤煙を遮断。本城か薬局隣接で+1気。
+LC_SQUAD_1,Stag Squad,[Stag Squad äöüß],雄鹿队,鹿紋隊
+LC_SQUAD_2,Lantern Squad,[Lantern Squad äöüßä],灯火队,灯火隊
+LC_SQUAD_BTN_FMT,%s @ %s (Fat %d/%d),%s[ @  äö]%s[ (Fat  äö]%d[/ äö]%d[) äö],%s @ %s (疲 %d/%d),%s @ %s (疲 %d/%d)
+LC_SQUAD_DONE_FMT,%s @ %s [Moved],%s[ @  äö]%s[ [Moved] äöü],%s @ %s [已行动],%s @ %s [済]
+LC_NODE_N0,N0: Ward Gate,[N0: Ward Gate äöüßä],N0: 城区大门,N0: 城区門
+LC_NODE_N1,N1: Sunken Causeway,[N1: Sunken Causeway äöüßäöü],N1: 沉没堤道,N1: 沈んだ土手道
+LC_NODE_N2,N2: Broken Toll Bridge,[N2: Broken Toll Bridge äöüßäöüß],N2: 断损收费桥,N2: 壊れた料金橋
+LC_NODE_N3,N3: Stranded Timber Barge,[N3: Stranded Timber Barge äöüßäöüßä],N3: 搁浅运木船,N3: 座礁木材船
+LC_NODE_N4,N4: Fog Lantern Shrine,[N4: Fog Lantern Shrine äöüßäöüß],N4: 雾灯神坛,N4: 霧灯の社
+LC_NODE_N5,N5: Ironmarsh Signal Beacon,[N5: Ironmarsh Signal Beacon äöüßäöüßä],N5: 铁沼烽火台,N5: 鉄沼の灯台
+LC_N2_CHOICE_TITLE,Cross N2 Toll Bridge:,[Cross N2 Toll Bridge: äöüßäöü],通过N2断桥方式:,N2料金橋の通行:
+LC_N2_BTN_TOLL,Pay 12 Cr Toll,[Pay 12 Cr Toll äöüßä],付12金过桥,12金払う
+LC_N2_BTN_REINFORCE,Spend 2 Gear Reinforce,[Spend 2 Gear Reinforce äöüßäöüß],耗2械加固,2具で補強
+LC_BTN_CANCEL,Cancel,[Cancel äö],取消,戻る
+LC_PREVIEW_HEADER,DETERMINISTIC PREVIEW,[DETERMINISTIC PREVIEW äöüßäöü],确定性预览,確定プレビュー
+LC_PREVIEW_IDLE_WARD,Select a building [1-5] and hover any tile for exact deltas.,[Select a building [1-5] and hover any tile for exact deltas. äöüßäöüßäöüßäöüßäöüßä],按[1-5]选建筑并悬停地块，查看精确收益变化。,[1-5]で建物を選びマスに重ねると正確な変化を表示。
+LC_PREVIEW_IDLE_FRONTIER,Hover or click a connected frontier node to inspect exact hop costs.,[Hover or click a connected frontier node to inspect exact hop costs. äöüßäöüßäöüßäöüßäöüßäöüß],悬停或点击相连边境节点，查看精确行军消耗与产出。,接続ノードに重ねて正確な遠征コストと報酬を確認。
+LC_PREVIEW_COST_FMT,"Build Cost: -%d Cr, -%d Tim","[Build Cost: - äöüßä]%d[ Cr, - äö]%d[ Tim äö]","建造成本: -%d金, -%d木","建設費: -%d金, -%d木"
+LC_PREVIEW_YIELD_FMT,Season Yield: +%d Cr +%d Oil +%d Gear +%d Prov +%d Ant,[Season Yield: + äöüßä]%d[ Cr + äö]%d[ Oil + äö]%d[ Gear + äö]%d[ Prov + äö]%d[ Ant äö],每季产出: +%d金 +%d油 +%d械 +%d粮 +%d药,毎季産出: +%d金 +%d油 +%d具 +%d糧 +%d薬
+LC_PREVIEW_MORALE_FMT,Ward Morale: %d -> %d (%s),[Ward Morale:  äöüßä]%d[ ->  äö]%d[ ( äö]%s[) äö],城区士气: %d -> %d (%s),城区士気: %d -> %d (%s)
+LC_PREVIEW_GRIT_FMT,Max Squad Grit: -> %d (Unlocks Squad 2),[Max Squad Grit: ->  äöüßäöü]%d[ (Unlocks Squad 2) äöüßäö],小队最大韧性: -> %d (解锁第2队),最大耐久: -> %d (第2隊解放)
+LC_PREVIEW_HOP_FMT,"Hop Cost: -%d Oil, -%d Prov","[Hop Cost: - äöüß]%d[ Oil, - äö]%d[ Prov äö]","行军消耗: -%d油, -%d粮","移動費: -%d油, -%d糧"
+LC_PREVIEW_FATIGUE_FMT,Squad Fatigue: %d -> %d / %d,[Squad Fatigue:  äöüßä]%d[ ->  äö]%d[ /  äö]%d,小队疲劳: %d -> %d / %d,隊疲労: %d -> %d / %d
+LC_PREVIEW_ANTIDOTE_USED,Antidote spent -> Miasma blocked (0 Fatigue)!,[Antidote spent -> Miasma blocked (0 Fatigue)! äöüßäöüßäöüßäöüß],消耗1解毒药 -> 抵御瘴气 (0疲劳)!,薬を消費 -> 瘴気無効 (疲労0)!
+LC_PREVIEW_SHRINE_CLEAR,Lighting Shrine permanently clears S2 Marsh Fog!,[Lighting Shrine permanently clears S2 Marsh Fog! äöüßäöüßäöüßäöüßä],点亮神坛永久驱散第2季沼雾!,社点灯で第2季濃霧を永久解除!
+LC_PREVIEW_BEACON_REQ,"Beacon Delivery: 8 Tim, 3 Oil, 2 Gear, Mor >= 3, Fresh Squad","[Beacon Delivery: 8 Tim, 3 Oil, 2 Gear, Mor >= 3, Fresh Squad äöüßäöüßäöüßäöüßäöüßä]","烽火台需求: 8木, 3油, 2械, 士气>=3, 未力竭小队",灯台条件: 木8・油3・具2・士気3以上・非疲労隊
+LC_PREVIEW_BEACON_READY,ALL BEACON SUPPLIES READY! Click Light Beacon to win!,[ALL BEACON SUPPLIES READY! Click Light Beacon to win! äöüßäöüßäöüßäöüßäöü],烽火物资已齐备! 点击点亮烽火台获胜!,灯台物資が揃いました! 点灯で勝利!
+LC_LINK_GEAR_COMBO,Combo: Forge + Barracks (+1 Gear/season),[Combo: Forge + Barracks (+1 Gear/season) äöüßäöüßäöüßäö],联动: 铁匠铺+兵营 (+1械/季),連携: 鍛冶場+兵舎 (+1具/季)
+LC_LINK_CANAL_GRANARY,Combo: Granary + Canal (+2 Prov/season),[Combo: Granary + Canal (+2 Prov/season) äöüßäöüßäöüßäö],联动: 粮仓+运河 (+2粮/季),連携: 穀物倉+運河 (+2糧/季)
+LC_LINK_MORALE_SYNERGY,Combo: Courtyard Harmony (+1 Morale),[Combo: Courtyard Harmony (+1 Morale) äöüßäöüßäöüßä],联动: 庭院和谐 (+1士气),連携: 中庭調和 (+1士気)
+LC_LINK_SOOT_PENALTY,Warning: Unbuffered Forge Soot (-2 Morale!),[Warning: Unbuffered Forge Soot (-2 Morale!) äöüßäöüßäöüßäöü],警告: 无缓冲煤烟 (-2士气!),警告: 無緩衝の煤煙 (-2士気!)
+LC_LINK_SOOT_BUFFERED,Buffered: Soot blocked by Courtyard/Canal (0 penalty),[Buffered: Soot blocked by Courtyard/Canal (0 penalty) äöüßäöüßäöüßäöüßäöü],缓冲: 庭院/运河阻隔煤烟 (0惩罚),緩衝: 中庭/運河が煤煙を遮断 (0罰)
+LC_HINT_S1_WARD,"Tip: Place Forge+Barracks adjacent (+3 Gear) or Apothecary across Canal, then Commit.","[Tip: Place Forge+Barracks adjacent (+3 Gear) or Apothecary across Canal, then Commit. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäö]",提示: 铁匠铺邻兵营(+3械)或药房隔河建，完成后确认出征。,助言: 鍛冶場+兵舎隣接(+3具)や運河越し薬局を建て確定。
+LC_HINT_S1_MARCH,"Tip: March Squad 1 to N1 (Marsh Timber) or N2 (Crag Oil+Timber), then End Season.","[Tip: March Squad 1 to N1 (Marsh Timber) or N2 (Crag Oil+Timber), then End Season. äöüßäöüßäöüßäöüßäöüßäöüßäöüß]",提示: 派1队去N1(沼泽木材)或N2(断桥油木)，然后结束本季。,助言: 1隊をN1(木材)かN2(油木)へ派遣し季節終了。
+LC_HINT_S2_WARD,Tip: S2 Marsh Fog adds +1 Oil/hop. Use Supply Exchange (10Cr) or Courtyard if needed.,[Tip: S2 Marsh Fog adds +1 Oil/hop. Use Supply Exchange (10Cr) or Courtyard if needed. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäö],提示: 第2季浓雾每步+1油。可按需用补给交换(10金)或建庭院。,助言: 第2季濃霧は油+1。必要なら交換(10金)や中庭を活用。
+LC_HINT_S2_MARCH,Tip: Advance to N3 (needs Gear/Squads + Antidote or Grit 6) or N4 Shrine.,[Tip: Advance to N3 (needs Gear/Squads + Antidote or Grit 6) or N4 Shrine. äöüßäöüßäöüßäöüßäöüßäöüßäö],提示: 前进至N3(需器械+药/韧性6)或N4神坛驱雾。,助言: N3(具+薬か耐久6必要)かN4社へ進軍。
+LC_HINT_S3_WARD,"Tip: Final Season! Ensure 8 Tim, 4 total Oil (1 hop + 3 ignite), 2 Gear, Mor >= 3.","[Tip: Final Season! Ensure 8 Tim, 4 total Oil (1 hop + 3 ignite), 2 Gear, Mor >= 3. äöüßäöüßäöüßäöüßäöüßäöüßäöüßä]",提示: 最终季! 确保8木、4油(1行军+3点燃)、2械、士气>=3。,助言: 最終季! 木8・油4(移動1+点灯3)・具2・士気3以上を確保。
+LC_HINT_S3_MARCH,"Tip: March a fresh squad to N5 Signal Beacon, then click LIGHT CHARTER BEACON!","[Tip: March a fresh squad to N5 Signal Beacon, then click LIGHT CHARTER BEACON! äöüßäöüßäöüßäöüßäöüßäöüßäöü]",提示: 派未力竭小队进驻N5烽火台，点击点亮烽火台获胜!,助言: 非疲労隊をN5灯台へ進め、灯台を点灯せよ!
+LC_ERR_WRONG_PHASE,Not available in this phase.,[Not available in this phase. äöüßäöüßäö],当前阶段不可执行。,このフェーズでは不可。
+LC_ERR_INVALID_BUILDING,Select a valid ward building.,[Select a valid ward building. äöüßäöüßäö],请选择有效建筑。,有効な建物を選択。
+LC_ERR_OUT_OF_BOUNDS,Tile out of ward bounds.,[Tile out of ward bounds. äöüßäöüß],超出城区范围。,範囲外です。
+LC_ERR_TILE_OCCUPIED,Tile already occupied.,[Tile already occupied. äöüßäöüß],该地块已被占用。,すでに建設済み。
+LC_ERR_NOT_ENOUGH_CROWNS,Not enough Crowns.,[Not enough Crowns. äöüßäö],金币不足。,金貨不足。
+LC_ERR_NOT_ENOUGH_TIMBER,Not enough Timber.,[Not enough Timber. äöüßäö],木材不足。,木材不足。
+LC_ERR_NOT_ENOUGH_OIL,Not enough Lantern Oil.,[Not enough Lantern Oil. äöüßäöüß],灯油不足。,灯油不足。
+LC_ERR_NOT_ENOUGH_PROVISIONS,Not enough Provisions.,[Not enough Provisions. äöüßäöüß],口粮不足。,食糧不足。
+LC_ERR_NOT_ENOUGH_GEAR,Need 2 Gear to reinforce.,[Need 2 Gear to reinforce. äöüßäöüßä],加固需要2器械。,補強に具2必要。
+LC_ERR_EXCHANGE_USED,Supply Exchange already used this season.,[Supply Exchange already used this season. äöüßäöüßäöüßäö],本季补给交换已用完。,今季の交換は使用済。
+LC_ERR_SQUAD_ALREADY_DISPATCHED,Squad already marched this season.,[Squad already marched this season. äöüßäöüßäöüß],该小队本季已行军。,この隊は今季移動済。
+LC_ERR_SQUAD_EXHAUSTED,Squad exhausted (Fatigue == Max Grit).,[Squad exhausted (Fatigue == Max Grit). äöüßäöüßäöüßä],小队已力竭 (疲劳达到上限)。,隊が疲労限界です。
+LC_ERR_NODE_NOT_ADJACENT,Node not directly connected.,[Node not directly connected. äöüßäöüßäö],节点未直接相连。,隣接ノードではありません。
+LC_ERR_NODE_REQUIREMENT,Requires >= 2 Gear or 2 Squads.,[Requires >= 2 Gear or 2 Squads. äöüßäöüßäöü],需要至少2器械或2支小队。,具2以上または2隊必要。
+LC_ERR_DEEP_MIASMA_UNPREPARED,Deep Miasma requires 1 Antidote or Barracks Grit (6).,[Deep Miasma requires 1 Antidote or Barracks Grit (6). äöüßäöüßäöüßäöüßäöü],深层瘴气需1解毒药或兵营6韧性。,深瘴気は薬1か兵舎耐久6が必要。
+LC_ERR_NO_SQUAD_AT_BEACON,March a squad onto N5 Beacon first.,[March a squad onto N5 Beacon first. äöüßäöüßäöüß],请先派小队抵达N5烽火台。,先にN5灯台へ進軍せよ。
+LC_ERR_MORALE_TOO_LOW,Ward Morale must be >= 3.,[Ward Morale must be >= 3. äöüßäöüßä],城区士气必须>=3。,城区士気3以上必要。
+LC_ERR_BEACON_SHORTFALL,Missing Beacon ignition supplies.,[Missing Beacon ignition supplies. äöüßäöüßäöüß],烽火台点燃物资不足。,灯台点火物資が不足。
+LC_ERR_NOTHING_TO_UNDO,Nothing to undo.,[Nothing to undo. äöüßäö],无可撤销操作。,戻す操作がありません。
+LC_PAUSE_TITLE,CHARTER PAUSED,[CHARTER PAUSED äöüßä],宪章暂停,一時停止
+LC_UI_SCALE_FMT,UI Scale: %d%%,[UI Scale:  äöüß]%d%%,界面缩放: %d%%,UI倍率: %d%%
+LC_LOCALE_LABEL,Language:,[Language: äöü],语言:,言語:
+LC_VOLUME_FMT,Audio Volume: %d%%,[Audio Volume:  äöüßä]%d%%,音量: %d%%,音量: %d%%
+LC_BTN_RESUME,Resume Charter,[Resume Charter äöüßä],继续游戏,再開
+LC_BTN_SAVE_EXIT,Atomic Save & Quit,[Atomic Save & Quit äöüßäö],原子保存并退出,安全保存して終了
+LC_BTN_RESTART,Try Alternate Strategy,[Try Alternate Strategy äöüßäöüß],尝试其他流派,別戦略で再挑戦
+LC_BTN_RETRY_S3,Retry Season 3,[Retry Season 3 äöüßä],重试第3季,第3季をやり直す
+LC_BTN_COPY_TELEMETRY,Copy Playtest JSON,[Copy Playtest JSON äöüßäö],复制测试日志JSON,テストJSONをコピー
+LC_BTN_DOWNLOAD_TELEMETRY,Download Log JSON,[Download Log JSON äöüßäö],下载测试日志JSON,ログJSONをダウンロード
+LC_SAVE_CONFIRMED,Charter saved atomically!,[Charter saved atomically! äöüßäöüßä],已安全原子保存!,安全に保存完了!
+LC_TELEMETRY_COPIED,Playtest telemetry copied!,[Playtest telemetry copied! äöüßäöüßä],测试遥测已复制!,ログをコピーしました!
+LC_WIN_TITLE,ROYAL CHARTER SEALED,[ROYAL CHARTER SEALED äöüßäöü],皇家宪章已封印,王室憲章・封印完了
+LC_LOSS_TITLE,IRONMARSH CHARTER FAILED,[IRONMARSH CHARTER FAILED äöüßäöüß],铁沼宪章失败,鉄沼憲章・失敗
+LC_WIN_BODY_FMT,Beacon lit! Archetype: %s | Surplus Score: %d,[Beacon lit! Archetype:  äöüßäöüß]%s[ | Surplus Score:  äöüßäö]%d,烽火已燃! 流派: %s | 结余分: %d,灯台点灯! 戦略: %s | 余剰点: %d
+LC_LOSS_MORALE_ZERO,Ward Morale collapsed to 0 from unbuffered Forge soot.,[Ward Morale collapsed to 0 from unbuffered Forge soot. äöüßäöüßäöüßäöüßäöü],无缓冲煤烟导致城区士气归零。,無緩衝の煤煙で士気が0に崩壊。
+LC_LOSS_BEACON_UNLIT,Season 3 ended before the N5 Signal Beacon was lit.,[Season 3 ended before the N5 Signal Beacon was lit. äöüßäöüßäöüßäöüßäö],第3季结束时N5烽火台仍未点亮。,第3季終了までにN5灯台が未点灯。
+LC_ARCH_CRAG_FORGE,Crag-Forge Industrialist,[Crag-Forge Industrialist äöüßäöüß],岩崖铁匠流,岩崖鍛冶派
+LC_ARCH_MARSH_APOTHECARY,Marsh-Apothecary Warden,[Marsh-Apothecary Warden äöüßäöüß],沼泽药师流,沼沢薬師派
+LC_ARCH_BARRACKS_GRIT,Barracks-Grit Vanguard,[Barracks-Grit Vanguard äöüßäöüß],兵营坚韧流,兵舎強行派
+LC_ARCH_HYBRID_WARDEN,Ironmarsh Charter Tactician,[Ironmarsh Charter Tactician äöüßäöüßä],铁沼复合策略流,鉄沼複合戦略派
+LC_SHORTFALL_FMT,Shortfall -> %s: %d / %d,[Shortfall ->  äöüßä]%s[:  äö]%d[ /  äö]%d,缺口 -> %s: %d / %d,不足 -> %s: %d / %d
