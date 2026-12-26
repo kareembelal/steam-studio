@@ -19,10 +19,8 @@ Download the playtest packages from our **GitHub Pre-Release `phase-3-playtest-v
   # Open http://localhost:8080 in your browser
   ```
 
-### Option B — Windows Desktop (`*-win64.zip` — Native 120 FPS)
-1. Download `brineworks-win64.zip`, `redline_docket-win64.zip`, and `lantern_charter-win64.zip` from Pre-Release `phase-3-playtest-v0.1`.
-2. Right-click each `.zip` → **Extract All** into its own folder.
-3. Double-click the `.exe` inside (if Windows SmartScreen shows an unsigned indie prompt, click **More info → Run anyway**).
+### Option B — Windows Desktop *(Deferred to Phase 4 per `ADR-009`)*
+Native Windows `.exe` builds are deferred until humans select the Phase 4 winner from the HTML5/Web bake-off above (to build locally later: `bash scripts/export_prototypes.sh <proto>`).
 
 > **First Prompt on Every Build:** Enter your assigned **Tester ID** (e.g., `T-01`) on the title screen so the local telemetry log tags your run cleanly.
 

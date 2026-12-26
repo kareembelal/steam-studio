@@ -17,7 +17,7 @@
       "priority": "P0",
       "stream": "SHARED",
       "canonical_dir": ".github/workflows/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "SH-02": {
       "issue_number": 3,
@@ -26,7 +26,7 @@
       "priority": "P0",
       "stream": "SHARED",
       "canonical_dir": "prototypes/shared/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "SH-03": {
       "issue_number": 4,
@@ -35,7 +35,7 @@
       "priority": "P0",
       "stream": "SHARED",
       "canonical_dir": "prototypes/shared/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "SH-04": {
       "issue_number": 5,
@@ -44,7 +44,7 @@
       "priority": "P0",
       "stream": "SHARED",
       "canonical_dir": "prototypes/shared/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "SH-05": {
       "issue_number": 6,
@@ -53,7 +53,7 @@
       "priority": "P0",
       "stream": "SHARED",
       "canonical_dir": "prototypes/shared/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "SH-06": {
       "issue_number": 7,
@@ -62,7 +62,7 @@
       "priority": "P0",
       "stream": "SHARED",
       "canonical_dir": "prototypes/shared/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "SH-07": {
       "issue_number": 8,
@@ -71,7 +71,7 @@
       "priority": "P1",
       "stream": "SHARED",
       "canonical_dir": "prototypes/shared/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P1-01": {
       "issue_number": 9,
@@ -80,7 +80,7 @@
       "priority": "P0",
       "stream": "P1_BRINEWORKS",
       "canonical_dir": "prototypes/brineworks/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P1-02": {
       "issue_number": 10,
@@ -89,7 +89,7 @@
       "priority": "P0",
       "stream": "P1_BRINEWORKS",
       "canonical_dir": "prototypes/brineworks/src/sim/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P1-03": {
       "issue_number": 11,
@@ -98,7 +98,7 @@
       "priority": "P0",
       "stream": "P1_BRINEWORKS",
       "canonical_dir": "prototypes/brineworks/src/sim/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P1-04": {
       "issue_number": 12,
@@ -107,7 +107,7 @@
       "priority": "P0",
       "stream": "P1_BRINEWORKS",
       "canonical_dir": "prototypes/brineworks/src/view/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P1-05": {
       "issue_number": 13,
@@ -116,7 +116,7 @@
       "priority": "P1",
       "stream": "P1_BRINEWORKS",
       "canonical_dir": "prototypes/brineworks/src/ui/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P1-06": {
       "issue_number": 14,
@@ -125,7 +125,7 @@
       "priority": "P1",
       "stream": "P1_BRINEWORKS",
       "canonical_dir": "prototypes/brineworks/assets/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P1-07": {
       "issue_number": 15,
@@ -134,7 +134,7 @@
       "priority": "P0",
       "stream": "P1_BRINEWORKS",
       "canonical_dir": "prototypes/brineworks/tests/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P1-08": {
       "issue_number": 16,
@@ -143,7 +143,7 @@
       "priority": "P2",
       "stream": "P1_BRINEWORKS",
       "canonical_dir": "prototypes/brineworks/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P2-01": {
       "issue_number": 17,
@@ -152,7 +152,7 @@
       "priority": "P0",
       "stream": "P2_REDLINE_DOCKET",
       "canonical_dir": "prototypes/redline_docket/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P2-02": {
       "issue_number": 18,
@@ -161,7 +161,7 @@
       "priority": "P0",
       "stream": "P2_REDLINE_DOCKET",
       "canonical_dir": "prototypes/redline_docket/src/sim/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P2-03": {
       "issue_number": 19,
@@ -170,7 +170,7 @@
       "priority": "P0",
       "stream": "P2_REDLINE_DOCKET",
       "canonical_dir": "prototypes/redline_docket/src/view/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P2-04": {
       "issue_number": 20,
@@ -179,7 +179,7 @@
       "priority": "P1",
       "stream": "P2_REDLINE_DOCKET",
       "canonical_dir": "prototypes/redline_docket/src/ui/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P2-05": {
       "issue_number": 21,
@@ -188,7 +188,7 @@
       "priority": "P1",
       "stream": "P2_REDLINE_DOCKET",
       "canonical_dir": "prototypes/redline_docket/assets/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P2-06": {
       "issue_number": 22,
@@ -197,7 +197,7 @@
       "priority": "P0",
       "stream": "P2_REDLINE_DOCKET",
       "canonical_dir": "prototypes/redline_docket/tests/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P2-07": {
       "issue_number": 23,
@@ -206,7 +206,7 @@
       "priority": "P2",
       "stream": "P2_REDLINE_DOCKET",
       "canonical_dir": "prototypes/redline_docket/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P3-01": {
       "issue_number": 24,
@@ -215,7 +215,7 @@
       "priority": "P0",
       "stream": "P3_LANTERN_CHARTER",
       "canonical_dir": "prototypes/lantern_charter/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P3-02": {
       "issue_number": 25,
@@ -224,7 +224,7 @@
       "priority": "P0",
       "stream": "P3_LANTERN_CHARTER",
       "canonical_dir": "prototypes/lantern_charter/src/sim/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P3-03": {
       "issue_number": 26,
@@ -233,7 +233,7 @@
       "priority": "P0",
       "stream": "P3_LANTERN_CHARTER",
       "canonical_dir": "prototypes/lantern_charter/src/view/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P3-04": {
       "issue_number": 27,
@@ -242,7 +242,7 @@
       "priority": "P1",
       "stream": "P3_LANTERN_CHARTER",
       "canonical_dir": "prototypes/lantern_charter/src/ui/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P3-05": {
       "issue_number": 28,
@@ -251,7 +251,7 @@
       "priority": "P1",
       "stream": "P3_LANTERN_CHARTER",
       "canonical_dir": "prototypes/lantern_charter/assets/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P3-06": {
       "issue_number": 29,
@@ -260,7 +260,7 @@
       "priority": "P0",
       "stream": "P3_LANTERN_CHARTER",
       "canonical_dir": "prototypes/lantern_charter/tests/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "P3-07": {
       "issue_number": 30,
@@ -269,7 +269,7 @@
       "priority": "P2",
       "stream": "P3_LANTERN_CHARTER",
       "canonical_dir": "prototypes/lantern_charter/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "PT-01": {
       "issue_number": 31,
@@ -278,7 +278,7 @@
       "priority": "P0",
       "stream": "PLAYTEST_GATE",
       "canonical_dir": "prototypes/shared/",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "PT-02": {
       "issue_number": 32,
@@ -287,7 +287,7 @@
       "priority": "P0",
       "stream": "PLAYTEST_GATE",
       "canonical_dir": "MY_TASKS.md",
-      "state": "OPEN"
+      "state": "CLOSED"
     },
     "PT-03": {
       "issue_number": 33,
