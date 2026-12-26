@@ -1,0 +1,320 @@
+{
+  "generated_date": "2026-12-26",
+  "branch": "phase-3-micro-prototypes",
+  "repository": "kareembelal/steam-studio",
+  "canonical_paths": {
+    "P1": "prototypes/brineworks",
+    "P2": "prototypes/redline_docket",
+    "P3": "prototypes/lantern_charter",
+    "SHARED": "prototypes/shared"
+  },
+  "total_issues": 34,
+  "issues": {
+    "SH-01": {
+      "issue_number": 2,
+      "url": "https://github.com/kareembelal/steam-studio/issues/2",
+      "title": "[SH-01][P0] Provision pinned Godot 4.4-stable headless toolchain, gdtoolkit==4.3.1, .gitignore & GitHub Actions CI",
+      "priority": "P0",
+      "stream": "SHARED",
+      "canonical_dir": ".github/workflows/",
+      "state": "CLOSED"
+    },
+    "SH-02": {
+      "issue_number": 3,
+      "url": "https://github.com/kareembelal/steam-studio/issues/3",
+      "title": "[SH-02][P0] Implement shared BaseSim RefCounted deterministic contract & canonical SHA-256 hashing",
+      "priority": "P0",
+      "stream": "SHARED",
+      "canonical_dir": "prototypes/shared/",
+      "state": "CLOSED"
+    },
+    "SH-03": {
+      "issue_number": 4,
+      "url": "https://github.com/kareembelal/steam-studio/issues/4",
+      "title": "[SH-03][P0] Implement atomic SaveManager (Save & Exit Anywhere) and AppSettings (UI Scale 85\u2013140%, Skip Hints)",
+      "priority": "P0",
+      "stream": "SHARED",
+      "canonical_dir": "prototypes/shared/",
+      "state": "CLOSED"
+    },
+    "SH-04": {
+      "issue_number": 5,
+      "url": "https://github.com/kareembelal/steam-studio/issues/5",
+      "title": "[SH-04][P0] Implement privacy-safe local TelemetryLogger (playtest_<proto>_<tester_id>.json)",
+      "priority": "P0",
+      "stream": "SHARED",
+      "canonical_dir": "prototypes/shared/",
+      "state": "CLOSED"
+    },
+    "SH-05": {
+      "issue_number": 6,
+      "url": "https://github.com/kareembelal/steam-studio/issues/6",
+      "title": "[SH-05][P0] Bundle OFL MSDF Latin+CJK font fallback chain & build check_i18n.py (+35% de_PSEUDO & glyph verifier)",
+      "priority": "P0",
+      "stream": "SHARED",
+      "canonical_dir": "prototypes/shared/",
+      "state": "CLOSED"
+    },
+    "SH-06": {
+      "issue_number": 7,
+      "url": "https://github.com/kareembelal/steam-studio/issues/7",
+      "title": "[SH-06][P0] Build postprocess_sprite.py (LUT quantization, alpha cleanup, 26.565\u00b0 dimetric drift, tile-seam & manifest audit)",
+      "priority": "P0",
+      "stream": "SHARED",
+      "canonical_dir": "prototypes/shared/",
+      "state": "CLOSED"
+    },
+    "SH-07": {
+      "issue_number": 8,
+      "url": "https://github.com/kareembelal/steam-studio/issues/8",
+      "title": "[SH-07][P1] Build check_copy.py Anti-Claude-Speak copy & tooltip conciseness linter with domain allowlist",
+      "priority": "P1",
+      "stream": "SHARED",
+      "canonical_dir": "prototypes/shared/",
+      "state": "CLOSED"
+    },
+    "P1-01": {
+      "issue_number": 9,
+      "url": "https://github.com/kareembelal/steam-studio/issues/9",
+      "title": "[P1-01][P0] Scaffold prototypes/brineworks Godot 4.4 project, Island 00 JSON data, LUT & i18n tables",
+      "priority": "P0",
+      "stream": "P1_BRINEWORKS",
+      "canonical_dir": "prototypes/brineworks/",
+      "state": "CLOSED"
+    },
+    "P1-02": {
+      "issue_number": 10,
+      "url": "https://github.com/kareembelal/steam-studio/issues/10",
+      "title": "[P1-02][P0] Implement pure Vector2i BrineSim core (coupled byproducts, 180t/120t integer tick periods, amphibious dredger, C-01 fix)",
+      "priority": "P0",
+      "stream": "P1_BRINEWORKS",
+      "canonical_dir": "prototypes/brineworks/src/sim/",
+      "state": "CLOSED"
+    },
+    "P1-03": {
+      "issue_number": 11,
+      "url": "https://github.com/kareembelal/steam-studio/issues/11",
+      "title": "[P1-03][P0] Implement Minute-1 Blueprints (B), 1-Click District Drag-Relocate (M, 1-tile snap), Infinite Undo & Atomic Save",
+      "priority": "P0",
+      "stream": "P1_BRINEWORKS",
+      "canonical_dir": "prototypes/brineworks/src/sim/",
+      "state": "CLOSED"
+    },
+    "P1-04": {
+      "issue_number": 12,
+      "url": "https://github.com/kareembelal/steam-studio/issues/12",
+      "title": "[P1-04][P0] Build Brineworks 2D Isometric TileMapLayer View, Tide Forecast, Heatmap [H] & Relocate Ghost Preview",
+      "priority": "P0",
+      "stream": "P1_BRINEWORKS",
+      "canonical_dir": "prototypes/brineworks/src/view/",
+      "state": "CLOSED"
+    },
+    "P1-05": {
+      "issue_number": 13,
+      "url": "https://github.com/kareembelal/steam-studio/issues/13",
+      "title": "[P1-05][P1] Build Brineworks Anchored HUD, Click-to-Trace Recipe Graph, Charter Modal & Telemetry Hooks",
+      "priority": "P1",
+      "stream": "P1_BRINEWORKS",
+      "canonical_dir": "prototypes/brineworks/src/ui/",
+      "state": "CLOSED"
+    },
+    "P1-06": {
+      "issue_number": 14,
+      "url": "https://github.com/kareembelal/steam-studio/issues/14",
+      "title": "[P1-06][P1] Produce & audit 18 Brineworks Mediterranean Saltworks visual assets, 6 CC0 SFX & ASSET_MANIFEST.csv",
+      "priority": "P1",
+      "stream": "P1_BRINEWORKS",
+      "canonical_dir": "prototypes/brineworks/assets/",
+      "state": "CLOSED"
+    },
+    "P1-07": {
+      "issue_number": 15,
+      "url": "https://github.com/kareembelal/steam-studio/issues/15",
+      "title": "[P1-07][P0] Implement Brineworks headless QA suite (forced Blueprint/Relocate C-01 proof, mass-conservation soak & 36x36 perf bench)",
+      "priority": "P0",
+      "stream": "P1_BRINEWORKS",
+      "canonical_dir": "prototypes/brineworks/tests/",
+      "state": "CLOSED"
+    },
+    "P1-08": {
+      "issue_number": 16,
+      "url": "https://github.com/kareembelal/steam-studio/issues/16",
+      "title": "[P1-08][P2] Brineworks de_PSEUDO (+35%) layout overflow pass, Owner human copy edit & Steam Deck 1280x800 ergonomics check",
+      "priority": "P2",
+      "stream": "P1_BRINEWORKS",
+      "canonical_dir": "prototypes/brineworks/",
+      "state": "CLOSED"
+    },
+    "P2-01": {
+      "issue_number": 17,
+      "url": "https://github.com/kareembelal/steam-studio/issues/17",
+      "title": "[P2-01][P0] Scaffold prototypes/redline_docket Godot 4.4 project, watertight Case 00 JSON (incl. C-02), LUT & i18n tables",
+      "priority": "P0",
+      "stream": "P2_REDLINE_DOCKET",
+      "canonical_dir": "prototypes/redline_docket/",
+      "state": "CLOSED"
+    },
+    "P2-02": {
+      "issue_number": 18,
+      "url": "https://github.com/kareembelal/steam-studio/issues/18",
+      "title": "[P2-02][P0] Implement DocketCase, exhaustive 192-state CSP DocketSolver & deterministic DocketSim (Red-Thread, Verdict, Undo, Save)",
+      "priority": "P0",
+      "stream": "P2_REDLINE_DOCKET",
+      "canonical_dir": "prototypes/redline_docket/src/sim/",
+      "state": "CLOSED"
+    },
+    "P2-03": {
+      "issue_number": 19,
+      "url": "https://github.com/kareembelal/steam-studio/issues/19",
+      "title": "[P2-03][P0] Build locked Split-Pane 1978 Blueprint Cutaway, Timeline Scrubber & Red-Thread B\u00e9zier Overlay",
+      "priority": "P0",
+      "stream": "P2_REDLINE_DOCKET",
+      "canonical_dir": "prototypes/redline_docket/src/view/",
+      "state": "CLOSED"
+    },
+    "P2-04": {
+      "issue_number": 20,
+      "url": "https://github.com/kareembelal/steam-studio/issues/20",
+      "title": "[P2-04][P1] Build Right Instrument Pane (Logs, Telexes, 1-Click Verdict Card), 10s Crime Reconstruction & Telemetry Hooks",
+      "priority": "P1",
+      "stream": "P2_REDLINE_DOCKET",
+      "canonical_dir": "prototypes/redline_docket/src/ui/",
+      "state": "CLOSED"
+    },
+    "P2-05": {
+      "issue_number": 21,
+      "url": "https://github.com/kareembelal/steam-studio/issues/21",
+      "title": "[P2-05][P1] Produce & audit 14 Redline Docket 1978 Swiss-print visual assets, 6 mechanical CC0 SFX & ASSET_MANIFEST.csv",
+      "priority": "P1",
+      "stream": "P2_REDLINE_DOCKET",
+      "canonical_dir": "prototypes/redline_docket/assets/",
+      "state": "CLOSED"
+    },
+    "P2-06": {
+      "issue_number": 22,
+      "url": "https://github.com/kareembelal/steam-studio/issues/22",
+      "title": "[P2-06][P0] Implement Redline Docket formal CSP solvability verifier, 191-wrong-verdict contradiction test & 2,000-cmd fuzz soak",
+      "priority": "P0",
+      "stream": "P2_REDLINE_DOCKET",
+      "canonical_dir": "prototypes/redline_docket/tests/",
+      "state": "CLOSED"
+    },
+    "P2-07": {
+      "issue_number": 23,
+      "url": "https://github.com/kareembelal/steam-studio/issues/23",
+      "title": "[P2-07][P2] Redline Docket de_PSEUDO (+35%) / CJK monospace layout check & Steam Deck touchscreen/D-pad tap parity",
+      "priority": "P2",
+      "stream": "P2_REDLINE_DOCKET",
+      "canonical_dir": "prototypes/redline_docket/",
+      "state": "CLOSED"
+    },
+    "P3-01": {
+      "issue_number": 24,
+      "url": "https://github.com/kareembelal/steam-studio/issues/24",
+      "title": "[P3-01][P0] Scaffold prototypes/lantern_charter Godot 4.4 project, Ironmarsh Seasons 1\u20133 JSON, LUT & i18n tables",
+      "priority": "P0",
+      "stream": "P3_LANTERN_CHARTER",
+      "canonical_dir": "prototypes/lantern_charter/",
+      "state": "CLOSED"
+    },
+    "P3-02": {
+      "issue_number": 25,
+      "url": "https://github.com/kareembelal/steam-studio/issues/25",
+      "title": "[P3-02][P0] Implement pure Vector2i CharterSim & shared CharterAdjacency engine (3 winning archetypes, Supply Exchange, Undo, Save)",
+      "priority": "P0",
+      "stream": "P3_LANTERN_CHARTER",
+      "canonical_dir": "prototypes/lantern_charter/src/sim/",
+      "state": "CLOSED"
+    },
+    "P3-03": {
+      "issue_number": 26,
+      "url": "https://github.com/kareembelal/steam-studio/issues/26",
+      "title": "[P3-03][P0] Build Ward Isometric View, Adjacency Combo-Pop VFX & Frontier Hex View with Dynamic Radial Lantern Fog-Carving",
+      "priority": "P0",
+      "stream": "P3_LANTERN_CHARTER",
+      "canonical_dir": "prototypes/lantern_charter/src/view/",
+      "state": "CLOSED"
+    },
+    "P3-04": {
+      "issue_number": 27,
+      "url": "https://github.com/kareembelal/steam-studio/issues/27",
+      "title": "[P3-04][P1] Build Lantern Charter Anchored HUD, Deterministic Hover Delta Card, Chronicle Modal & Telemetry Hooks",
+      "priority": "P1",
+      "stream": "P3_LANTERN_CHARTER",
+      "canonical_dir": "prototypes/lantern_charter/src/ui/",
+      "state": "CLOSED"
+    },
+    "P3-05": {
+      "issue_number": 28,
+      "url": "https://github.com/kareembelal/steam-studio/issues/28",
+      "title": "[P3-05][P1] Produce & audit 16 Lantern Charter Tabletop Diorama visual assets, 6 CC0 SFX & ASSET_MANIFEST.csv",
+      "priority": "P1",
+      "stream": "P3_LANTERN_CHARTER",
+      "canonical_dir": "prototypes/lantern_charter/assets/",
+      "state": "CLOSED"
+    },
+    "P3-06": {
+      "issue_number": 29,
+      "url": "https://github.com/kareembelal/steam-studio/issues/29",
+      "title": "[P3-06][P0] Implement Lantern Charter headless QA & Multi-Archetype Diversity Soak (3x 100% wins vs <10% random bot)",
+      "priority": "P0",
+      "stream": "P3_LANTERN_CHARTER",
+      "canonical_dir": "prototypes/lantern_charter/tests/",
+      "state": "CLOSED"
+    },
+    "P3-07": {
+      "issue_number": 30,
+      "url": "https://github.com/kareembelal/steam-studio/issues/30",
+      "title": "[P3-07][P2] Lantern Charter de_PSEUDO (+35%) / CJK layout check & Steam Deck 1280x800 D-pad grid/hex ergonomics",
+      "priority": "P2",
+      "stream": "P3_LANTERN_CHARTER",
+      "canonical_dir": "prototypes/lantern_charter/",
+      "state": "CLOSED"
+    },
+    "PT-01": {
+      "issue_number": 31,
+      "url": "https://github.com/kareembelal/steam-studio/issues/31",
+      "title": "[PT-01][P0] Package native Windows & Linux/Steam Deck builds (<=150MB each) with unified Tester ID launcher & log export",
+      "priority": "P0",
+      "stream": "PLAYTEST_GATE",
+      "canonical_dir": "prototypes/shared/",
+      "state": "CLOSED"
+    },
+    "PT-02": {
+      "issue_number": 32,
+      "url": "https://github.com/kareembelal/steam-studio/issues/32",
+      "title": "[PT-02][P0] Owner internal smoke test, final visual/copy AI-slop sign-off & Latin-square tester schedule lock",
+      "priority": "P0",
+      "stream": "PLAYTEST_GATE",
+      "canonical_dir": "MY_TASKS.md",
+      "state": "CLOSED"
+    },
+    "PT-03": {
+      "issue_number": 33,
+      "url": "https://github.com/kareembelal/steam-studio/issues/33",
+      "title": "[PT-03][P0] Execute Wave 1 Blind Human Playtest Bake-Off (n = 5\u201310 testers, 3-Min Silence Rule, Live + Async Video)",
+      "priority": "P0",
+      "stream": "PLAYTEST_GATE",
+      "canonical_dir": ".github/ISSUE_TEMPLATE/",
+      "state": "OPEN"
+    },
+    "PT-04": {
+      "issue_number": 34,
+      "url": "https://github.com/kareembelal/steam-studio/issues/34",
+      "title": "[PT-04][P0] Build & run aggregate_playtests.py scoring Wave 1 telemetry & surveys against Phase 3 Go/Kill & Escape Hatch gates",
+      "priority": "P0",
+      "stream": "PLAYTEST_GATE",
+      "canonical_dir": "prototypes/shared/",
+      "state": "OPEN"
+    },
+    "PT-05": {
+      "issue_number": 35,
+      "url": "https://github.com/kareembelal/steam-studio/issues/35",
+      "title": "[PT-05][P0] Phase 3 Exit Gate, ADR-008 Winner Promotion into game/, Steamworks Approval Check & Phase 4 Budget Unlock",
+      "priority": "P0",
+      "stream": "PLAYTEST_GATE",
+      "canonical_dir": "game/",
+      "state": "OPEN"
+    }
+  }
+}

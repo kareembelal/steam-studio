@@ -115,3 +115,38 @@
   - *Relic Engine* (`C10`, **63/100**): Red-Ocean Deckbuilder saturation (`1,047` releases, `5.3%` unbiased census) under *Balatro* / *Slay the Spire 2*.
   - *Ashen Phalanx* (`C09`, **55/100**): Worst census odds (`1,158` releases, `3.0%` unbiased census, `11.1%` TBT+Iso) + exposes character-writing gap.
 - **Consequences:** All three finalists are mathematically verified, trimmed to realistic Oct 12, 2027 MVPs with `<3.5k–6.5k` word caps, and strictly bounded to 6 weeks of Phase 3 prototyping before real humans pick one winner.
+
+---
+
+## ADR-008: Phase 3 Execution Approval, `$300 Target Max` Tier, Canonical Paths & Binary Export Distribution
+- **Date:** 2026-12-26
+- **Status:** Accepted (Human Owner approved PR #1 -> merged to `main` at `37c8a75`; Phase 3 active on branch `phase-3-micro-prototypes`)
+- **Context:** Following `@critic`'s **93.5 / 100 GATE PASSED** verdict (`docs/04_iteration_scoring_log.md`) and Layer 3 Backlog Sanity PASS (`34` atomic tasks), the Human Owner approved Phase 3 execution, selected our recommended **`$300 Target Max`** cash tier, requested cleaner unprefixed prototype paths, and prioritized frictionless playtest delivery (HTML5/Web for itch.io + native Windows x86_64) without bloating Git history with large binary archives.
+- **Decision:**
+  1. **Active Budget Tier — `$300 Target Max` (with Post-Playtest Expansion Option):** Lock the `$300 Target Max` pre-launch allocation (`$100` Steam Direct fee now; `$110` 100% human-drawn graphic Main Capsule + `$35` DMCA-safe audio + `$55` native `ZH-CN`/`JA`/`DE` Store+HUD QA gated behind Phase 3 winner selection), while explicitly preserving an **Owner option to expand the Capsule/Trailer budget AFTER human playtesters pick the single winning prototype** in Phase 3.
+  2. **Canonical Prototype Directory Paths:** Standardize on **`prototypes/brineworks/`**, **`prototypes/redline_docket/`**, **`prototypes/lantern_charter/`**, and **`prototypes/shared/`** (superseding Phase 2 planning shorthand `p1_brineworks`/`p2_redline_docket`/`p3_lantern_charter`). Local playtest telemetry logs follow `playtest_<proto>_<tester_id>.json` with `<proto>` in `{brineworks, redline_docket, lantern_charter}`.
+  3. **Self-Contained Export Sync (`scripts/sync_shared.py`):** Because Godot 4 `.pck` exports only bundle files inside each project's `res://` root, shared core `.gd` and font files under `prototypes/shared/` are synchronized into `prototypes/<proto>/src/shared/` via `scripts/sync_shared.py` (enforced in `.github/workflows/ci.yml` via `--check`). HTML5/Web exports disable Emscripten threads (`threads/emscripten=false`) so itch.io hosting works out of the box without SharedArrayBuffer/COOP/COEP headers.
+  4. **GitHub Pre-Release Binary Distribution (`exports/` Gitignored):** Packaged playtest builds (`exports/{brineworks,redline_docket,lantern_charter}-{web,win64}.zip`) are excluded from Git via `.gitignore` and attached to a **GitHub Pre-Release (`phase-3-playtest-v0.1`)** via `gh release create`, keeping repository size lean and well below GitHub limits.
+  5. **GitHub Issues as Shared Swarm State:** Track all 34 Phase 3 backlog items live as GitHub Issues mapped in `docs/phase3_github_issues.json`. Engineering/QA/Packaging/Guide tasks (`31` issues) close with CLI verification evidence; human playtest execution & winner gate tasks (`PT-03`, `PT-04`, `PT-05`) stay **OPEN** with label `awaiting-human-playtest`.
+- **Consequences:** Clean repo paths, zero-friction browser & Windows testing for 5–10 humans, zero git-bloat binary commits, and crystal-clear GitHub Issue traceability across the entire Phase 3 swarm.
+
+---
+
+## ADR-009: Phase 3 Throwaway Micro-Prototype Scope Cut, Updated Critic Rubric & Mandatory `HANDOFF.md`
+- **Date:** 2026-12-26
+- **Status:** Accepted (Owner override; supersedes heavier Phase 3 full-suite rules in `ADR-008` and `docs/05_phase3_prototype_backlog.json`)
+- **Context:** Builders hit individual model quota right after drafting nearly complete prototypes on disk. Because Phase 3 micro-prototypes are **throwaway tests to validate whether the core loop is fun** with 5–10 human playtesters, burning quota on exhaustive soak/CSP/perf harnesses, Windows desktop exports, or audio/visual polish slows down human validation.
+- **Decision:**
+  1. **Scope Cut (Keep vs. Defer):**
+     - **KEEP:** Playable 5-minute core loop, single-threaded **Web (HTML5)** itch.io-ready export (`exports/<proto>-web.zip`), and basic headless smoke tests (`godot --headless --quit-after 1` + `tests/run_tests.gd`). Preserve existing uncommitted work on disk.
+     - **DEFER (Phase 4 / Post-Winner):** Soak, formal CSP, and perf suites (`run_soak.gd`, `verify_case_solvability.gd`, `run_perf_bench.gd`), Windows x86_64 `.exe` exports, and audio/visual polish passes.
+  2. **Updated Phase 3 Critic Rubric (`>= 88 / 100` Pass Mark Preserved):**
+     - **Playable Core Loop & Clarity (30 pts)** — end-to-end 5-min loop, clear UI/controls, real win/loss state, zero brain-rot.
+     - **Smoke Tests & Zero Bugs/Softlocks (25 pts)** — zero parse/runtime errors on headless boot, `tests/run_tests.gd` passes, no softlocks.
+     - **Core Hook Feel in First 5 Minutes (20 pts)** — signature mechanic lands cleanly in the opening 5 minutes.
+     - **Web (HTML5) Export Readiness (15 pts)** — clean single-threaded HTML5 export (`index.html/js/wasm/pck`) ready for itch.io.
+     - **Spec Alignment & Basic Hygiene (10 pts)** — faithful core loop per `docs/02_top3_prototype_specs.md` & clean code/copy hygiene (deferred suites/Windows/audio/visual polish explicitly exempt from deductions).
+  3. **Quota-Safe Sequential Swarm Rules:** Only **ONE** worker active at a time; no new agents spawned; do not wake `@producer` or `@architect` unless blocked; models pinned (`brineworks-dev`/`redline-dev`/`lantern-dev` keep current; `architect`/`critic` -> `gemini-4-neon-high`; `producer` -> `gemini-4-hydrogen-high`); order `brineworks-dev` -> `redline-dev` -> `lantern-dev` -> `critic` once -> targeted fixes only; board posts `<5` lines; commit + push after each finished task.
+  4. **Mandatory `HANDOFF.md` Rule (Added to `AGENTS.md` §7.3):** Maintain repo-root `HANDOFF.md` (`<60` lines: current state, done, remaining, how to run/test, critic scores, open decisions, next step) and update it in the **same commit** after every finished task.
+- **Consequences:** Rapid, low-quota delivery of 3 fun, playtester-ready HTML5 micro-prototypes with zero wasted polish before humans pick the single Phase 4 winner.
+

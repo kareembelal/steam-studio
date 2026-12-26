@@ -1,0 +1,20 @@
+{
+  "project": "redline_docket",
+  "allowed_terms": [
+    "telex",
+    "reclose",
+    "auto-reclose",
+    "mag-lock",
+    "switchgear",
+    "deadbolted",
+    "weight-plate",
+    "microfilm",
+    "punch-tape",
+    "docket",
+    "splice",
+    "fail-secure",
+    "indictment",
+    "reed"
+  ],
+  "exempt_keys": []
+}

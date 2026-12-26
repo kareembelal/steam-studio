@@ -4,6 +4,16 @@ data/*.db-journal
 data/*.db-wal
 data/*.db-shm
 
+# Godot 4 import caches & local runtime artifacts (keep *.import tracked!)
+.godot/
+prototypes/**/.godot/
+game/.godot/
+*.tmp
+*.bak
+
+# Exported game build packages (distributed via GitHub Releases, never bloated in git)
+exports/
+
 # Python caches & virtual environments
 __pycache__/
 *.py[cod]

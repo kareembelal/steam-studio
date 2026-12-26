@@ -6,10 +6,11 @@
 
 ## Quick Start (Where to Look First)
 
-- **Human Owner (Start Here):** [`MY_TASKS.md`](MY_TASKS.md) — Immediate human-only actions (Steamworks `$100` Direct registration, recruiting 5–10 Live/Async playtesters, studio channels, Phase 2 approval).
+- **Human Owner (Start Here):** [`MY_TASKS.md`](MY_TASKS.md) — Immediate human-only actions (Steamworks `$100` Direct registration, recruiting 5–10 Live/Async playtesters, studio channels, Phase 3 bake-off).
+- **Human Playtester Kit:** [`PLAYTEST_GUIDE.md`](PLAYTEST_GUIDE.md) & [`docs/PLAYTEST_FEEDBACK_FORM.md`](docs/PLAYTEST_FEEDBACK_FORM.md) — Zero-friction HTML5/Web & Windows playtest launch guide, 6-order Latin-square schedule, 3-min silence rule, and blind survey.
 - **Master Roadmap:** [`PLAN.md`](PLAN.md) — Verified 2027 Valve calendar plan (`Mar 26–Apr 4` Coming Soon -> `Jun 14–21` Next Fest -> `Oct 12` Baseline / `Aug 24` Fast-Track 1.0) with quantitative pass/fail exit gates.
 - **Studio Rules & Godot 4.4 Standards:** [`AGENTS.md`](AGENTS.md) — Non-negotiable design rules, deterministic `Vector2i` Model-View architecture, `godot --headless` & `gdtoolkit==4.3.1` CI gates, Demo-to-1.0 Parity Lock, Zero-AI-Art Escape Hatch, and Valve Jan 2026 AI disclosure rules.
-- **Decision Log (ADRs):** [`DECISIONS.md`](DECISIONS.md) — Evidence-backed architectural, market, self-published reality, pricing, budget, and concept selection decisions (`ADR-001`–`ADR-007`).
+- **Decision Log (ADRs):** [`DECISIONS.md`](DECISIONS.md) — Evidence-backed architectural, market, self-published reality, pricing, budget (`$300 Target Max`), and concept selection decisions (`ADR-001`–`ADR-008`).
 
 ---
 
@@ -31,15 +32,18 @@
   - [`analyze_market.py`](scripts/analyze_market.py) — Boxleiter calibration, cohort aggregation, and CSV/JSON exporter.
   - [`db.py`](scripts/db.py) — Local SQLite schema helper (`data/steam_market.db` is gitignored).
 
-### Phase 2: Concept Funnel, Architecture, GTM & Quality Gate ([`docs/`](docs/))
+### Phase 2: Concept Funnel, Architecture, GTM & Quality Gate (Completed — PR #1 Merged)
 - [`docs/01_concept_funnel_10.md`](docs/01_concept_funnel_10.md) — 10 market-grounded original concepts, recalibrated 100-point matrix, and Top 3 finalists (**BRINEWORKS `92`**, **LANTERN CHARTER `87`**, **REDLINE DOCKET `86`**) with trimmed Oct 2027 MVP scopes & word caps.
 - [`docs/02_top3_prototype_specs.md`](docs/02_top3_prototype_specs.md) — Python/CSP-verified 5-minute playable micro-prototype specs, 65-citation Phase 1 pain-point traceability, Godot 4.4 deterministic architectures, Zero-AI-Art Escape Hatch, Demo-to-1.0 Parity Lock, and Dual Live/Async playtest protocol.
 - [`docs/03_gtm_and_budget.md`](docs/03_gtm_and_budget.md) — De-inflated 10k paid-buyer wishlist/Next Fest funnel (`Oct 12` Baseline / `Aug 24` Fast-Track), stage-gated `$100/$200/$300` budget tiers (100% human graphic capsule, staged `6->12` lang rollout), `60–100` AI-screened creators, and Valve Jan 2026 AI disclosure.
 - [`docs/04_iteration_scoring_log.md`](docs/04_iteration_scoring_log.md) — Independent adversarial `@critic` audit log, brutal Pre-Mortems for all Top 3 finalists, and rubric progression (`76.0` -> **`93.5 / 100` GATE PASSED**, all 6 categories `>= 92.5%`).
-- [`docs/05_phase3_prototype_backlog.md`](docs/05_phase3_prototype_backlog.md) & [`docs/05_phase3_prototype_backlog.json`](docs/05_phase3_prototype_backlog.json) — 34 atomic P0/P1/P2 GitHub-Issue-ready tasks (`24 P0`, `7 P1`, `3 P2`, validated acyclic DAG) covering shared Godot 4.4 CI harness, all 3 micro-prototypes, and Wave 1 human playtest bake-off.
+- [`docs/05_phase3_prototype_backlog.md`](docs/05_phase3_prototype_backlog.md) & [`docs/05_phase3_prototype_backlog.json`](docs/05_phase3_prototype_backlog.json) — 34 atomic P0/P1/P2 GitHub-Issue-ready tasks (`24 P0`, `7 P1`, `3 P2`, validated acyclic DAG).
 
-### Phase 3–6 Workspace & Issue Templates
-- [`prototypes/`](prototypes/) — Isolated 5-minute Godot 4 micro-prototypes (`p1_brineworks`, `p2_redline_docket`, `p3_lantern_charter`, plus `shared/` headless QA/telemetry harness).
+### Phase 3–6 Workspace, Playtest Kit & Issue Templates
+- [`prototypes/`](prototypes/) — Isolated 5-minute Godot 4.4 micro-prototypes (`brineworks`, `redline_docket`, `lantern_charter`, plus `shared/` headless QA/telemetry harness & `scripts/sync_shared.py`).
+- [`docs/phase3_github_issues.json`](docs/phase3_github_issues.json) — Live GitHub Issue mapping for all 34 Phase 3 tasks.
+- [`docs/06_phase3_prototype_scoring_log.md`](docs/06_phase3_prototype_scoring_log.md) — Independent `@critic` Phase 3 prototype QA & playability gate log (`>= 88/100` across all 3 builds).
+- [`PLAYTEST_GUIDE.md`](PLAYTEST_GUIDE.md) & [`docs/PLAYTEST_FEEDBACK_FORM.md`](docs/PLAYTEST_FEEDBACK_FORM.md) — Human bake-off guide, Latin-square schedule, and blind survey template (HTML5/Web + Windows binaries hosted on GitHub Pre-Release `phase-3-playtest-v0.1`).
 - [`game/`](game/) — Promoted Phase 3 winner (Phase 4 vertical slice -> Phase 5 Next Fest demo -> Phase 6 complete 1.0 launch).
 - [`.github/ISSUE_TEMPLATE/prototype_task.md`](.github/ISSUE_TEMPLATE/prototype_task.md) — Standardized engineering/art/QA task template for Phase 3+ builds.
 - [`.github/ISSUE_TEMPLATE/playtest_report.md`](.github/ISSUE_TEMPLATE/playtest_report.md) — Standardized human playtest scoring & bug report template.

@@ -1,0 +1,17 @@
+{
+  "allowed_terms": [
+    "bittern",
+    "desalination",
+    "sea-glass",
+    "shoal",
+    "amphibious",
+    "dredger",
+    "evaporator",
+    "floodgate",
+    "tidegate",
+    "brineworks",
+    "kiln",
+    "saltworks"
+  ],
+  "exempt_keys": []
+}

@@ -1,0 +1,120 @@
+keys,en,de_PSEUDO,zh_CN,ja
+BW_TITLE,BRINEWORKS,[BRINEWORKS äöüß],卤水工坊,ブラインワークス
+BW_ISLAND_TIDEGATE,Island 00: Tidegate Shoal,[Island 00: Tidegate Shoal äöüßäöüßä],00号岛: 潮门浅滩,島00: 潮門の浅瀬
+BW_RES_BRINE,Sea Brine,[Sea Brine äöü],海卤水,海かん水
+BW_RES_WATER,Fresh Water,[Fresh Water äöüß],淡水,真水
+BW_RES_HEAVY_BRINE,Heavy Brine,[Heavy Brine äöüß],浓卤水,濃かん水
+BW_RES_SALT,Culinary Salt,[Culinary Salt äöüßä],食盐,食塩
+BW_RES_BITTERN,Caustic Bittern,[Caustic Bittern äöüßä],苦卤,苦汁
+BW_RES_SILT,Clay Silt,[Clay Silt äöü],粘土淤泥,粘土シルト
+BW_RES_SEAGLASS,Sea-Glass Block,[Sea-Glass Block äöüßä],海玻璃块,シーグラス塊
+BW_MACH_PUMP,Brine Pump,[Brine Pump äöüß],卤水泵,かん水ポンプ
+BW_MACH_STILL,Desalination Still,[Desalination Still äöüßäö],淡化蒸馏塔,淡水化蒸留器
+BW_MACH_EVAPORATOR,Evaporator Pan,[Evaporator Pan äöüßä],蒸发池,蒸発盤
+BW_MACH_DREDGER,Amphibious Dredger,[Amphibious Dredger äöüßäö],两栖挖泥船,水陸両用採泥機
+BW_MACH_KILN,Masonry Kiln,[Masonry Kiln äöüß],砖窑,石窯
+BW_MACH_DOME,Colony Dome,[Colony Dome äöüß],殖民圆顶,コロニードーム
+BW_MACH_FLOODGATE,Floodgate Beacon,[Floodgate Beacon äöüßäö],潮门信标,水門ビーコン
+BW_TOOL_INSPECT_BTN,Inspect [Q],[Inspect [Q] äöüß],检查 [Q],検査 [Q]
+BW_TOOL_PUMP_BTN,Pump [1],[Pump [1] äöü],卤泵 [1],ポンプ [1]
+BW_TOOL_STILL_BTN,Still [2],[Still [2] äöü],蒸馏 [2],蒸留 [2]
+BW_TOOL_EVAP_BTN,Pan [3],[Pan [3] äöü],蒸发 [3],蒸発盤 [3]
+BW_TOOL_DREDGER_BTN,Dredger [4],[Dredger [4] äöüß],挖泥 [4],採泥 [4]
+BW_TOOL_KILN_BTN,Kiln [5],[Kiln [5] äöü],砖窑 [5],石窯 [5]
+BW_TOOL_PIPE_BTN,Pipe [6],[Pipe [6] äöü],管道 [6],配管 [6]
+BW_TOOL_ERASE_BTN,Erase [X],[Erase [X] äöü],拆除 [X],撤去 [X]
+BW_TOOL_BLUEPRINT_BTN,Blueprint [B],[Blueprint [B] äöüßä],蓝图 [B],設計図 [B]
+BW_TOOL_RELOCATE_BTN,Relocate [M],[Relocate [M] äöüß],迁移 [M],移設 [M]
+BW_TOOL_UNDO_BTN,Undo [Z],[Undo [Z] äöü],撤销 [Z],戻す [Z]
+BW_TOOL_HEATMAP_BTN,Heatmap [H],[Heatmap [H] äöüß],热图 [H],熱図 [H]
+BW_TOOL_TIDE_BTN,Tide [T],[Tide [T] äöü],潮汐 [T],潮位 [T]
+BW_TOOL_RECIPES_BTN,Recipes [R],[Recipes [R] äöüß],配方 [R],レシピ [R]
+BW_PUMP_TOOLTIP,Sea only. Outputs 1 Sea Brine every 30 ticks. Amphibious.,[Sea only. Outputs 1 Sea Brine every 30 ticks. Amphibious. äöüßäöüßäöüßäöüßäöüßä],仅限海域。每30刻产出1海卤水。两栖。,海専用。30刻ごとに海かん水1生産。水陸両用。
+BW_STILL_TOOLTIP,Shoal/High. 4 Brine -> 2 Water + 2 Heavy Brine (180t / 120t boosted).,[Shoal/High. 4 Brine -> 2 Water + 2 Heavy Brine (180t / 120t boosted). äöüßäöüßäöüßäöüßäöüßäöüßä],浅滩/高地。4海卤->2淡水+2浓卤(180刻/120刻)。,浅瀬/高台。海かん水4->真水2+濃かん水2(180/120刻)。
+BW_EVAP_TOOLTIP,Shoal/High. 2 Heavy Brine -> 1 Salt + 1 Bittern. Bittern corrodes if stalled.,[Shoal/High. 2 Heavy Brine -> 1 Salt + 1 Bittern. Bittern corrodes if stalled. äöüßäöüßäöüßäöüßäöüßäöüßäöüß],浅滩/高地。2浓卤->1食盐+1苦卤。苦卤积压2周期会腐蚀。,浅瀬/高台。濃かん水2->食塩1+苦汁1。苦汁停滞で腐食。
+BW_DREDGER_TOOLTIP,Sea/Shoal. Outputs 1 Clay Silt every 60 ticks. Floats safely in Spring Tide.,[Sea/Shoal. Outputs 1 Clay Silt every 60 ticks. Floats safely in Spring Tide. äöüßäöüßäöüßäöüßäöüßäöüßäöü],海域/浅滩。每60刻产出1淤泥。大潮期安全漂浮。,海/浅瀬。60刻ごとにシルト1生産。大潮でも稼働。
+BW_KILN_TOOLTIP,Shoal/High. 1 Bittern + 2 Silt -> 1 Sea-Glass Block (180t / 120t boosted).,[Shoal/High. 1 Bittern + 2 Silt -> 1 Sea-Glass Block (180t / 120t boosted). äöüßäöüßäöüßäöüßäöüßäöüßäöü],浅滩/高地。1苦卤+2淤泥->1海玻璃块(180刻/120刻)。,浅瀬/高台。苦汁1+シルト2->シーグラス1(180/120刻)。
+BW_PIPE_TOOLTIP,Click or drag to lay brass pipes. Click amber stubs to reconnect.,[Click or drag to lay brass pipes. Click amber stubs to reconnect. äöüßäöüßäöüßäöüßäöüßäöü],点击或拖动铺设黄铜管。点击橙黄断口重连。,クリック/ドラッグで黄銅配管。橙黄色の断端を再接続。
+BW_ERASE_TOOLTIP,Remove placed machines or pipes. Colony Dome and Floodgate stay locked.,[Remove placed machines or pipes. Colony Dome and Floodgate stay locked. äöüßäöüßäöüßäöüßäöüßäöüßäö],拆除已放置机器或管道。圆顶与潮门不可拆除。,配置済みの機械や配管を撤去。ドームと水門は固定。
+BW_BLUEPRINT_TOOLTIP,Stamp Still + Pan + Kiln module intact from Minute 1. Needs High/Shoal.,[Stamp Still + Pan + Kiln module intact from Minute 1. Needs High/Shoal. äöüßäöüßäöüßäöüßäöüßäöüßäö],开局可用：一键盖印蒸馏+蒸发+砖窑模块。,開始1分から使用可。蒸留+蒸発+石窯を一括配置。
+BW_RELOCATE_TOOLTIP,"Select cluster (drag or click corners), then click target. Zero lost items.","[Select cluster (drag or click corners), then click target. Zero lost items. äöüßäöüßäöüßäöüßäöüßäöüßäöü]",框选区域（拖动或点击对角），再点目标迁移，零损耗。,範囲選択後に移動先をクリック。資材損失ゼロで移設。
+BW_UNDO_TOOLTIP,"Revert last build, erase, blueprint, or relocate with exact state restore.","[Revert last build, erase, blueprint, or relocate with exact state restore. äöüßäöüßäöüßäöüßäöüßäöüßäöü]",撤销上一步建造、蓝图或迁移，精确还原状态。,直前の建設・設計図・移設を完全復元で取り消す。
+BW_HEATMAP_TOOLTIP,"Toggle flow bottlenecks: green flowing, amber stalled, crimson flooded.","[Toggle flow bottlenecks: green flowing, amber stalled, crimson flooded. äöüßäöüßäöüßäöüßäöüßäöüßäö]",切换物流热图：绿畅通，橙黄阻塞，红淹水。,流量ヒートマップ切替：緑正常、橙黄停滞、赤浸水。
+BW_TIDE_TOOLTIP,Toggle Cycle 6-9 Spring Tide flood forecast overlay on Shoal tiles.,[Toggle Cycle 6-9 Spring Tide flood forecast overlay on Shoal tiles. äöüßäöüßäöüßäöüßäöüßäöüß],切换第6-9周期大潮淹没预测层。,周期6-9の大潮浸水予測オーバーレイを切替。
+BW_RECIPES_TOOLTIP,Open coupled chemistry chain graph with exact integer tick rates.,[Open coupled chemistry chain graph with exact integer tick rates. äöüßäöüßäöüßäöüßäöüßäöü],打开联动化学链图及精确整数刻比率。,整数刻比率の結合化学レシピ図を開く。
+BW_INSPECT_TOOLTIP,Click any machine or pipe to inspect buffers and trace recipes.,[Click any machine or pipe to inspect buffers and trace recipes. äöüßäöüßäöüßäöüßäöüßäöü],点击机器或管道查看缓存并追踪配方。,機械や配管をクリックして在庫とレシピを確認。
+BW_HUD_CYCLE,Cycle %d/%d,[Cycle  äöü]%d[/ äöü]%d,周期 %d/%d,周期 %d/%d
+BW_HUD_TIDE_COUNTDOWN,Spring Tide in %d cyc,[Spring Tide in  äöüßä]%d[ cyc äöü],大潮倒计时 %d 周期,大潮まであと %d 周期
+BW_HUD_TIDE_ACTIVE,SPRING TIDE ACTIVE (C%d-9),[SPRING TIDE ACTIVE (C äöüßäöüß]%d[-9) äöü],大潮进行中 (C%d-9),大潮発生中 (C%d-9)
+BW_HUD_TIDE_RECEDED,Tide Receded - Final Surge C14,[Tide Receded - Final Surge C14 äöüßäöüßäöü],潮水已退 - 终局浪潮 C14,干潮回復 - 最終高潮 C14
+BW_HUD_DOME,Dome %d%% | Water %d/%d,[Dome  äöü]%d%%[ | Water  äöü]%d[/ äöü]%d,圆顶 %d%% | 淡水 %d/%d,ドーム %d%% | 真水 %d/%d
+BW_HUD_SALT_ON,Salt Boost 120t,[Salt Boost 120t äöüßä],盐加速 120刻,塩ブースト 120刻
+BW_HUD_SALT_OFF,Base Speed 180t,[Base Speed 180t äöüßä],基础速度 180刻,標準速度 180刻
+BW_HUD_SALT_PAUSED,Boost Paused (Alert),[Boost Paused (Alert) äöüßäöü],加速暂停(警报),ブースト停止(警報)
+BW_HUD_GLASS,Sea-Glass %d/%d,[Sea-Glass  äöüß]%d[/ äöü]%d,海玻璃 %d/%d,シーグラス %d/%d
+BW_SPEED_PAUSE_BTN,Pause,[Pause äöü],暂停,停止
+BW_SPEED_1X_BTN,1x,[1x äöü],1x,1x
+BW_SPEED_2X_BTN,2x,[2x äöü],2x,2x
+BW_MENU_BTN,Menu [ESC],[Menu [ESC] äöüß],菜单 [ESC],メニュー [ESC]
+BW_HINT_CLOSE_BITTERN,Hint: Bittern backs up at Pan. Build a Kiln [5] + Pipe [6] from Pan & Dredger to Floodgate.,[Hint: Bittern backs up at Pan. Build a Kiln [5] + Pipe [6] from Pan & Dredger to Floodgate. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßä],提示：蒸发池苦卤积压。建造砖窑[5]并连接蒸发池、挖泥船至潮门。,ヒント：苦汁が停滞中。石窯[5]と配管[6]で蒸発盤・採泥機を水門へ接続。
+BW_HINT_BLUEPRINT,Hint: 1 chain yields <20 Sea-Glass. Hit Blueprint [B] to stamp a 2nd refinery on High Ground.,[Hint: 1 chain yields <20 Sea-Glass. Hit Blueprint [B] to stamp a 2nd refinery on High Ground. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßä],提示：单产线不足20块海玻璃。按蓝图[B]在高地盖印第二条产线。,ヒント：1系統では20個不足。設計図[B]で高台に第2系統を配置。
+BW_HINT_RELOCATE,Hint: Spring Tide floods Shoal at Cycle 6! Hit Relocate [M] to move starter Still+Pan to High Ground.,[Hint: Spring Tide floods Shoal at Cycle 6! Hit Relocate [M] to move starter Still+Pan to High Ground. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüß],提示：第6周期大潮淹没浅滩！按迁移[M]将初始蒸馏与蒸发池移至高地。,ヒント：周期6の大潮で浅瀬が浸水！移設[M]で初期設備を高台へ移動。
+BW_HINT_SALT,Hint: Pipe Culinary Salt from Evaporator to Colony Dome for 120t Gold Par speed boost.,[Hint: Pipe Culinary Salt from Evaporator to Colony Dome for 120t Gold Par speed boost. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöü],提示：将食盐管接入圆顶激活120刻金标加速。,ヒント：食塩をドームへ配管すると120刻ゴールド加速が発動。
+BW_HINT_GOLD_PUSH,Both lines active on High Ground! Deliver 20 Sea-Glass by Cycle 11 for Gold Par.,[Both lines active on High Ground! Deliver 20 Sea-Glass by Cycle 11 for Gold Par. äöüßäöüßäöüßäöüßäöüßäöüßäöüßä],双产线高地运行中！第11周期前交付20海玻璃达成金牌。,高台で2系統稼働中！周期11までにシーグラス20個でゴールド達成。
+BW_RELOCATE_STEP1,Relocate [M]: Drag or click 2 corners to select cluster. Right-click cancels.,[Relocate [M]: Drag or click 2 corners to select cluster. Right-click cancels. äöüßäöüßäöüßäöüßäöüßäöüßäöüß],迁移[M]：拖动或点击两角框选集群。右键取消。,移設[M]：ドラッグまたは2点クリックで範囲選択。右クリックで解除。
+BW_RELOCATE_STEP2,Relocate [M]: %d machines selected. Click destination to move intact (0 lost items).,[Relocate [M]:  äöüßä]%d[ machines selected. Click destination to move intact (0 lost items). äöüßäöüßäöüßäöüßäöüßäöüß],迁移[M]：已选%d台机器。点击目标位置完整迁移（零损耗）。,移設[M]：%d基選択中。移動先クリックで損失ゼロ移設。
+BW_BP_PROMPT,Blueprint [B]: Click High Ground or Shoal to stamp Still + Pan + Kiln.,[Blueprint [B]: Click High Ground or Shoal to stamp Still + Pan + Kiln. äöüßäöüßäöüßäöüßäöüßäöüßä],蓝图[B]：点击高地或浅滩盖印蒸馏+蒸发+砖窑。,設計図[B]：高台か浅瀬をクリックして蒸留+蒸発+石窯を配置。
+BW_DECK_BOX_HINT,"Corner 1 pinned at (%d,%d). Click opposite corner to select cluster.","[Corner 1 pinned at ( äöüßäöü]%d[, äöü]%d[). Click opposite corner to select cluster. äöüßäöüßäöüßäöü]","已定起点(%d,%d)，点击对角完成框选。","始点(%d,%d)を固定。対角をクリックして選択確定。"
+BW_ERR_BLOCKED,Tile blocked or invalid elevation.,[Tile blocked or invalid elevation. äöüßäöüßäöüß],地块被占或海拔不符。,配置不可または標高条件不一致。
+BW_ERR_CORRODED,Tile corroded by Bittern.,[Tile corroded by Bittern. äöüßäöüßä],地块已被苦卤腐蚀。,苦汁により腐食した地形です。
+BW_ERR_IMMOVABLE,Colony Dome and Floodgate cannot move.,[Colony Dome and Floodgate cannot move. äöüßäöüßäöüßäö],圆顶与潮门不可移动。,ドームと水門は移動できません。
+BW_ERR_EMPTY_SEL,No movable machines in selection.,[No movable machines in selection. äöüßäöüßäöüß],选区内无移动机器。,選択範囲内に移動可能な機械がありません。
+BW_ERR_NO_UNDO,Nothing left to undo.,[Nothing left to undo. äöüßäöüß],没有可撤销操作。,取り消せる操作がありません。
+BW_STATUS_SAVED,Saved atomically to slot 0.,[Saved atomically to slot 0. äöüßäöüßäö],已原子保存至槽位0。,スロット0へ安全に保存しました。
+BW_STATUS_LOADED,Loaded saved island state.,[Loaded saved island state. äöüßäöüßä],已载入保存的岛屿状态。,保存済みの島データを読み込みました。
+BW_STATUS_COPIED,Telemetry JSON copied to clipboard.,[Telemetry JSON copied to clipboard. äöüßäöüßäöüßä],遥测JSON已复制到剪贴板。,テレメトリJSONをコピーしました。
+BW_STATUS_REWOUND,Rewound 2 cycles cleanly.,[Rewound 2 cycles cleanly. äöüßäöüßä],已安全回退2个周期。,2周期前へ巻き戻しました。
+BW_STATUS_RELOCATED,Cluster moved intact. Reconnect amber stubs if shown.,[Cluster moved intact. Reconnect amber stubs if shown. äöüßäöüßäöüßäöüßäöü],集群完整迁移。如有橙黄断口请点击重连。,設備を無損失移設。橙黄の断端があれば再接続してください。
+BW_RECIPE_TITLE,Coupled Chemistry & Tick Rates,[Coupled Chemistry & Tick Rates äöüßäöüßäöü],联动化学链与刻速率,結合化学チェーンと刻レート
+BW_RECIPE_LINE_PUMP,"Brine Pump (Sea, Amphibious): -> 1 Brine / 30t (6/cyc)","[Brine Pump (Sea, Amphibious): -> 1 Brine / 30t (6/cyc) äöüßäöüßäöüßäöüßäöü]",卤水泵（海/两栖）：-> 1海卤/30刻 (6/周期),かん水ポンプ（海・両用）：-> 海かん水1 / 30刻
+BW_RECIPE_LINE_STILL,Still (Shoal/High): 4 Brine -> 2 Water + 2 Heavy Brine (180t / 120t),[Still (Shoal/High): 4 Brine -> 2 Water + 2 Heavy Brine (180t / 120t) äöüßäöüßäöüßäöüßäöüßäöüß],蒸馏塔（浅/高）：4海卤 -> 2淡水 + 2浓卤 (180/120刻),蒸留器（浅/高）：海かん水4 -> 真水2 + 濃かん水2
+BW_RECIPE_LINE_EVAP,Evaporator Pan (Shoal/High): 2 Heavy Brine -> 1 Salt + 1 Bittern,[Evaporator Pan (Shoal/High): 2 Heavy Brine -> 1 Salt + 1 Bittern äöüßäöüßäöüßäöüßäöüßäöü],蒸发池（浅/高）：2浓卤 -> 1食盐 + 1苦卤,蒸発盤（浅/高）：濃かん水2 -> 食塩1 + 苦汁1
+BW_RECIPE_LINE_DREDGER,Amphibious Dredger (Sea/Shoal): -> 1 Silt / 60t (Floats in Tide!),[Amphibious Dredger (Sea/Shoal): -> 1 Silt / 60t (Floats in Tide!) äöüßäöüßäöüßäöüßäöüßäöü],两栖挖泥船（海/浅）：-> 1淤泥/60刻（大潮照常漂浮！）,両用採泥機（海/浅）：-> シルト1 / 60刻（大潮でも稼働）
+BW_RECIPE_LINE_KILN,Masonry Kiln (Shoal/High): 1 Bittern + 2 Silt -> 1 Sea-Glass Block,[Masonry Kiln (Shoal/High): 1 Bittern + 2 Silt -> 1 Sea-Glass Block äöüßäöüßäöüßäöüßäöüßäöüß],砖窑（浅/高）：1苦卤 + 2淤泥 -> 1海玻璃块,石窯（浅/高）：苦汁1 + シルト2 -> シーグラス塊1
+BW_RECIPE_LINE_DOME,"Colony Dome: 2 Water (C1-5), 4 Water (C6-14). 1 Salt = 120t Boost (needs 100% HP & 0 flooded).","[Colony Dome: 2 Water (C1-5), 4 Water (C6-14). 1 Salt = 120t Boost (needs 100% HP & 0 flooded). äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäö]",圆顶：C1-5需2淡水，C6-14需4淡水。1食盐激活120刻加速（需满血且无淹水）。,ドーム：C1-5真水2、C6-14真水4。塩1で120刻加速（満HP・浸水ゼロ時）。
+BW_RECIPE_CLOSE_BTN,Close [R],[Close [R] äöü],关闭 [R],閉じる [R]
+BW_INSPECT_EMPTY,"Tile (%d,%d) | Elev: %s","[Tile ( äöü]%d[, äöü]%d[) | Elev:  äöüß]%s","地块 (%d,%d) | 海拔: %s","座標 (%d,%d) | 標高: %s"
+BW_ELEV_SEA,Sea (0),[Sea (0) äöü],海域 (0),海 (0)
+BW_ELEV_SHOAL,Shoal (1 - Floods C6-9),[Shoal (1 - Floods C6-9) äöüßäöüß],浅滩 (1 - C6-9淹没),浅瀬 (1 - C6-9浸水)
+BW_ELEV_HIGH,High Ground (2 - Safe),[High Ground (2 - Safe) äöüßäöüß],高地 (2 - 安全),高台 (2 - 安全)
+BW_INSPECT_MACHINE,%s #%d | %s | Prog %d/%dt,%s[ # äöü]%d[ |  äöü]%s[ | Prog  äöü]%d[/ äöü]%d[t äöü],%s #%d | %s | 进度 %d/%d刻,%s #%d | %s | 進捗 %d/%d刻
+BW_STATE_RUNNING,Active,[Active äöü],运行中,稼働中
+BW_STATE_FLOODED,FLOODED (Relocate!),[FLOODED (Relocate!) äöüßäöü],已淹没(请迁移),浸水停止(移設要)
+BW_STATE_STALLED,STALLED (Back-Pressure),[STALLED (Back-Pressure) äöüßäöüß],阻塞(背压),停滞(背圧)
+BW_STATE_WAITING,Needs Inputs,[Needs Inputs äöüß],等待原料,原料待ち
+BW_INSPECT_PIPE,"Brass Pipe (%d,%d) | Flow %d%% | %s","[Brass Pipe ( äöüß]%d[, äöü]%d[) | Flow  äöü]%d%%[ |  äöü]%s","黄铜管道 (%d,%d) | 流量 %d%% | %s","黄銅配管 (%d,%d) | 流量 %d%% | %s"
+BW_PIPE_STUB_WARN,DISCONNECTED STUB - Click to reconnect,[DISCONNECTED STUB - Click to reconnect äöüßäöüßäöüßäö],断口未连 - 点击重连,未接続の断端 - クリックで接続
+BW_PIPE_CONNECTED,Connected,[Connected äöü],已连通,接続済み
+BW_PAUSE_TITLE,Pause & Island Charter,[Pause & Island Charter äöüßäöüß],暂停与岛屿宪章,ポーズと島憲章
+BW_RESUME_BTN,Resume [ESC],[Resume [ESC] äöüß],继续 [ESC],再開 [ESC]
+BW_SAVE_QUIT_BTN,Save & Exit,[Save & Exit äöüß],保存并退出,保存して終了
+BW_SAVE_NOW_BTN,Save Now,[Save Now äöü],立即保存,今すぐ保存
+BW_LOAD_SAVE_BTN,Reload Save,[Reload Save äöüß],读取存档,セーブ読込
+BW_REWIND_BTN,Rewind 2 Cycles,[Rewind 2 Cycles äöüßä],回退2周期,2周期戻す
+BW_RESTART_BTN,Restart Island,[Restart Island äöüßä],重开岛屿,島をやり直す
+BW_SETTINGS_SCALE_LABEL,UI Scale: %d%%,[UI Scale:  äöüß]%d%%,界面缩放: %d%%,UI倍率: %d%%
+BW_SETTINGS_HINTS_BTN,Skip Hints,[Skip Hints äöüß],跳过提示,ヒント非表示
+BW_SETTINGS_LOCALE_LABEL,Language:,[Language: äöü],语言:,言語:
+BW_COPY_TELEMETRY_BTN,Copy Playtest Telemetry,[Copy Playtest Telemetry äöüßäöüß],复制测试遥测,テストログをコピー
+BW_WIN_TITLE,CHARTER CLEARED - FLOODGATE SEALED,[CHARTER CLEARED - FLOODGATE SEALED äöüßäöüßäöüß],宪章达成 - 潮门已闭合,憲章達成 - 水門封鎖完了
+BW_LOSS_TITLE,ISLAND LOST - SURGE BREACH,[ISLAND LOST - SURGE BREACH äöüßäöüßä],岛屿失守 - 浪潮突破,島喪失 - 高潮突破
+BW_WIN_SUMMARY,Delivered %d/20 Sea-Glass by Cycle %d | Dome %d%% | Rank: %s,[Delivered  äöüß]%d[/20 Sea-Glass by Cycle  äöüßäöüß]%d[ | Dome  äöü]%d%%[ | Rank:  äöü]%s,海玻璃 %d/20 (周期 %d) | 圆顶 %d%% | 评级: %s,シーグラス %d/20 (周期 %d) | ドーム %d%% | 評価: %s
+BW_LOSS_DOME,Colony Dome fell to 0%% integrity during Spring Tide (Cycle %d). Relocate starter cluster to High Ground.,[Colony Dome fell to 0 äöüßäöüß]%%[ integrity during Spring Tide (Cycle  äöüßäöüßäöüßä]%d[). Relocate starter cluster to High Ground. äöüßäöüßäöüßäöü],圆顶于第%d周期大潮期降至0%%耐久。请将初始集群迁移至高地。,周期%dの大潮でドーム耐久が0%%になりました。初期設備を高台へ移設してください。
+BW_LOSS_SURGE,Cycle 14 ended with %d/20 Sea-Glass. Stamp a 2nd refinery with Blueprint [B] and keep Salt Boost active.,[Cycle 14 ended with  äöüßäöü]%d[/20 Sea-Glass. Stamp a 2nd refinery with Blueprint [B] and keep Salt Boost active. äöüßäöüßäöüßäöüßäöüßäöüßäöüßäö],第14周期结束时仅交付%d/20海玻璃。请用蓝图[B]扩展双线并保持盐加速。,周期14終了時点でシーグラス%d/20個。設計図[B]で2系統化し塩ブーストを維持してください。
+BW_RANK_GOLD,GOLD PAR (<=C11),[GOLD PAR (<=C11) äöüßäö],金牌达标 (<=C11),ゴールド (<=C11)
+BW_RANK_SILVER,SILVER PAR (<=C13),[SILVER PAR (<=C13) äöüßäö],银牌达标 (<=C13),シルバー (<=C13)
+BW_RANK_BRONZE,BRONZE (C14),[BRONZE (C14) äöüß],铜牌过关 (C14),ブロンズ (C14)
+BW_REPLAY_PAR_BTN,Replay for Gold Par,[Replay for Gold Par äöüßäöü],重玩冲刺金牌,ゴールド再挑戦
+BW_TIDE_BADGE_C6,C6,[C6 äöü],C6,C6
+BW_BP_REFINERY_TRIO,Refinery Trio (Still+Pan+Kiln),[Refinery Trio (Still+Pan+Kiln) äöüßäöüßäöü],精炼三联(蒸馏+蒸发+砖窑),精製トリオ(蒸留+蒸発+石窯)
+BW_CONTROLS_FOOTER,LMB: Act | RMB/Arrows/WASD: Pan | Wheel: Zoom | Space: Pause | B: Blueprint | M: Relocate | Z: Undo | H: Heatmap,[LMB: Act | RMB/Arrows/WASD: Pan | Wheel: Zoom | Space: Pause | B: Blueprint | M: Relocate | Z: Undo | H: Heatmap äöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüßäöüß],左键操作 | 右键/方向/WASD平移 | 滚轮缩放 | 空格暂停 | B蓝图 | M迁移 | Z撤销 | H热图,左クリック操作 | 右/矢印/WASD移動 | ホイール拡大 | Space停止 | B設計図 | M移設 | Z戻す | H熱図

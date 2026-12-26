@@ -11,7 +11,7 @@ assignees: ""
 - **Session Mode:** `Live Screen-Share` | `Async Video Recording` *(think-aloud screen capture)*
 - **Tester Profile:** `Core Strategy/Automation/Deduction Player` | `General PC Gamer`
 - **Favorite 2 Comparable Indie Games:** *(e.g., shapez 2, Golden Idol, Thronefall)*
-- **Prototype / Build Version:** `P1 (p1_brineworks)` | `P2 (p2_redline_docket)` | `P3 (p3_lantern_charter)` | `Vertical Slice` | `Next Fest Demo` (`git SHA / build tag`)
+- **Prototype / Build Version:** `BRINEWORKS (brineworks)` | `REDLINE DOCKET (redline_docket)` | `LANTERN CHARTER (lantern_charter)` | `Vertical Slice` | `Next Fest Demo` (`git SHA / build tag`)
 - **Play Order (if Phase 3 Bake-Off):** `1st` | `2nd` | `3rd` *(6-order Latin-square counterbalancing)*
 - **Platform & Display:** `Windows` | `Linux` | `Steam Deck` — Resolution: `1920x1080` / `1280x800` / other
 - **Session Duration:** `___ minutes` (stopped naturally vs. stopped by 8-min cap?)

@@ -1,0 +1,21 @@
+{
+  "allowed_terms": [
+    "ironmarsh",
+    "miasma",
+    "charter",
+    "grit",
+    "toll",
+    "beacon",
+    "soot",
+    "apothecary",
+    "courtyard",
+    "granary",
+    "barracks",
+    "canal",
+    "tincture",
+    "barge",
+    "causeway",
+    "shrine"
+  ],
+  "exempt_keys": []
+}

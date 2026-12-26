@@ -1,0 +1,25 @@
+{
+  "name": "Lantern Charter 20-Color Warm Tabletop Diorama LUT",
+  "colors": {
+    "deep_shadow": "#131820",
+    "storm_slate": "#1E2630",
+    "deep_fog": "#2D3947",
+    "slate_mid": "#465362",
+    "cobble_stone": "#7B848C",
+    "cobble_light": "#9EA6AE",
+    "canal_teal": "#386B78",
+    "canal_foam": "#6FA4AE",
+    "parchment": "#EFE5D1",
+    "lantern_amber": "#F2A93B",
+    "hearth_glow": "#FFD37D",
+    "brass_dark": "#9E6E24",
+    "roof_terracotta": "#A64B3A",
+    "roof_highlight": "#CC6B54",
+    "timber_dark": "#482F1E",
+    "timber_brown": "#6E4B32",
+    "enamel_cobalt": "#2E5B88",
+    "enamel_crimson": "#B83B3B",
+    "moss_emerald": "#4D7C55",
+    "emerald_light": "#78B37F"
+  }
+}

@@ -1,0 +1,35 @@
+; Engine configuration file.
+; Phase 3 Micro-Prototype #3: LANTERN CHARTER (Godot 4.4-stable, gl_compatibility)
+
+config_version=5
+
+[application]
+
+config/name="Lantern Charter"
+config/description="Turn-based isometric ward strategy and deterministic frontier expedition micro-prototype."
+run/main_scene="res://src/view/main.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+
+[debug]
+
+gdscript/warnings/untyped_declaration=2
+gdscript/warnings/inferred_declaration=0
+gdscript/warnings/unused_variable=1
+gdscript/warnings/unused_parameter=1
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[internationalization]
+
+locale/fallback="en"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
