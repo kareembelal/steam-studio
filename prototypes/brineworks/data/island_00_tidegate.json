@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "island_id": "island_00_tidegate",
+  "name_key": "BW_ISLAND_TIDEGATE",
+  "grid_width": 16,
+  "grid_height": 16,
+  "elevation_rows": [
+    "0000000000000000",
+    "0000111111110000",
+    "0001111222222100",
+    "0011112222222200",
+    "0011112222222210",
+    "0011111222222210",
+    "0001111222222210",
+    "0001111222222210",
+    "0001111222222210",
+    "0001111222222210",
+    "0001111222222210",
+    "0011111222222210",
+    "0011112222222200",
+    "0001111222222100",
+    "0000111111110000",
+    "0000000000000000"
+  ],
+  "starter_machines": [
+    {
+      "id": 1,
+      "kind": "DOME",
+      "x": 9,
+      "y": 6,
+      "craft_progress_ticks": 0,
+      "in_buf": {},
+      "out_buf": {}
+    },
+    {
+      "id": 2,
+      "kind": "FLOODGATE",
+      "x": 11,
+      "y": 10,
+      "craft_progress_ticks": 0,
+      "in_buf": {},
+      "out_buf": {}
+    },
+    {
+      "id": 3,
+      "kind": "PUMP",
+      "x": 2,
+      "y": 6,
+      "craft_progress_ticks": 0,
+      "in_buf": {},
+      "out_buf": {"0": 4}
+    },
+    {
+      "id": 4,
+      "kind": "STILL",
+      "x": 5,
+      "y": 6,
+      "craft_progress_ticks": 140,
+      "in_buf": {"0": 8},
+      "out_buf": {}
+    },
+    {
+      "id": 5,
+      "kind": "EVAPORATOR",
+      "x": 5,
+      "y": 8,
+      "craft_progress_ticks": 100,
+      "in_buf": {"2": 2},
+      "out_buf": {}
+    },
+    {
+      "id": 6,
+      "kind": "DREDGER",
+      "x": 4,
+      "y": 10,
+      "craft_progress_ticks": 0,
+      "in_buf": {},
+      "out_buf": {"5": 2}
+    }
+  ],
+  "starter_pipes": [
+    {"x": 3, "y": 6, "cargo_res": 0, "cargo_qty": 1},
+    {"x": 4, "y": 6, "cargo_res": 0, "cargo_qty": 1},
+    {"x": 6, "y": 6, "cargo_res": -1, "cargo_qty": 0},
+    {"x": 7, "y": 6, "cargo_res": 1, "cargo_qty": 1},
+    {"x": 8, "y": 6, "cargo_res": 1, "cargo_qty": 1},
+    {"x": 5, "y": 7, "cargo_res": 2, "cargo_qty": 1}
+  ]
+}
